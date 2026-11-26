@@ -1,92 +1,6 @@
 /* ==========================================================================
-   TERRA VENTURE, HOME NOVA
-   Folha propria da home. As outras paginas ainda usam terra.css.
-   Direcao: moderna e acolhedora. Figtree em tudo, marcador amarelo nas
-   palavras de destaque, cantos arredondados, cartoes coloridos.
-   O logo e o unico lugar da Fraunces: logo e logo.
+   HOME. Soma-se ao site.css (tokens, botoes, cabecalho e rodape ficam la).
    ========================================================================== */
-
-@font-face { font-family: "Figtree"; src: url("fonts/figtree-wght.woff2") format("woff2"); font-weight: 300 900; font-style: normal; font-display: swap; }
-@font-face { font-family: "Fraunces Logo"; src: url("fonts/fraunces-logo.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
-
-:root {
-  --creme: #FBF6EA;
-  --creme-2: #F4ECD8;
-  --branco: #FFFFFF;
-  --tinta: #17261E;
-  --suave: #56655B;
-  --verde: #1F4D3A;
-  --verde-2: #2E6B52;
-  --sol: #F4D35E;
-  --bege: #EADFC4;
-  --sol-2: #F8DE7E;
-  --coral: #E9795A;
-  --azul: #CFE3E8;
-  --rosa: #F6D9CF;
-  --musgo-claro: #E5E8C8;
-  --areia: #F3E0A8;
-  --linha: rgba(23, 38, 30, 0.14);
-  --escuro: #101A14;
-  --bone-dim: #CFE0D6;
-  --sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --logo: "Fraunces Logo", Georgia, serif;
-  --raio: 26px;
-  --ease: cubic-bezier(.2, .7, .2, 1);
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.6; color: var(--tinta); background: var(--creme); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-synthesis: none; }
-img { max-width: 100%; height: auto; display: block; }
-a { color: inherit; text-decoration: none; }
-h1, h2, h3, h4, p, ul, ol, figure, blockquote, fieldset { margin: 0; padding: 0; }
-ul, ol { list-style: none; }
-button, input, select, textarea { font: inherit; color: inherit; }
-[hidden] { display: none !important; }
-.wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
-.container { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
-
-:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; border-radius: 6px; }
-.prova-faixa :focus-visible, .briefing :focus-visible, .contato :focus-visible, .footer :focus-visible { outline-color: var(--sol); }
-
-.pular { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--tinta); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 600; }
-.pular:focus { top: 12px; }
-
-/* ---------- tipografia ---------- */
-h1, h2, h3, h4 { text-wrap: balance; }
-p, li, blockquote { text-wrap: pretty; }
-h1, h2 { font-weight: 800; letter-spacing: -.035em; line-height: 1.03; color: var(--verde); }
-h3 { font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
-mark { background: var(--sol); color: var(--tinta); padding: 0 .14em; border-radius: .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.titulo, .section-title, .no-diario h2 { font-size: clamp(32px, 4vw, 54px); }
-.subtitulo, .section-desc, .no-diario-intro, .oferta-desc { margin-top: 16px; font-size: 19px; color: var(--suave); text-wrap: balance; }
-.lead-text { font-size: 21px; line-height: 1.45; font-weight: 600; color: var(--tinta); }
-.eyebrow, .pilula { display: inline-block; background: #fff; border: 1px solid rgba(31, 77, 58, .16); border-radius: 999px; padding: 7px 16px; font-size: 13px; font-weight: 700; color: var(--verde-2); margin-bottom: 22px; }
-.link-sutil, .briefing-alternativa a, .contato-info p a { color: var(--verde); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--sol); }
-.link-sutil:hover, .briefing-alternativa a:hover { text-decoration-color: var(--verde); }
-.link-plain { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--sol); }
-
-/* ---------- botoes ---------- */
-.btn, .btn-primary, .btn-outline-white, .briefing-voltar { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 15px 28px; font-weight: 700; font-size: 16px; line-height: 1.2; border: 2px solid transparent; cursor: pointer; transition: background .2s var(--ease), color .2s var(--ease), transform .2s var(--ease), border-color .2s var(--ease); text-align: center; }
-.btn-sol { background: var(--sol); color: var(--tinta); }
-.btn-sol:hover { background: var(--sol-2); transform: translateY(-2px); }
-.btn-verde, .btn-primary { background: var(--verde); color: #fff; }
-.btn-verde:hover, .btn-primary:hover { background: var(--verde-2); transform: translateY(-2px); }
-.btn-contorno, .btn-outline-white, .briefing-voltar { background: transparent; color: var(--verde); border-color: var(--verde); }
-.btn-contorno:hover, .btn-outline-white:hover, .briefing-voltar:hover { background: var(--verde); color: #fff; }
-.btn-pequeno { padding: 11px 22px; font-size: 15px; }
-.w-100 { width: 100%; }
-.mt-2 { margin-top: 12px; }
-
-/* ---------- cabecalho ---------- */
-.navbar { position: sticky; top: 0; z-index: 50; background: var(--creme); transition: box-shadow .25s; }
-.navbar.scrolled { box-shadow: 0 1px 0 var(--linha); }
-.nav-container { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 18px; padding-bottom: 18px; }
-.logo { font-family: var(--logo); font-weight: 500; font-size: 1.6rem; letter-spacing: .01em; color: var(--verde); line-height: 1; }
-.nav-links { display: flex; align-items: center; gap: 34px; font-weight: 600; font-size: 16px; }
-.nav-links a:not(.btn) { color: var(--verde); padding: 6px 0; border-bottom: 2px solid transparent; }
-.nav-links a:not(.btn):hover { border-bottom-color: var(--sol); }
-.menu-toggle { display: none; background: none; border: 0; padding: 10px; font-size: 22px; color: var(--verde); cursor: pointer; border-radius: 10px; }
 
 /* ---------- hero ---------- */
 .hero { padding: 28px 0 72px; }
@@ -267,37 +181,8 @@ a.prova-item:hover strong { text-decoration: underline; text-underline-offset: 5
 .form-group textarea { resize: vertical; min-height: 110px; }
 .form-group input:focus, .form-group textarea:focus, .briefing-campo select:focus, .briefing-campo input:focus { border-color: var(--verde); outline: none; box-shadow: 0 0 0 3px rgba(244, 211, 94, .8); }
 
-/* ---------- rodape ---------- */
-.footer { background: var(--escuro); color: #fff; }
-.footer-main { padding: 72px 0 40px; }
-.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
-.logo-text { font-family: var(--logo); font-weight: 500; font-size: 1.7rem; letter-spacing: .01em; color: #fff; margin-bottom: 14px; }
-.footer-brand p { color: var(--bone-dim); font-size: 16px; max-width: 34ch; margin-bottom: 8px; }
-.footer h4 { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--bege); margin-bottom: 16px; font-weight: 800; }
-.footer-links li, .footer-confianca li { margin-bottom: 10px; font-size: 16px; color: var(--bone-dim); }
-.footer-links a:hover, .footer-brand a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-.footer-confianca li span { display: block; font-size: 13px; color: #9FB3A8; }
-.footer-selo-faixa { border-top: 1px solid rgba(255, 255, 255, .14); padding: 32px 0; }
-.footer-selo { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
-.cadastur-selo img { width: 210px; height: auto; border-radius: 8px; }
-.cadastur-texto { flex: 1; min-width: 260px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--bone-dim); }
-.cadastur-texto strong { color: #fff; font-size: 16px; }
-.supertur-selo img { width: 150px; height: auto; }
-.footer-bottom { border-top: 1px solid rgba(255, 255, 255, .14); padding: 22px 0; font-size: 14px; color: #9FB3A8; }
-
-/* ---------- whatsapp ---------- */
-.whatsapp-float { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: 60px; height: 60px; border-radius: 50%; background: var(--sol); color: var(--tinta); display: grid; place-items: center; font-size: 30px; box-shadow: 0 8px 24px rgba(16, 26, 20, .28); transition: transform .2s var(--ease); }
-.whatsapp-float:hover { transform: scale(1.06); }
-
-/* ---------- responsivo ---------- */
+/* ---------- responsivo: home ---------- */
 @media (max-width: 960px) {
-  .wrap, .container { padding: 0 20px; }
-  .menu-toggle { display: block; }
-  .nav-links { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 20px; background: var(--creme); box-shadow: 0 16px 28px rgba(23, 38, 30, .14); display: none; }
-  .nav-links.active { display: flex; }
-  .nav-links li { border-bottom: 1px solid var(--linha); }
-  .nav-links li:last-child { border: 0; padding-top: 16px; }
-  .nav-links a:not(.btn) { display: block; padding: 16px 0; font-size: 18px; border: 0; }
   .hero { padding: 12px 0 48px; }
   .hero-grid { grid-template-columns: 1fr; gap: 36px; }
   /* O texto ocupa a primeira tela inteira e a foto aparece ao rolar. Assim o titulo, e nao a foto, e o
@@ -314,21 +199,14 @@ a.prova-item:hover strong { text-decoration: underline; text-underline-offset: 5
   .depo-destaque-foto img { aspect-ratio: 4 / 4; }
   .sobre-grid { grid-template-columns: 1fr; gap: 36px; }
   .sobre-foto { max-width: 360px; }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
   .destinos, .processo, .testimonials, .sobre, .briefing, .faq-section, .contato { padding-top: 64px; padding-bottom: 64px; }
   .no-diario { padding-top: 64px; }
   .briefing-caixa, .contato-form { padding: 24px 20px; border-radius: 28px; }
 }
 @media (max-width: 560px) {
-  body { font-size: 16px; }
   .rail { grid-auto-columns: 72%; }
   .rail-setas { display: none; }
   .briefing-quando { grid-template-columns: 1fr; }
-  .footer-grid { grid-template-columns: 1fr; }
   .hero-cta .btn, .dest-cta .btn { width: 100%; }
   .colagem { height: 380px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
