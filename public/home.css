@@ -14,16 +14,6 @@
 .b1 { inset: 0 16% 12% 0; border-radius: 44% 56% 52% 48% / 38% 42% 58% 62%; }
 .b2 { right: 0; bottom: 0; width: 44%; height: 44%; border-radius: 999px 999px 28px 999px; border: 6px solid var(--creme); }
 
-/* ---------- prova ---------- */
-.onda { display: block; width: 100%; height: 60px; fill: var(--verde); margin-bottom: -1px; }
-.faixa-prova { background: var(--verde); color: #fff; padding: 22px 0 64px; }
-.prova-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-.prova-item { display: block; }
-.prova-item strong { display: block; font-size: 24px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; color: var(--bege); }
-.prova-item span { display: block; margin-top: 6px; font-size: 16px; color: var(--bone-dim); }
-@media (min-width: 961px) { .prova-item span { white-space: nowrap; } }
-a.prova-item:hover strong { text-decoration: underline; text-underline-offset: 5px; }
-
 /* ---------- destinos ---------- */
 .destinos { padding: 96px 0 90px; }
 .topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
@@ -104,46 +94,6 @@ a.prova-item:hover strong { text-decoration: underline; text-underline-offset: 5
 .sobre-texto .lead-text { color: var(--tinta); margin-top: 22px; }
 
 .sobre-cta { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 30px; }
-
-/* ---------- briefing ---------- */
-.briefing { background: var(--verde); padding: 96px 0; color: #fff; }
-.briefing h2 { color: #fff; }
-.briefing .section-desc { color: var(--bone-dim); }
-.briefing-intro { margin-bottom: 40px; }
-.briefing-caixa { background: var(--creme); color: var(--tinta); border-radius: 36px; padding: 40px; max-width: 880px; }
-.briefing-progresso { height: 8px; background: rgba(31, 77, 58, .14); border-radius: 99px; overflow: hidden; }
-.briefing-barra { display: block; height: 100%; width: 20%; background: var(--sol); border-radius: 99px; transition: width .4s var(--ease); }
-.briefing-contador { margin-top: 14px; font-size: 15px; font-weight: 700; color: var(--suave); }
-.briefing-passo { border: 0; min-width: 0; margin-top: 22px; }
-.briefing-pergunta { font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; color: var(--verde); margin-bottom: 22px; padding: 0; }
-.briefing-opcoes { display: flex; flex-wrap: wrap; gap: 12px; }
-.briefing-opcao { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; background: #fff; border: 2px solid rgba(31, 77, 58, .18); border-radius: 999px; font-weight: 600; cursor: pointer; transition: .2s var(--ease); }
-.briefing-opcao:hover { border-color: var(--verde); }
-.briefing-opcao input { width: 18px; height: 18px; accent-color: var(--verde); flex: none; margin: 0; }
-.briefing-opcao:has(input:checked) { background: var(--sol); border-color: var(--sol); }
-.briefing-opcao:has(input:focus-visible) { outline: 3px solid var(--verde); outline-offset: 3px; }
-.briefing-opcao-larga { margin-top: 18px; }
-.briefing-quando { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.briefing-campo { display: flex; flex-direction: column; gap: 6px; }
-.briefing-campo label { font-size: 15px; font-weight: 700; color: var(--suave); }
-.briefing-campo select, .briefing-campo input[type="text"] { width: 100%; padding: 14px 16px; background: #fff; border: 2px solid rgba(31, 77, 58, .18); border-radius: 16px; }
-.briefing-campo-livre { margin-top: 24px; }
-.briefing-nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
-.briefing-alternativa { margin-top: 22px; color: var(--bone-dim); font-size: 16px; text-wrap: balance; }
-.briefing-alternativa a { color: #fff; text-decoration-color: var(--sol); }
-
-/* ---------- faq ---------- */
-.faq-section { padding: 96px 0; }
-.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; align-items: start; }
-.faq-item { background: #fff; border: 2px solid rgba(31, 77, 58, .12); border-radius: 22px; overflow: hidden; transition: border-color .25s; }
-.faq-item:hover, .faq-item.active { border-color: var(--verde); }
-.faq-button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px; background: none; border: 0; text-align: left; cursor: pointer; }
-.faq-title { font-size: 18px; font-weight: 800; letter-spacing: -.015em; color: var(--verde); line-height: 1.3; }
-.faq-button i { color: var(--verde); font-size: 14px; transition: transform .3s; flex: none; }
-.faq-item.active .faq-button i { transform: rotate(180deg); }
-.faq-content { max-height: 0; overflow: hidden; padding: 0 26px; transition: max-height .4s ease, padding .4s ease; }
-.faq-item.active .faq-content { max-height: 420px; padding: 0 26px 24px; }
-.faq-content p { color: var(--suave); font-size: 16px; }
 
 /* ---------- contato ---------- */
 .contato { background: var(--verde); color: #fff; padding: 96px 0; }

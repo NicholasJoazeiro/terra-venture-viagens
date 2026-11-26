@@ -28,7 +28,7 @@ const partes = {
   rodape: ler('partes/rodape.html'),
 };
 const modeloArtigo = ler('modelos/artigo.html');
-const versoes = { v_terra: hash('terra.css'), v_site: hash('site.css'), v_artigo: hash('artigo.css'), v_destino: hash('destino.css'), v_script: hash('script.js') };
+const versoes = { v_site: hash('site.css'), v_artigo: hash('artigo.css'), v_destino: hash('destino.css'), v_script: hash('script.js') };
 
 function preencher(texto, vars) { return preencherCom(texto, vars, partes); }
 function preencherCom(texto, vars, listaDePartes) {

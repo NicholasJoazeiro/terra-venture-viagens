@@ -1,7 +1,7 @@
 // Carimba a versão do CSS e do JS nas referências de todas as páginas.
 //
 // PROBLEMA QUE ISSO RESOLVE
-// O Cloudflare serve terra.css e script.js com Cache-Control de 4 horas, e os
+// O Cloudflare serve os CSS e o script.js com Cache-Control de 4 horas, e os
 // HTML pediam os arquivos sem nenhuma versão. Resultado: depois de um deploy,
 // quem tinha visitado o site nas últimas 4 horas continuava com o arquivo
 // antigo, vendo o layout velho enquanto o novo já estava no ar.
@@ -13,7 +13,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const dir = path.join(__dirname, '..', 'public');
-const ASSETS = ['terra.css', 'site.css', 'home.css', 'artigo.css', 'blog.css', 'destino.css', 'destinos-lista.css', 'script.js'];
+const ASSETS = ['site.css', 'home.css', 'artigo.css', 'blog.css', 'destino.css', 'destinos-lista.css', 'paginas.css', 'script.js'];
 
 const hashes = {};
 for (const a of ASSETS) {
