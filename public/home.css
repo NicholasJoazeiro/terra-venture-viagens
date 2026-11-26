@@ -27,10 +27,6 @@ a.prova-item:hover strong { text-decoration: underline; text-underline-offset: 5
 /* ---------- destinos ---------- */
 .destinos { padding: 96px 0 90px; }
 .topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
-.tabs { display: flex; gap: 10px; flex-wrap: wrap; }
-.tab { background: #fff; border: 2px solid rgba(31, 77, 58, .18); border-radius: 999px; padding: 9px 20px; font-size: 15px; font-weight: 700; color: var(--verde); cursor: pointer; transition: .2s var(--ease); }
-.tab:hover { border-color: var(--verde); }
-.tab.on { background: var(--verde); color: #fff; border-color: var(--verde); }
 .rail-caixa { position: relative; }
 .rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 285px); gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; padding: 4px 2px 18px; scrollbar-width: none; }
 .rail::-webkit-scrollbar { display: none; }

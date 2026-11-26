@@ -1,0 +1,55 @@
+/* ==========================================================================
+   LISTA DO DIARIO (/blog). Soma-se ao site.css.
+   Topo simples, filtro por assunto e cartoes com foto. O primeiro e o destaque.
+   ========================================================================== */
+
+.lista-topo { padding: 40px 0 8px; }
+.lista-topo h1 { font-size: clamp(38px, 5.4vw, 74px); line-height: 1.02; letter-spacing: -.04em; font-weight: 800; color: var(--verde); }
+.lista-sub { margin-top: 20px; font-size: 20px; color: var(--suave); text-wrap: balance; }
+
+.blog-section { padding: 36px 0 110px; }
+
+.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 34px; }
+.blog-hidden { display: none !important; }
+
+.blog-card { display: flex; flex-direction: column; padding: 12px 12px 26px; border-radius: var(--raio); background: var(--areia); transition: transform .25s var(--ease); }
+.blog-card:nth-child(4n+2) { background: var(--azul); }
+.blog-card:nth-child(4n+3) { background: var(--rosa); }
+.blog-card:nth-child(4n) { background: var(--musgo-claro); }
+.blog-card:hover { transform: translateY(-5px); }
+.blog-card-img { position: relative; }
+.blog-card-img img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; background: rgba(255, 255, 255, .5); }
+.blog-tag { display: inline-block; background: #fff; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 700; color: var(--verde-2); }
+.blog-card-img .blog-tag { position: absolute; left: 12px; top: 12px; }
+.blog-card-body { display: flex; flex-direction: column; flex: 1; gap: 10px; padding: 18px 16px 0; }
+.blog-card-date { font-size: 14px; font-weight: 600; color: var(--suave); }
+.blog-card h2 { font-size: 22px; line-height: 1.22; letter-spacing: -.02em; color: var(--verde); }
+.blog-card p { font-size: 16px; color: var(--tinta); }
+.blog-read-more { margin-top: auto; padding-top: 6px; font-weight: 800; font-size: 15px; color: var(--verde); display: inline-flex; align-items: center; gap: 8px; }
+.blog-read-more i { font-size: 13px; transition: transform .2s var(--ease); }
+.blog-card:hover .blog-read-more i { transform: translateX(4px); }
+
+/* o primeiro cartao ocupa a linha toda */
+.blog-featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px 40px; align-items: stretch; padding: 14px; border-radius: 34px; background: var(--verde); color: #fff; }
+.blog-featured:hover { transform: translateY(-4px); }
+.blog-featured .blog-card-img img { height: 100%; min-height: 340px; aspect-ratio: auto; border-radius: 24px; }
+.blog-featured .blog-card-body { justify-content: center; padding: 20px 28px 20px 6px; gap: 14px; }
+.blog-featured .blog-card-date { color: var(--bone-dim); }
+.blog-featured h2 { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.08; letter-spacing: -.03em; color: #fff; text-wrap: balance; }
+.blog-featured p { font-size: 18px; color: var(--bone-dim); }
+.blog-featured .blog-read-more { color: var(--bege); margin-top: 8px; }
+
+@media (max-width: 960px) {
+  .lista-topo { padding-top: 16px; }
+  .blog-section { padding: 28px 0 80px; }
+  .blog-grid { grid-template-columns: repeat(2, 1fr); }
+  .blog-featured { grid-template-columns: 1fr; gap: 6px; }
+  .blog-featured .blog-card-img img { min-height: 0; aspect-ratio: 3 / 2; height: auto; }
+  .blog-featured .blog-card-body { padding: 16px 12px 14px; }
+}
+@media (max-width: 600px) {
+  .blog-grid { grid-template-columns: 1fr; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { white-space: nowrap; }
+}

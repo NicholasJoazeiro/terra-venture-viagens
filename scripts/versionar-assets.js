@@ -13,7 +13,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const dir = path.join(__dirname, '..', 'public');
-const ASSETS = ['terra.css', 'site.css', 'home.css', 'artigo.css', 'script.js'];
+const ASSETS = ['terra.css', 'site.css', 'home.css', 'artigo.css', 'blog.css', 'script.js'];
 
 const hashes = {};
 for (const a of ASSETS) {

@@ -18,13 +18,13 @@
     <meta name="twitter:description" content="Diário de Bordo da Terra Venture: histórias, guias e inspiração para a sua próxima grande viagem.">
     <meta name="twitter:image" content="https://terraventureviagens.com.br/og-image.jpg">
     <link rel="icon" type="image/webp" href="icon.webp">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all';this.onload=null">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-    <link rel="stylesheet" href="terra.css?v=5dd8ebc7">
+    <link rel="preload" href="fonts/figtree-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/fraunces-logo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="site.css?v=bc3bb947">
+    <link rel="stylesheet" href="blog.css?v=b9648f0c">
     <meta name="description" content="Diário de Bordo da Terra Venture: histórias, guias e inspiração para a sua próxima grande viagem.">
     <!-- Meta Pixel Code -->
     <script>
@@ -33,452 +33,452 @@
     </script>
     <noscript><img alt="" height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1383241600338162&ev=PageView&noscript=1"/></noscript>
 </head>
-<body>
+
+<body class="blog-lista">
+
+    <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
     <header class="navbar" id="navbar">
-        <div class="container nav-container">
+        <div class="wrap nav-container">
             <a href="/" class="logo">Terra Venture</a>
-            <nav>
-                <ul class="nav-links">
+            <nav aria-label="Principal">
+                <ul class="nav-links" id="menu">
                     <li><a href="/destinos">Destinos</a></li>
-                    <li><a href="/servicos">Serviços</a></li>
                     <li><a href="/cruzeiros">Cruzeiros</a></li>
-                    <li><a href="/melhor-epoca">Melhor Época</a></li>
-                    <li><a href="/blog">Diário</a></li>
-                    <li><a href="/historia">A Terra Venture</a></li>
-                    <li><a href="https://wa.me/5551994596233?text=Olá! Gostaria de uma consultoria de viagem." class="btn-primary nav-btn" target="_blank" rel="noopener">Falar no WhatsApp</a></li>
+                    <li><a href="/blog" aria-current="page">Diário</a></li>
+                    <li><a href="/historia">Sobre</a></li>
+                    <li><a href="https://wa.me/5551994596233?text=Olá! Gostaria de uma consultoria de viagem." class="btn btn-verde btn-pequeno nav-btn" target="_blank" rel="noopener">Conversar</a></li>
                 </ul>
             </nav>
-            <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+            <button type="button" class="menu-toggle" id="mobile-menu" aria-label="Abrir o menu" aria-controls="menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
         </div>
     </header>
 
-    <section class="page-hero">
-        <div class="page-hero-bg"><img src="https://images.pexels.com/photos/3155666/pexels-photo-3155666.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Bangalô sobre a água ao pôr do sol, cenário de viagem tropical" loading="eager"></div>
-        <div class="container">
-            <span class="eyebrow">Diário de Bordo</span>
-            <h1>Histórias que inspiram partidas</h1>
-            <p>Guias, bastidores e inspiração para transformar vontade de viajar em próxima viagem.</p>
+    <main id="conteudo">
+    <section class="lista-topo">
+        <div class="wrap">
+            <span class="pilula">Diário de Bordo</span>
+            <h1>Histórias que <mark>inspiram partidas</mark></h1>
+            <p class="lista-sub">Guias, bastidores e inspiração para transformar vontade de viajar em próxima viagem.</p>
         </div>
     </section>
 
     <section class="blog-section">
-        <div class="container">
-            <div class="dest-filters blog-filter">
-                <div class="dest-filter-row">
-                    <button class="dest-chip active" data-filter="all" type="button">Todos</button>
-                    <button class="dest-chip" data-filter="destinos" type="button">Destinos</button>
-                    <button class="dest-chip" data-filter="incriveis" type="button">Incríveis</button>
-                    <button class="dest-chip" data-filter="viajantes" type="button">Para Viajantes</button>
-                    <button class="dest-chip" data-filter="brasil" type="button">Pelo Brasil</button>
-                </div>
+        <div class="wrap">
+            <div class="tabs blog-filter" role="group" aria-label="Filtrar os textos por assunto">
+                <button class="tab on" data-filter="all" type="button" aria-pressed="true">Todos</button>
+                <button class="tab" data-filter="destinos" type="button" aria-pressed="false">Destinos</button>
+                <button class="tab" data-filter="incriveis" type="button" aria-pressed="false">Incríveis</button>
+                <button class="tab" data-filter="viajantes" type="button" aria-pressed="false">Para Viajantes</button>
+                <button class="tab" data-filter="brasil" type="button" aria-pressed="false">Pelo Brasil</button>
             </div>
             <div class="blog-grid" id="blog-grid">
                 <a href="/blog-bonito-ms-como-planejar" class="blog-card blog-featured" data-category="brasil">
                     <div class="blog-card-img">
-                        <img width="1200" height="800" loading="lazy" decoding="async" src="bonito-ms.webp" alt="Visitantes diante do lago azul de uma gruta em Bonito, no Mato Grosso do Sul">
+                        <img width="1200" height="800" fetchpriority="high" decoding="async" src="bonito-ms.webp" srcset="blog-mini/bonito-ms.webp 720w, bonito-ms.webp 1200w" sizes="(max-width: 960px) 92vw, 55vw" alt="Visitantes diante do lago azul de uma gruta em Bonito, no Mato Grosso do Sul">
                         <span class="blog-tag">Pelo Brasil</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 12 de Novembro, 2026</span>
-                        <h3>Bonito, MS: Como Montar os Passeios Sem Perder Vaga</h3>
+                        <span class="blog-card-date">12 de Novembro, 2026</span>
+                        <h2>Bonito, MS: Como Montar os Passeios Sem Perder Vaga</h2>
                         <p>Passeios com vaga limitada, época da água clara e quantos dias ficar.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-foz-do-iguacu-cataratas" class="blog-card" data-category="brasil">
                     <div class="blog-card-img">
-                        <img width="1200" height="800" loading="lazy" decoding="async" src="cataratas-do-iguacu.webp" alt="Quedas das Cataratas do Iguaçu cercadas de floresta, com neblina da água no ar">
+                        <img width="1200" height="800" loading="lazy" decoding="async" src="cataratas-do-iguacu.webp" srcset="blog-mini/cataratas-do-iguacu.webp 720w, cataratas-do-iguacu.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Quedas das Cataratas do Iguaçu cercadas de floresta, com neblina da água no ar">
                         <span class="blog-tag">Pelo Brasil</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 12 de Novembro, 2026</span>
-                        <h3>Foz do Iguaçu: Cataratas dos Dois Lados</h3>
+                        <span class="blog-card-date">12 de Novembro, 2026</span>
+                        <h2>Foz do Iguaçu: Cataratas dos Dois Lados</h2>
                         <p>O que muda entre o lado brasileiro e o argentino, e como combinar os dois.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-lencois-maranhenses-quando-ir" class="blog-card" data-category="brasil">
                     <div class="blog-card-img">
-                        <img width="1200" height="800" loading="lazy" decoding="async" src="lencois-maranhenses.webp" alt="Dunas brancas dos Lençóis Maranhenses com lagoas de água azul entre elas">
+                        <img width="1200" height="800" loading="lazy" decoding="async" src="lencois-maranhenses.webp" srcset="blog-mini/lencois-maranhenses.webp 720w, lencois-maranhenses.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Dunas brancas dos Lençóis Maranhenses com lagoas de água azul entre elas">
                         <span class="blog-tag">Pelo Brasil</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 12 de Novembro, 2026</span>
-                        <h3>Lençóis Maranhenses: Quando as Lagoas Estão Cheias</h3>
+                        <span class="blog-card-date">12 de Novembro, 2026</span>
+                        <h2>Lençóis Maranhenses: Quando as Lagoas Estão Cheias</h2>
                         <p>As lagoas mudam ao longo do ano. Quando ir e como se mover pelas dunas.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-florianopolis-qual-praia" class="blog-card" data-category="brasil">
                     <div class="blog-card-img">
-                        <img width="1200" height="800" loading="lazy" decoding="async" src="florianopolis-praia.webp" alt="Praia de Florianópolis com ondas, faixa de areia e morros ao fundo">
+                        <img width="1200" height="800" loading="lazy" decoding="async" src="florianopolis-praia.webp" srcset="blog-mini/florianopolis-praia.webp 720w, florianopolis-praia.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Praia de Florianópolis com ondas, faixa de areia e morros ao fundo">
                         <span class="blog-tag">Santa Catarina</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 11 de Novembro, 2026</span>
-                        <h3>Florianópolis: Como Escolher a Praia Certa</h3>
+                        <span class="blog-card-date">11 de Novembro, 2026</span>
+                        <h2>Florianópolis: Como Escolher a Praia Certa</h2>
                         <p>Norte, leste ou sul: escolher o lado da ilha vale mais que escolher a praia.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-serra-catarinense-urubici-sao-joaquim" class="blog-card" data-category="brasil">
                     <div class="blog-card-img">
-                        <img width="1200" height="800" loading="lazy" decoding="async" src="serra-catarinense-urubici.webp" alt="Pedra Furada, arco natural de rocha na serra, perto de Urubici, em Santa Catarina">
+                        <img width="1200" height="800" loading="lazy" decoding="async" src="serra-catarinense-urubici.webp" srcset="blog-mini/serra-catarinense-urubici.webp 720w, serra-catarinense-urubici.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Pedra Furada, arco natural de rocha na serra, perto de Urubici, em Santa Catarina">
                         <span class="blog-tag">Santa Catarina</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 11 de Novembro, 2026</span>
-                        <h3>Serra Catarinense: Urubici, São Joaquim e a Chance de Ver Neve</h3>
+                        <span class="blog-card-date">11 de Novembro, 2026</span>
+                        <h2>Serra Catarinense: Urubici, São Joaquim e a Chance de Ver Neve</h2>
                         <p>Frio, geada, cânions e a chance de neve. Como planejar a serra de Santa Catarina.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-canions-aparados-da-serra" class="blog-card" data-category="brasil">
                     <div class="blog-card-img">
-                        <img width="1200" height="800" loading="lazy" decoding="async" src="canions-aparados-da-serra.webp" alt="Cânion na região dos Aparados da Serra, com paredões de rocha e campos de altitude no topo">
+                        <img width="1200" height="800" loading="lazy" decoding="async" src="canions-aparados-da-serra.webp" srcset="blog-mini/canions-aparados-da-serra.webp 720w, canions-aparados-da-serra.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Cânion na região dos Aparados da Serra, com paredões de rocha e campos de altitude no topo">
                         <span class="blog-tag">Rio Grande do Sul</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 10 de Novembro, 2026</span>
-                        <h3>Cânions de Aparados da Serra: Itaimbezinho e Fortaleza</h3>
+                        <span class="blog-card-date">10 de Novembro, 2026</span>
+                        <h2>Cânions de Aparados da Serra: Itaimbezinho e Fortaleza</h2>
                         <p>Itaimbezinho e Fortaleza: neblina, estrada, entrada nos parques e como dividir os dias.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-rota-romantica-vale-dos-sinos" class="blog-card" data-category="brasil">
                     <div class="blog-card-img">
-                        <img width="1200" height="800" loading="lazy" decoding="async" src="rota-romantica-rs.webp" alt="Praça florida em Nova Petrópolis, na Rota Romântica, com casas de estilo alemão ao fundo">
+                        <img width="1200" height="800" loading="lazy" decoding="async" src="rota-romantica-rs.webp" srcset="blog-mini/rota-romantica-rs.webp 720w, rota-romantica-rs.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Praça florida em Nova Petrópolis, na Rota Romântica, com casas de estilo alemão ao fundo">
                         <span class="blog-tag">Rio Grande do Sul</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 10 de Novembro, 2026</span>
-                        <h3>Rota Romântica: Um Fim de Semana Entre o Vale dos Sinos e a Serra</h3>
+                        <span class="blog-card-date">10 de Novembro, 2026</span>
+                        <h2>Rota Romântica: Um Fim de Semana Entre o Vale dos Sinos e a Serra</h2>
                         <p>O caminho de influência alemã entre o Vale dos Sinos e a Serra, com café colonial.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-gramado-canela-como-planejar" class="blog-card" data-category="brasil">
                     <div class="blog-card-img">
-                        <img width="1200" height="800" loading="lazy" decoding="async" src="gramado-serra-gaucha.webp" alt="Portal de entrada de Gramado, na Serra Gaúcha, com torres de telhado pontiagudo e canteiros de flores">
+                        <img width="1200" height="800" loading="lazy" decoding="async" src="gramado-serra-gaucha.webp" srcset="blog-mini/gramado-serra-gaucha.webp 720w, gramado-serra-gaucha.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Portal de entrada de Gramado, na Serra Gaúcha, com torres de telhado pontiagudo e canteiros de flores">
                         <span class="blog-tag">Rio Grande do Sul</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 9 de Novembro, 2026</span>
-                        <h3>Gramado e Canela: Como Planejar Sem Cair nas Filas</h3>
+                        <span class="blog-card-date">9 de Novembro, 2026</span>
+                        <h2>Gramado e Canela: Como Planejar Sem Cair nas Filas</h2>
                         <p>Quando ir, quantos dias ficar e como fugir da multidão na Serra Gaúcha.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-vale-dos-vinhedos-bento-goncalves" class="blog-card" data-category="brasil">
                     <div class="blog-card-img">
-                        <img width="1200" height="800" loading="lazy" decoding="async" src="vale-dos-vinhedos.webp" alt="Parreirais e ciprestes no Vale dos Vinhedos, em Bento Gonçalves, com um hotel ao fundo">
+                        <img width="1200" height="800" loading="lazy" decoding="async" src="vale-dos-vinhedos.webp" srcset="blog-mini/vale-dos-vinhedos.webp 720w, vale-dos-vinhedos.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Parreirais e ciprestes no Vale dos Vinhedos, em Bento Gonçalves, com um hotel ao fundo">
                         <span class="blog-tag">Rio Grande do Sul</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 9 de Novembro, 2026</span>
-                        <h3>Vale dos Vinhedos: Como Visitar Vinícolas Sem Pressa</h3>
+                        <span class="blog-card-date">9 de Novembro, 2026</span>
+                        <h2>Vale dos Vinhedos: Como Visitar Vinícolas Sem Pressa</h2>
                         <p>Quantas vinícolas por dia, quando é a vindima e quem dirige.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-voos-longos" class="blog-card" data-category="viajantes">
                     <div class="blog-card-img">
-                        <img width="1080" height="1350" loading="lazy" decoding="async" src="blog-cabine-voo-longo.webp" alt="Cabine de uma aeronave de corredor duplo vista de trás, com telas individuais acesas nos encostos">
+                        <img width="1080" height="1350" loading="lazy" decoding="async" src="blog-cabine-voo-longo.webp" srcset="blog-mini/blog-cabine-voo-longo.webp 720w, blog-cabine-voo-longo.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Cabine de uma aeronave de corredor duplo vista de trás, com telas individuais acesas nos encostos">
                         <span class="blog-tag">Dicas para Viajantes</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 6 de Novembro, 2026</span>
-                        <h3>Voos Longos: Como Escolher a Conexão, o Assento e Chegar Inteiro</h3>
+                        <span class="blog-card-date">6 de Novembro, 2026</span>
+                        <h2>Voos Longos: Como Escolher a Conexão, o Assento e Chegar Inteiro</h2>
                         <p>Tempo de conexão, escolha de assento e o que de fato reduz o jet lag.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-noronha-como-planejar" class="blog-card" data-category="destinos">
                     <div class="blog-card-img">
-                        <img width="1200" height="800" loading="lazy" decoding="async" src="noronha-litoral-pico.webp" alt="Litoral de Fernando de Noronha, com o morro rochoso ao fundo e o mar verde-azulado">
+                        <img width="1200" height="800" loading="lazy" decoding="async" src="noronha-litoral-pico.webp" srcset="blog-mini/noronha-litoral-pico.webp 720w, noronha-litoral-pico.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Litoral de Fernando de Noronha, com o morro rochoso ao fundo e o mar verde-azulado">
                         <span class="blog-tag">Dicas em Destinos</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 30 de Outubro, 2026</span>
-                        <h3>Fernando de Noronha: Como Planejar a Viagem</h3>
+                        <span class="blog-card-date">30 de Outubro, 2026</span>
+                        <h2>Fernando de Noronha: Como Planejar a Viagem</h2>
                         <p>Taxa de preservação, época do ano, voos e passeios com vaga limitada.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-viajar-com-criancas-pequenas" class="blog-card" data-category="viajantes">
                     <div class="blog-card-img">
-                        <img width="861" height="1165" loading="lazy" decoding="async" src="blog-criancas-aeroporto.webp" alt="Duas crianças pequenas de mochila, vistas de costas, olhando os aviões pela vidraça do portão de embarque">
+                        <img width="861" height="1165" loading="lazy" decoding="async" src="blog-criancas-aeroporto.webp" srcset="blog-mini/blog-criancas-aeroporto.webp 720w, blog-criancas-aeroporto.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Duas crianças pequenas de mochila, vistas de costas, olhando os aviões pela vidraça do portão de embarque">
                         <span class="blog-tag">Dicas para Viajantes</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 23 de Outubro, 2026</span>
-                        <h3>Viajar com Crianças Pequenas: O Que Muda no Planejamento</h3>
+                        <span class="blog-card-date">23 de Outubro, 2026</span>
+                        <h2>Viajar com Crianças Pequenas: O Que Muda no Planejamento</h2>
                         <p>Ritmo, documentação, voo e hospedagem quando a viagem inclui quem tem menos de seis anos.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-quando-algo-da-errado" class="blog-card" data-category="viajantes">
                     <div class="blog-card-img">
-                        <img width="736" height="1105" loading="lazy" decoding="async" src="blog-bagagem-esteira.webp" alt="Malas de viagem com etiquetas de despacho girando na esteira de bagagem de um aeroporto">
+                        <img width="736" height="1105" loading="lazy" decoding="async" src="blog-bagagem-esteira.webp" srcset="blog-mini/blog-bagagem-esteira.webp 720w, blog-bagagem-esteira.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Malas de viagem com etiquetas de despacho girando na esteira de bagagem de um aeroporto">
                         <span class="blog-tag">Dicas para Viajantes</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 16 de Outubro, 2026</span>
-                        <h3>Quando Algo Dá Errado: Voo Cancelado, Bagagem Extraviada e Seus Direitos</h3>
+                        <span class="blog-card-date">16 de Outubro, 2026</span>
+                        <h2>Quando Algo Dá Errado: Voo Cancelado, Bagagem Extraviada e Seus Direitos</h2>
                         <p>O que fazer nas primeiras horas de um cancelamento ou extravio, e o que você pode exigir.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-documentos-para-viajar" class="blog-card" data-category="viajantes">
                     <div class="blog-card-img">
-                        <img width="1400" height="934" loading="lazy" decoding="async" src="blog-passaportes-documentos.webp" alt="Passaportes europeus sobre tecido cinza, ao lado de cartões de embarque">
+                        <img width="1400" height="934" loading="lazy" decoding="async" src="blog-passaportes-documentos.webp" srcset="blog-mini/blog-passaportes-documentos.webp 720w, blog-passaportes-documentos.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Passaportes europeus sobre tecido cinza, ao lado de cartões de embarque">
                         <span class="blog-tag">Dicas para Viajantes</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 6 de Outubro, 2026</span>
-                        <h3>Documentos para Viajar: O Que Conferir Antes de Comprar a Passagem</h3>
+                        <span class="blog-card-date">6 de Outubro, 2026</span>
+                        <h2>Documentos para Viajar: O Que Conferir Antes de Comprar a Passagem</h2>
                         <p>Validade de passaporte, visto e as exigências que só aparecem no balcão do check-in.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-dinheiro-na-viagem" class="blog-card" data-category="viajantes">
                     <div class="blog-card-img">
-                        <img width="1280" height="854" loading="lazy" decoding="async" src="blog-moedas-internacionais.webp" alt="Nota de um dólar americano sobre cédulas de vários países espalhadas">
+                        <img width="1280" height="854" loading="lazy" decoding="async" src="blog-moedas-internacionais.webp" srcset="blog-mini/blog-moedas-internacionais.webp 720w, blog-moedas-internacionais.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Nota de um dólar americano sobre cédulas de vários países espalhadas">
                         <span class="blog-tag">Dicas para Viajantes</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 28 de Setembro, 2026</span>
-                        <h3>Dinheiro na Viagem: Câmbio, Cartão e Quanto Levar em Espécie</h3>
+                        <span class="blog-card-date">28 de Setembro, 2026</span>
+                        <h2>Dinheiro na Viagem: Câmbio, Cartão e Quanto Levar em Espécie</h2>
                         <p>Como dividir entre espécie, cartão e conta internacional sem pagar à toa nem ficar na mão.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-patagonia-quando-ir" class="blog-card" data-category="destinos">
                     <div class="blog-card-img">
-                        <img width="1500" height="844" loading="lazy" decoding="async" src="blog_patagonia_roteiro.webp" alt="Patagônia: Quando Ir e Como Montar o Roteiro Perfeito">
+                        <img width="1500" height="844" loading="lazy" decoding="async" src="blog_patagonia_roteiro.webp" srcset="blog-mini/blog_patagonia_roteiro.webp 720w, blog_patagonia_roteiro.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Patagônia: Quando Ir e Como Montar o Roteiro Perfeito">
                         <span class="blog-tag">Dicas em Destinos</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 18 de Setembro, 2026</span>
-                        <h3>Patagônia: Quando Ir e Como Montar o Roteiro Perfeito</h3>
+                        <span class="blog-card-date">18 de Setembro, 2026</span>
+                        <h2>Patagônia: Quando Ir e Como Montar o Roteiro Perfeito</h2>
                         <p>A janela certa, quantos dias reservar e a decisão entre lado chileno e argentino.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-petra-amanhecer" class="blog-card" data-category="incriveis">
                     <div class="blog-card-img">
-                        <img width="1200" height="1500" loading="lazy" decoding="async" src="blog_petra_amanhecer.webp" alt="Petra ao Amanhecer: A Cidade Rosa Sem Multidões">
+                        <img width="1200" height="1500" loading="lazy" decoding="async" src="blog_petra_amanhecer.webp" srcset="blog-mini/blog_petra_amanhecer.webp 720w, blog_petra_amanhecer.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Petra ao Amanhecer: A Cidade Rosa Sem Multidões">
                         <span class="blog-tag">Destinos Incríveis</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 11 de Setembro, 2026</span>
-                        <h3>Petra ao Amanhecer: A Cidade Rosa Sem Multidões</h3>
+                        <span class="blog-card-date">11 de Setembro, 2026</span>
+                        <h2>Petra ao Amanhecer: A Cidade Rosa Sem Multidões</h2>
                         <p>Como atravessar o Siq no silêncio e ver o Tesouro antes que o dia comece.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-banff-quando-ir" class="blog-card" data-category="incriveis">
                     <div class="blog-card-img">
-                        <img width="1200" height="800" loading="lazy" decoding="async" src="banff-canoas-verao.webp" alt="Canoas num lago de água turquesa cercado de montanhas, no verão em Banff">
+                        <img width="1200" height="800" loading="lazy" decoding="async" src="banff-canoas-verao.webp" srcset="blog-mini/banff-canoas-verao.webp 720w, banff-canoas-verao.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Canoas num lago de água turquesa cercado de montanhas, no verão em Banff">
                         <span class="blog-tag">Destinos Incríveis</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 3 de Setembro, 2026</span>
-                        <h3>Banff e as Rochosas Canadenses: Quando Ir e Como Se Mover</h3>
+                        <span class="blog-card-date">3 de Setembro, 2026</span>
+                        <h2>Banff e as Rochosas Canadenses: Quando Ir e Como Se Mover</h2>
                         <p>Verão, outono ou inverno: a época define a viagem. E como se mover pelo parque.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-amalfitana-de-barco" class="blog-card" data-category="incriveis">
                     <div class="blog-card-img">
-                        <img width="1125" height="1500" loading="lazy" decoding="async" src="blog_amalfitana_barco.webp" alt="Costa Amalfitana de Barco: A Itália que Poucos Veem">
+                        <img width="1125" height="1500" loading="lazy" decoding="async" src="blog_amalfitana_barco.webp" srcset="blog-mini/blog_amalfitana_barco.webp 720w, blog_amalfitana_barco.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Costa Amalfitana de Barco: A Itália que Poucos Veem">
                         <span class="blog-tag">Experiências Únicas</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 26 de Agosto, 2026</span>
-                        <h3>Costa Amalfitana de Barco: A Itália que Poucos Veem</h3>
+                        <span class="blog-card-date">26 de Agosto, 2026</span>
+                        <h2>Costa Amalfitana de Barco: A Itália que Poucos Veem</h2>
                         <p>Por que trocar a estrada pelo mar muda completamente a experiência na Campânia.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-marrocos-alem-marrakech" class="blog-card" data-category="destinos">
                     <div class="blog-card-img">
-                        <img width="1019" height="1500" loading="lazy" decoding="async" src="blog_marrocos_deserto.webp" alt="Marrocos Além de Marrakech: Deserto, Atlas e Riads">
+                        <img width="1019" height="1500" loading="lazy" decoding="async" src="blog_marrocos_deserto.webp" srcset="blog-mini/blog_marrocos_deserto.webp 720w, blog_marrocos_deserto.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Marrocos Além de Marrakech: Deserto, Atlas e Riads">
                         <span class="blog-tag">Dicas em Destinos</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 14 de Agosto, 2026</span>
-                        <h3>Marrocos Além de Marrakech: Deserto, Atlas e Riads</h3>
+                        <span class="blog-card-date">14 de Agosto, 2026</span>
+                        <h2>Marrocos Além de Marrakech: Deserto, Atlas e Riads</h2>
                         <p>O país inteiro cabe em dez dias, e a medina é só o começo da história.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-seguro-viagem" class="blog-card" data-category="viajantes">
                     <div class="blog-card-img">
-                        <img width="1500" height="1000" loading="lazy" decoding="async" src="blog_seguro_viagem.webp" alt="Seguro Viagem: O Que Realmente Importa na Hora de Escolher">
+                        <img width="1500" height="1000" loading="lazy" decoding="async" src="blog_seguro_viagem.webp" srcset="blog-mini/blog_seguro_viagem.webp 720w, blog_seguro_viagem.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Seguro Viagem: O Que Realmente Importa na Hora de Escolher">
                         <span class="blog-tag">Dicas para Viajantes</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 6 de Agosto, 2026</span>
-                        <h3>Seguro Viagem: O Que Realmente Importa na Hora de Escolher</h3>
+                        <span class="blog-card-date">6 de Agosto, 2026</span>
+                        <h2>Seguro Viagem: O Que Realmente Importa na Hora de Escolher</h2>
                         <p>Cobertura mínima, letras miúdas e os erros que só aparecem quando você precisa acionar.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-melhor-epoca-viajar" class="blog-card" data-category="viajantes">
                     <div class="blog-card-img">
-                        <img width="1000" height="1500" loading="lazy" decoding="async" src="blog_melhor_epoca.webp" alt="Melhor Época para Viajar: Um Guia por Estação e Continente">
+                        <img width="1000" height="1500" loading="lazy" decoding="async" src="blog_melhor_epoca.webp" srcset="blog-mini/blog_melhor_epoca.webp 720w, blog_melhor_epoca.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Melhor Época para Viajar: Um Guia por Estação e Continente">
                         <span class="blog-tag">Dicas para Viajantes</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 30 de Julho, 2026</span>
-                        <h3>Melhor Época para Viajar: Um Guia por Estação e Continente</h3>
+                        <span class="blog-card-date">30 de Julho, 2026</span>
+                        <h2>Melhor Época para Viajar: Um Guia por Estação e Continente</h2>
                         <p>Alta, baixa e a temporada de ombro, o segredo de quem viaja bem gastando menos.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-viagem-multigeracional" class="blog-card" data-category="viajantes">
                     <div class="blog-card-img">
-                        <img width="640" height="640" loading="lazy" decoding="async" src="blog_trilha.webp" alt="Como Organizar uma Viagem Multigeracional Inesquecível">
+                        <img width="640" height="640" loading="lazy" decoding="async" src="blog_trilha.webp" srcset="blog-mini/blog_trilha.webp 720w, blog_trilha.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Como Organizar uma Viagem Multigeracional Inesquecível">
                         <span class="blog-tag">Dicas para Viajantes</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 23 de Julho, 2026</span>
-                        <h3>Como Organizar uma Viagem Multigeracional Inesquecível</h3>
+                        <span class="blog-card-date">23 de Julho, 2026</span>
+                        <h2>Como Organizar uma Viagem Multigeracional Inesquecível</h2>
                         <p>Equilibrando descanso, aventura e logística para avós, pais e netos sem perder o fôlego ou o encanto.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-rota-da-seda-uzbequistao" class="blog-card" data-category="destinos">
                     <div class="blog-card-img">
-                        <img width="640" height="640" loading="lazy" decoding="async" src="blog_uzbequistao.webp" alt="Explorando a Rota da Seda: Mistério e Azulejos no Uzbequistão">
+                        <img width="640" height="640" loading="lazy" decoding="async" src="blog_uzbequistao.webp" srcset="blog-mini/blog_uzbequistao.webp 720w, blog_uzbequistao.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Explorando a Rota da Seda: Mistério e Azulejos no Uzbequistão">
                         <span class="blog-tag">Destinos Incríveis</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 10 de Julho, 2026</span>
-                        <h3>Explorando a Rota da Seda: Mistério e Azulejos no Uzbequistão</h3>
+                        <span class="blog-card-date">10 de Julho, 2026</span>
+                        <h2>Explorando a Rota da Seda: Mistério e Azulejos no Uzbequistão</h2>
                         <p>A reabertura suntuosa do coração da Eurásia atrai viajantes experientes em busca das madrasas com mosaicos.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-retiros-wellness-suica" class="blog-card" data-category="viajantes">
                     <div class="blog-card-img">
-                        <img width="640" height="640" loading="lazy" decoding="async" src="santiago_vinicola.webp" alt="Retiros de Wellness na Suíça: Reiniciando Corpo e Mente">
+                        <img width="640" height="640" loading="lazy" decoding="async" src="santiago_vinicola.webp" srcset="blog-mini/santiago_vinicola.webp 720w, santiago_vinicola.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Retiros de Wellness na Suíça: Reiniciando Corpo e Mente">
                         <span class="blog-tag">Bem-estar</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 6 de Julho, 2026</span>
-                        <h3>Retiros de Wellness na Suíça: Reiniciando Corpo e Mente</h3>
+                        <span class="blog-card-date">6 de Julho, 2026</span>
+                        <h2>Retiros de Wellness na Suíça: Reiniciando Corpo e Mente</h2>
                         <p>A medicina alpina do futuro aliada à pureza das paisagens lacustres forma o verdadeiro epítome do luxo em saúde.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-italia-10-dias-roteiro" class="blog-card" data-category="destinos">
                     <div class="blog-card-img">
-                        <img width="1200" height="675" loading="lazy" decoding="async" src="costa-amalfitana-positano-colorido.webp" alt="Casas coloridas de Positano na encosta, com o mar azul ao fundo">
+                        <img width="1200" height="675" loading="lazy" decoding="async" src="costa-amalfitana-positano-colorido.webp" srcset="blog-mini/costa-amalfitana-positano-colorido.webp 720w, costa-amalfitana-positano-colorido.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Casas coloridas de Positano na encosta, com o mar azul ao fundo">
                         <span class="blog-tag">Dicas em Destinos</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 26 de Junho, 2026</span>
-                        <h3>Roteiro de 10 Dias na Itália: Como Dividir as Cidades</h3>
+                        <span class="blog-card-date">26 de Junho, 2026</span>
+                        <h2>Roteiro de 10 Dias na Itália: Como Dividir as Cidades</h2>
                         <p>Roma, Florença e Veneza em dez dias, com trem entre as cidades e noites bem divididas.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-maldivas-vs-seychelles" class="blog-card" data-category="destinos">
                     <div class="blog-card-img">
-                        <img width="640" height="640" loading="lazy" decoding="async" src="blog_maldivas.webp" alt="Maldivas vs. Seychelles: Qual Paraíso Escolher?">
+                        <img width="640" height="640" loading="lazy" decoding="async" src="blog_maldivas.webp" srcset="blog-mini/blog_maldivas.webp 720w, blog_maldivas.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Maldivas vs. Seychelles: Qual Paraíso Escolher?">
                         <span class="blog-tag">Destinos Incríveis</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 17 de Junho, 2026</span>
-                        <h3>Maldivas vs. Seychelles: Qual Paraíso Escolher?</h3>
+                        <span class="blog-card-date">17 de Junho, 2026</span>
+                        <h2>Maldivas vs. Seychelles: Qual Paraíso Escolher?</h2>
                         <p>A eterna dúvida do Oceano Índico: bangalôs sobre as águas ou enormes rochas de granito cercadas por tartarugas.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-malas-safari" class="blog-card" data-category="viajantes">
                     <div class="blog-card-img">
-                        <img width="640" height="640" loading="lazy" decoding="async" src="tanzania.webp" alt="O Guia Definitivo para Fazer as Malas para um Safári de Luxo">
+                        <img width="640" height="640" loading="lazy" decoding="async" src="tanzania.webp" srcset="blog-mini/tanzania.webp 720w, tanzania.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="O Guia Definitivo para Fazer as Malas para um Safári de Luxo">
                         <span class="blog-tag">Dicas para Viajantes</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 10 de Junho, 2026</span>
-                        <h3>O Guia Definitivo para Fazer as Malas para um Safári de Luxo</h3>
+                        <span class="blog-card-date">10 de Junho, 2026</span>
+                        <h2>O Guia Definitivo para Fazer as Malas para um Safári de Luxo</h2>
                         <p>Entenda por que tons neutros e tecidos tecnológicos são seus melhores amigos na África.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-glamping-atacama" class="blog-card" data-category="destinos">
                     <div class="blog-card-img">
-                        <img width="640" height="640" loading="lazy" decoding="async" src="blog_atacama.webp" alt="Glamping no Deserto de Atacama: Luxo sob o Céu Estrelado">
+                        <img width="640" height="640" loading="lazy" decoding="async" src="blog_atacama.webp" srcset="blog-mini/blog_atacama.webp 720w, blog_atacama.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Glamping no Deserto de Atacama: Luxo sob o Céu Estrelado">
                         <span class="blog-tag">Dicas em Destinos</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 1 de Junho, 2026</span>
-                        <h3>Glamping no Deserto de Atacama: Luxo sob o Céu Estrelado</h3>
+                        <span class="blog-card-date">1 de Junho, 2026</span>
+                        <h2>Glamping no Deserto de Atacama: Luxo sob o Céu Estrelado</h2>
                         <p>A experiência transformadora de dormir em lodges exclusivas no deserto mais árido do planeta.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-gastronomia-san-sebastian" class="blog-card" data-category="destinos">
                     <div class="blog-card-img">
-                        <img width="640" height="640" loading="lazy" decoding="async" src="santiago_mercado.webp" alt="Estrelas Michelin e Pintxos Mágicos em San Sebastián">
+                        <img width="640" height="640" loading="lazy" decoding="async" src="santiago_mercado.webp" srcset="blog-mini/santiago_mercado.webp 720w, santiago_mercado.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Estrelas Michelin e Pintxos Mágicos em San Sebastián">
                         <span class="blog-tag">Dicas em Destinos</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 22 de Maio, 2026</span>
-                        <h3>Estrelas Michelin e Pintxos Mágicos em San Sebastián</h3>
+                        <span class="blog-card-date">22 de Maio, 2026</span>
+                        <h2>Estrelas Michelin e Pintxos Mágicos em San Sebastián</h2>
                         <p>Descubra como uma pequena cidade litorânea no País Basco concentra a maior densidade de estrelas Michelin do mundo.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-expresso-do-oriente" class="blog-card" data-category="incriveis">
                     <div class="blog-card-img">
-                        <img width="640" height="640" loading="lazy" decoding="async" src="blog_orient_express.webp" alt="A Magia dos Trens de Luxo: A Bordo do Expresso do Oriente">
+                        <img width="640" height="640" loading="lazy" decoding="async" src="blog_orient_express.webp" srcset="blog-mini/blog_orient_express.webp 720w, blog_orient_express.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="A Magia dos Trens de Luxo: A Bordo do Expresso do Oriente">
                         <span class="blog-tag">Experiências Únicas</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 13 de Maio, 2026</span>
-                        <h3>A Magia dos Trens de Luxo: A Bordo do Expresso do Oriente</h3>
+                        <span class="blog-card-date">13 de Maio, 2026</span>
+                        <h2>A Magia dos Trens de Luxo: A Bordo do Expresso do Oriente</h2>
                         <p>O charme da Era Dourada das viagens ressurge sobre trilhos através da Europa em cabines de laca e cristal.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-esqui-courchevel" class="blog-card" data-category="incriveis">
                     <div class="blog-card-img">
-                        <img width="640" height="640" loading="lazy" decoding="async" src="blog_courchevel.webp" alt="Esqui em Courchevel: O Refúgio Europeu de Inverno Definitivo">
+                        <img width="640" height="640" loading="lazy" decoding="async" src="blog_courchevel.webp" srcset="blog-mini/blog_courchevel.webp 720w, blog_courchevel.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Esqui em Courchevel: O Refúgio Europeu de Inverno Definitivo">
                         <span class="blog-tag">Destinos Incríveis</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 7 de Maio, 2026</span>
-                        <h3>Esqui em Courchevel: O Refúgio Europeu de Inverno Definitivo</h3>
+                        <span class="blog-card-date">7 de Maio, 2026</span>
+                        <h2>Esqui em Courchevel: O Refúgio Europeu de Inverno Definitivo</h2>
                         <p>Pistas imaculadas, gastronomia estrelada e chalés aconchegantes no coração pulsante dos Alpes Franceses.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-balao-capadocia" class="blog-card" data-category="incriveis">
                     <div class="blog-card-img">
-                        <img width="640" height="640" loading="lazy" decoding="async" src="blog_capadocia.webp" alt="Passeio de Balão na Capadócia: Sinfonia de Cores ao Amanhecer">
+                        <img width="640" height="640" loading="lazy" decoding="async" src="blog_capadocia.webp" srcset="blog-mini/blog_capadocia.webp 720w, blog_capadocia.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Passeio de Balão na Capadócia: Sinfonia de Cores ao Amanhecer">
                         <span class="blog-tag">Destinos Incríveis</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 27 de Abril, 2026</span>
-                        <h3>Passeio de Balão na Capadócia: Sinfonia de Cores ao Amanhecer</h3>
+                        <span class="blog-card-date">27 de Abril, 2026</span>
+                        <h2>Passeio de Balão na Capadócia: Sinfonia de Cores ao Amanhecer</h2>
                         <p>Flutue serenamente entre as fadas de chaminé na Turquia num dos cartões postais alados mais belos do mundo.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-viajar-sozinho" class="blog-card" data-category="viajantes">
                     <div class="blog-card-img">
-                        <img width="1500" height="780" loading="lazy" decoding="async" src="historia-estrada-andes.webp" alt="Estrada de terra cortando um vale nos Andes, com a cordilheira ao fundo">
+                        <img width="1500" height="780" loading="lazy" decoding="async" src="historia-estrada-andes.webp" srcset="blog-mini/historia-estrada-andes.webp 720w, historia-estrada-andes.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Estrada de terra cortando um vale nos Andes, com a cordilheira ao fundo">
                         <span class="blog-tag">Dicas para Viajantes</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 20 de Abril, 2026</span>
-                        <h3>Viajar Sozinho: Como Planejar com Liberdade e Segurança</h3>
+                        <span class="blog-card-date">20 de Abril, 2026</span>
+                        <h2>Viajar Sozinho: Como Planejar com Liberdade e Segurança</h2>
                         <p>Primeiro destino, hospedagem, seguro e o que combinar com quem fica em casa.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-turismo-sustentavel" class="blog-card" data-category="viajantes">
@@ -487,10 +487,10 @@
                         <span class="blog-tag">Dicas para Viajantes</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 13 de Abril, 2026</span>
-                        <h3>Turismo Sustentável: Como Viajar Deixando Apenas Pegadas Boas</h3>
+                        <span class="blog-card-date">13 de Abril, 2026</span>
+                        <h2>Turismo Sustentável: Como Viajar Deixando Apenas Pegadas Boas</h2>
                         <p>Entenda as práticas que fazem da sua viagem uma força de proteção cultural e ambiental ao redor do planeta.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-slow-travel-europa" class="blog-card" data-category="incriveis">
@@ -499,10 +499,10 @@
                         <span class="blog-tag">Destinos Incríveis</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 3 de Abril, 2026</span>
-                        <h3>Slow Travel na Europa: Por Que Menos Países Significam Mais Viagem</h3>
+                        <span class="blog-card-date">3 de Abril, 2026</span>
+                        <h2>Slow Travel na Europa: Por Que Menos Países Significam Mais Viagem</h2>
                         <p>Saia do ritmo mecânico das maratonas turísticas e passe a viver a Europa e suas pequenas vilas no compasso que elas requerem.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-safari-fotografico" class="blog-card" data-category="viajantes">
@@ -511,10 +511,10 @@
                         <span class="blog-tag">Dicas para Viajantes</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 27 de Março, 2026</span>
-                        <h3>Como Planejar um Safári Fotográfico na África</h3>
+                        <span class="blog-card-date">27 de Março, 2026</span>
+                        <h2>Como Planejar um Safári Fotográfico na África</h2>
                         <p>Guia completo de planejamento para fotografia de vida selvagem. Equipamentos, destinos ideais e dicas de profissionais.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-rota-do-vinho-mendocina" class="blog-card" data-category="destinos">
@@ -523,34 +523,34 @@
                         <span class="blog-tag">Dicas em Destinos</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 19 de Março, 2026</span>
-                        <h3>Rota do Vinho: As 5 Vinícolas Imperdíveis em Mendoza</h3>
+                        <span class="blog-card-date">19 de Março, 2026</span>
+                        <h2>Rota do Vinho: As 5 Vinícolas Imperdíveis em Mendoza</h2>
                         <p>Um roteiro hedonista pelo melhor do enoturismo aos pés da majestosa Cordilheira dos Andes.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-primeira-trilha" class="blog-card" data-category="viajantes">
                     <div class="blog-card-img">
-                        <img width="640" height="640" loading="lazy" decoding="async" src="blog_trilha.webp" alt="5 Dicas Para Sua Primeira Trilha">
+                        <img width="640" height="640" loading="lazy" decoding="async" src="blog_trilha.webp" srcset="blog-mini/blog_trilha.webp 720w, blog_trilha.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="5 Dicas Para Sua Primeira Trilha">
                         <span class="blog-tag">Dicas para Viajantes</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 6 de Março, 2026</span>
-                        <h3>5 Dicas Para Sua Primeira Trilha</h3>
+                        <span class="blog-card-date">6 de Março, 2026</span>
+                        <h2>5 Dicas Para Sua Primeira Trilha</h2>
                         <p>Está pensando em fazer sua primeira trilha? Confira nossas dicas essenciais para uma experiência segura e prazerosa.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-mala-viagem-internacional" class="blog-card" data-category="viajantes">
                     <div class="blog-card-img">
-                        <img width="640" height="640" loading="lazy" decoding="async" src="blog_mala.webp" alt="Como Fazer a Mala Perfeita Para Viagens Internacionais">
+                        <img width="640" height="640" loading="lazy" decoding="async" src="blog_mala.webp" srcset="blog-mini/blog_mala.webp 720w, blog_mala.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Como Fazer a Mala Perfeita Para Viagens Internacionais">
                         <span class="blog-tag">Dicas para Viajantes</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 2 de Março, 2026</span>
-                        <h3>Como Fazer a Mala Perfeita Para Viagens Internacionais</h3>
+                        <span class="blog-card-date">2 de Março, 2026</span>
+                        <h2>Como Fazer a Mala Perfeita Para Viagens Internacionais</h2>
                         <p>Técnicas de organização, lista de essenciais e dicas de quem viaja o mundo para otimizar cada centímetro da sua mala.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-lua-de-mel-exclusiva" class="blog-card" data-category="incriveis">
@@ -559,22 +559,22 @@
                         <span class="blog-tag">Destinos Incríveis</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 18 de Fevereiro, 2026</span>
-                        <h3>Os 5 Destinos Mais Exclusivos para a Lua de Mel em 2026</h3>
+                        <span class="blog-card-date">18 de Fevereiro, 2026</span>
+                        <h2>Os 5 Destinos Mais Exclusivos para a Lua de Mel em 2026</h2>
                         <p>Pensando na lua de mel perfeita? Descubra propriedades de ultraluxo nas Maldivas, Seychelles, Polinésia Francesa e mais.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-passagem-aerea-o-que-conferir" class="blog-card" data-category="viajantes">
                     <div class="blog-card-img">
-                        <img width="1080" height="1350" loading="lazy" decoding="async" src="blog-cabine-voo-longo.webp" alt="Cabine de uma aeronave de corredor duplo vista da fileira de assentos">
+                        <img width="1080" height="1350" loading="lazy" decoding="async" src="blog-cabine-voo-longo.webp" srcset="blog-mini/blog-cabine-voo-longo.webp 720w, blog-cabine-voo-longo.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="Cabine de uma aeronave de corredor duplo vista da fileira de assentos">
                         <span class="blog-tag">Dicas para Viajantes</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 13 de Fevereiro, 2026</span>
-                        <h3>Passagem Aérea: O Que Conferir Antes de Pagar</h3>
+                        <span class="blog-card-date">13 de Fevereiro, 2026</span>
+                        <h2>Passagem Aérea: O Que Conferir Antes de Pagar</h2>
                         <p>Nome igual ao documento, bagagem inclusa, remarcação e conexão: o que olhar antes de pagar.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-japao-tradicao-futuro" class="blog-card" data-category="incriveis">
@@ -583,34 +583,34 @@
                         <span class="blog-tag">Destinos Incríveis</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 2 de Fevereiro, 2026</span>
-                        <h3>Japão: Onde Tradição Milenar Encontra o Futuro Tecnológico</h3>
+                        <span class="blog-card-date">2 de Fevereiro, 2026</span>
+                        <h2>Japão: Onde Tradição Milenar Encontra o Futuro Tecnológico</h2>
                         <p>Tóquio de néon, pacíficos templos xintoístas em Kyoto e a majestade do Monte Fuji nesta imersão absoluta do Japão.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-chapada-dos-veadeiros" class="blog-card" data-category="destinos">
                     <div class="blog-card-img">
-                        <img width="640" height="640" loading="lazy" decoding="async" src="blog_chapada.webp" alt="O Que Levar Para a Chapada dos Veadeiros">
+                        <img width="640" height="640" loading="lazy" decoding="async" src="blog_chapada.webp" srcset="blog-mini/blog_chapada.webp 720w, blog_chapada.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="O Que Levar Para a Chapada dos Veadeiros">
                         <span class="blog-tag">Dicas em Destinos</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 27 de Janeiro, 2026</span>
-                        <h3>O Que Levar Para a Chapada dos Veadeiros</h3>
+                        <span class="blog-card-date">27 de Janeiro, 2026</span>
+                        <h2>O Que Levar Para a Chapada dos Veadeiros</h2>
                         <p>Um checklist completo com tudo que você precisa colocar na mala para aproveitar ao máximo esse paraíso do cerrado brasileiro.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-aurora-boreal-islandia" class="blog-card" data-category="destinos">
                     <div class="blog-card-img">
-                        <img width="640" height="640" loading="lazy" decoding="async" src="islandia.webp" alt="A Magia da Aurora Boreal na Islândia">
+                        <img width="640" height="640" loading="lazy" decoding="async" src="islandia.webp" srcset="blog-mini/islandia.webp 720w, islandia.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 31vw" alt="A Magia da Aurora Boreal na Islândia">
                         <span class="blog-tag">Dicas em Destinos</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 16 de Janeiro, 2026</span>
-                        <h3>A Magia da Aurora Boreal na Islândia</h3>
+                        <span class="blog-card-date">16 de Janeiro, 2026</span>
+                        <h2>A Magia da Aurora Boreal na Islândia</h2>
                         <p>Planeje a viagem perfeita para ver o maior espetáculo de luzes da natureza no ártico islandês.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
                 <a href="/blog-arrumar-mala-inverno" class="blog-card" data-category="viajantes">
@@ -619,15 +619,16 @@
                         <span class="blog-tag">Dicas para Viajantes</span>
                     </div>
                     <div class="blog-card-body">
-                        <span class="blog-card-date"><i class="far fa-calendar-alt"></i> 8 de Janeiro, 2026</span>
-                        <h3>O Segredo das Camadas: Como Arrumar a Mala para a Neve</h3>
+                        <span class="blog-card-date">8 de Janeiro, 2026</span>
+                        <h2>O Segredo das Camadas: Como Arrumar a Mala para a Neve</h2>
                         <p>Não leve peso morto. Aprenda a técnica das três camadas para se manter aquecido nos climas mais gelados do planeta.</p>
-                        <span class="blog-read-more">Leia mais <i class="fas fa-arrow-right"></i></span>
+                        <span class="blog-read-more">Ler o artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
             </div>
         </div>
     </section>
+    </main>
 
     <footer class="footer">
         <div class="footer-main">
@@ -688,12 +689,12 @@
 
     <script>
     (function(){
-        var chips=document.querySelectorAll(".blog-filter .dest-chip");
+        var chips=document.querySelectorAll(".blog-filter .tab");
         var cards=document.querySelectorAll("#blog-grid .blog-card");
         chips.forEach(function(ch){
             ch.addEventListener("click",function(){
-                chips.forEach(function(x){x.classList.remove("active");});
-                ch.classList.add("active");
+                chips.forEach(function(x){x.classList.remove("on");x.setAttribute("aria-pressed","false");});
+                ch.classList.add("on");ch.setAttribute("aria-pressed","true");
                 var f=ch.dataset.filter;
                 cards.forEach(function(c){
                     var show=(f==="all"||c.dataset.category===f);
