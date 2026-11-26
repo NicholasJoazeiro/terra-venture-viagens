@@ -1,0 +1,185 @@
+/* ==========================================================================
+   PAGINAS DE CONTEUDO: contato, cruzeiros, historia, servicos, transfer
+   executivo, melhor epoca e 404. Soma-se ao site.css (que ja traz briefing, faq,
+   prova e diario). Cada pagina mantem o seu texto; aqui so mora o visual.
+   ========================================================================== */
+
+/* ---------- topo ---------- */
+.pag-topo { padding: 18px 0 56px; }
+.pag-topo-grade { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+.pag-topo-grade.pag-sem-foto { grid-template-columns: 1fr; }
+.pag-topo h1 { font-size: clamp(38px, 5.2vw, 72px); line-height: 1.03; letter-spacing: -.04em; font-weight: 800; color: var(--verde); text-wrap: balance; }
+.pag-sub { margin: 22px 0 30px; font-size: 20px; line-height: 1.5; color: var(--suave); max-width: 52ch; text-wrap: balance; }
+.pag-cta { display: flex; align-items: center; gap: 16px 22px; flex-wrap: wrap; }
+.pag-foto img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 44px; background: var(--creme-2); }
+.pag-foto figcaption { margin-top: 12px; font-size: 14px; color: var(--suave); }
+.pag-topo .pilula { margin-bottom: 20px; }
+
+/* ---------- blocos comuns ---------- */
+.serv-intro, .cruz-quando, .cruz-resolve, .serv-section, .serv-como, .serv-cotacao, .serv-nao, .conversao-passos, .benefits, .transfer-story, .confianca-pagina, .historia-page-content, .epoca-section { padding: 56px 0; }
+.serv-intro { padding-top: 16px; padding-bottom: 24px; }
+.serv-intro p { font-size: clamp(20px, 2.1vw, 25px); line-height: 1.5; font-weight: 600; letter-spacing: -.01em; max-width: 62ch; text-wrap: pretty; }
+.section-header { margin-bottom: 36px; }
+.section-header .eyebrow { margin-bottom: 14px; }
+.eyebrow { display: inline-block; }
+.container > p, .transfer-story-text p, .cotacao-texto p { text-wrap: pretty; }
+
+/* cartoes tingidos em sequencia */
+.serv-card, .serv-passo, .cruz-temporada, .benefit-card, .conversao-lista li { border-radius: var(--raio); padding: 30px 30px 26px; }
+.serv-card:nth-child(4n+1), .serv-passo:nth-child(3n+1), .cruz-temporada:nth-child(3n+1), .benefit-card:nth-child(4n+1), .conversao-lista li:nth-child(3n+1) { background: var(--azul); }
+.serv-card:nth-child(4n+2), .serv-passo:nth-child(3n+2), .cruz-temporada:nth-child(3n+2), .benefit-card:nth-child(4n+2), .conversao-lista li:nth-child(3n+2) { background: var(--rosa); }
+.serv-card:nth-child(4n+3), .serv-passo:nth-child(3n), .cruz-temporada:nth-child(3n), .benefit-card:nth-child(4n+3), .conversao-lista li:nth-child(3n) { background: var(--musgo-claro); }
+.serv-card:nth-child(4n), .benefit-card:nth-child(4n) { background: var(--areia); }
+.serv-card h3, .serv-passo h3, .cruz-temporada h3, .benefit-card h3, .conversao-lista h3 { font-size: 23px; line-height: 1.2; letter-spacing: -.02em; color: var(--verde); margin-bottom: 10px; }
+.serv-card p, .serv-passo p, .cruz-temporada p, .benefit-card p, .conversao-lista p { font-size: 17px; line-height: 1.6; }
+.serv-num, .passo-num { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--verde); color: var(--bege); font-weight: 800; font-size: 17px; margin-bottom: 18px; }
+
+/* servicos */
+.serv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.serv-card { display: flex; flex-direction: column; }
+.serv-list { list-style: none; margin: 14px 0 6px; padding: 0; }
+.serv-list li { position: relative; padding-left: 24px; margin-bottom: 8px; font-size: 16px; line-height: 1.5; }
+.serv-list li::before { content: ""; position: absolute; left: 3px; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--verde); }
+.serv-link { margin-top: auto; padding-top: 12px; display: inline-flex; align-items: center; gap: 8px; font-weight: 800; color: var(--verde); text-decoration: underline; text-decoration-color: var(--sol); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.serv-link i { font-size: 13px; }
+.serv-nao-inner { display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; background: var(--rosa); border-radius: 36px; padding: 48px; }
+.serv-nao-head h2 { font-size: clamp(28px, 3.2vw, 42px); letter-spacing: -.03em; line-height: 1.08; font-weight: 800; color: var(--verde); margin: 10px 0 12px; }
+.serv-nao-head p { color: var(--tinta); font-size: 18px; }
+.serv-nao-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; align-content: center; }
+.serv-nao-list li { font-size: 17px; line-height: 1.55; padding-left: 26px; position: relative; }
+.serv-nao-list li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 9px; height: 9px; border-radius: 50%; background: var(--verde); }
+.serv-passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.serv-nota { margin-top: 26px; color: var(--suave); font-size: 17px; max-width: 70ch; }
+.cotacao-caixa { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px 56px; background: var(--musgo-claro); border-radius: 36px; padding: 48px; align-items: start; }
+.cotacao-texto h2 { font-size: clamp(26px, 3vw, 38px); letter-spacing: -.03em; line-height: 1.1; font-weight: 800; color: var(--verde); margin: 10px 0 14px; }
+.cotacao-texto p { margin-bottom: 14px; font-size: 17px; }
+.cotacao-aviso { background: rgba(255, 255, 255, .6); border-radius: 16px; padding: 14px 18px; font-size: 15.5px !important; }
+.cotacao-lista { list-style: none; margin: 0; padding: 0; counter-reset: passo; display: grid; gap: 16px; }
+.cotacao-lista li { counter-increment: passo; position: relative; padding-left: 46px; font-size: 17px; line-height: 1.55; }
+.cotacao-lista li::before { content: counter(passo); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--verde); color: var(--bege); display: grid; place-items: center; font-weight: 800; font-size: 15px; }
+.cotacao-acoes { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px 24px; flex-wrap: wrap; margin-top: 8px; }
+.cotacao-alt { font-weight: 700; color: var(--verde); text-decoration: underline; text-decoration-color: var(--sol); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+/* cruzeiros */
+.cruz-temporadas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cruz-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 20px; }
+.cruz-lista li { background: #fff; border: 2px solid rgba(31, 77, 58, .12); border-radius: 22px; padding: 22px 26px; font-size: 16.5px; line-height: 1.55; color: var(--suave); }
+.cruz-lista li strong { display: block; font-size: 19px; letter-spacing: -.015em; color: var(--verde); margin-bottom: 6px; }
+
+/* contato */
+.conversao-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.conversao-passos .section-title { margin-bottom: 32px; }
+.faixa-prova-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+
+/* historia */
+.historia-page-content { padding-top: 24px; }
+.historia-topo { margin-bottom: 22px; }
+.historia-topo a, .back-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--verde); text-decoration: underline; text-decoration-color: var(--sol); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.historia-layout { display: block; max-width: 760px; }
+.historia-timeline-line { display: none; }
+.historia-block { font-size: 19px; line-height: 1.75; margin-bottom: 14px; }
+.historia-block p { margin: 0 0 1.2em; text-wrap: pretty; }
+.historia-lead { font-size: 24px !important; line-height: 1.45 !important; font-weight: 600; letter-spacing: -.01em; }
+.historia-block h2 { font-size: 28px; letter-spacing: -.025em; color: var(--verde); margin-bottom: 12px; }
+.historia-destaque { background: var(--azul); border-radius: var(--raio); padding: 30px 32px 12px; margin: 28px 0; }
+.historia-valores { list-style: none; margin: 0 0 1.4em; padding: 0; }
+.historia-valores li { position: relative; padding-left: 28px; margin-bottom: .7em; }
+.historia-valores li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 9px; height: 9px; border-radius: 50%; background: var(--sol); box-shadow: 0 0 0 2px var(--verde); }
+.historia-fecho { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.4; font-weight: 700; letter-spacing: -.02em; color: var(--verde); margin-top: 36px; }
+.founder-card { display: flex; align-items: center; gap: 22px; margin-top: 44px; padding: 22px 26px; max-width: 560px; border-radius: var(--raio); background: var(--areia); }
+.founder-photo { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; flex: none; }
+.founder-card img { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; flex: none; }
+.founder-name { font-size: 22px; font-weight: 800; letter-spacing: -.02em; color: var(--verde); }
+.founder-title { display: block; color: var(--suave); font-size: 15px; }
+.historia-page-content .text-center { margin-top: 32px !important; }
+.confianca-pagina h2 { font-size: clamp(28px, 3.2vw, 40px); letter-spacing: -.03em; color: var(--verde); margin-bottom: 22px; }
+.confianca-lista { display: grid; grid-template-columns: 180px 1fr; gap: 12px 24px; margin: 0; }
+.confianca-lista dt { font-weight: 800; color: var(--verde-2); }
+.confianca-lista dd { margin: 0; }
+
+/* transfer executivo */
+.transfer-story-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+.transfer-story-grid:has(> .transfer-img:first-child) { grid-template-columns: .9fr 1.1fr; }
+.transfer-story-text .section-title { margin: 14px 0 20px; }
+.transfer-story-text p { margin: 0 0 1.1em; }
+.transfer-img img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 40px; }
+.benefits-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.route-list { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.route-list li { background: var(--verde); color: var(--bege); border-radius: 999px; padding: 9px 18px; font-weight: 700; font-size: 15px; }
+.transfer-cta, .epoca-cta { text-align: left; }
+
+/* chamadas finais em verde (serv-cta, transfer-cta, epoca-cta) */
+.serv-cta, .transfer-cta { padding: 24px 0 96px; }
+.serv-cta > .container, .transfer-cta > .container { background: var(--verde); color: #fff; border-radius: 36px; padding: 56px 48px; max-width: 1184px; }
+.serv-cta h2, .transfer-cta h2, .epoca-cta h2 { color: #fff; font-size: clamp(30px, 3.6vw, 50px); letter-spacing: -.035em; line-height: 1.05; font-weight: 800; }
+.serv-cta p, .transfer-cta p, .epoca-cta p { margin: 14px 0 26px; color: var(--bone-dim); font-size: 19px; max-width: 56ch; }
+.serv-cta .eyebrow, .transfer-cta .eyebrow { margin-bottom: 18px; }
+.serv-cta .btn-primary, .transfer-cta .btn-primary, .epoca-cta .btn-primary { background: var(--sol); color: var(--tinta); border-color: var(--sol); font-size: 17px; padding: 17px 32px; }
+.serv-cta .btn-primary:hover, .transfer-cta .btn-primary:hover, .epoca-cta .btn-primary:hover { background: var(--sol-2); }
+.serv-cta .link-plain, .serv-cta a:not(.btn-primary), .transfer-cta a:not(.btn-primary) { color: #fff; font-weight: 700; text-decoration: underline; text-decoration-color: var(--sol); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+/* melhor epoca */
+.epoca-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.epoca-chip { background: #fff; border: 2px solid rgba(31, 77, 58, .18); border-radius: 999px; padding: 9px 20px; font-size: 15px; font-weight: 700; color: var(--verde); cursor: pointer; transition: .2s var(--ease); }
+.epoca-chip:hover { border-color: var(--verde); }
+.epoca-chip.active { background: var(--verde); color: #fff; border-color: var(--verde); }
+.epoca-status { margin: 22px 0 28px; font-size: 17px; color: var(--suave); }
+.epoca-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.epoca-card { display: flex; flex-direction: column; padding: 11px 11px 20px; border-radius: var(--raio); background: var(--azul); transition: transform .25s var(--ease); }
+.epoca-card[hidden] { display: none !important; }
+.epoca-card:nth-child(4n+2) { background: var(--rosa); }
+.epoca-card:nth-child(4n+3) { background: var(--musgo-claro); }
+.epoca-card:nth-child(4n) { background: var(--areia); }
+.epoca-card:hover { transform: translateY(-5px); }
+.epoca-card-img { position: relative; }
+.epoca-card-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; }
+.epoca-card-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 8px 0; }
+.epoca-card-pais { align-self: flex-start; background: #fff; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 700; color: var(--verde-2); }
+.epoca-card h3 { font-size: 21px; line-height: 1.2; letter-spacing: -.02em; color: var(--verde); }
+.epoca-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--raio); }
+.epoca-card { position: relative; }
+.epoca-card-nota { font-size: 15px; line-height: 1.5; color: var(--tinta); }
+.epoca-cta { margin-top: 56px; background: var(--verde); border-radius: 36px; padding: 52px 48px; }
+
+/* pagina 404 */
+.nao-achada { min-height: 60vh; display: grid; align-content: center; padding: 56px 0 96px; }
+.nao-achada > .wrap { width: 100%; }
+.nao-achada-num { display: inline-block; background: var(--sol); color: var(--tinta); border-radius: 999px; padding: 6px 18px; font-weight: 800; font-size: 15px; margin-bottom: 22px; }
+.nao-achada h1 { font-size: clamp(40px, 6vw, 80px); line-height: 1; letter-spacing: -.04em; font-weight: 800; color: var(--verde); }
+.nao-achada p { margin: 22px 0 30px; font-size: 20px; color: var(--suave); max-width: 46ch; }
+
+/* ---------- responsivo ---------- */
+@media (max-width: 1100px) {
+  .epoca-grid { grid-template-columns: repeat(3, 1fr); }
+  .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 960px) {
+  .pag-topo { padding-bottom: 40px; }
+  .pag-topo-grade { grid-template-columns: 1fr; gap: 32px; }
+  /* texto ocupa a primeira tela e a foto aparece ao rolar: o titulo, e nao a foto, e o LCP no celular */
+  .pag-topo-grade:not(.pag-sem-foto) .pag-topo-texto { min-height: calc(100svh + 24px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .pag-topo h1 { font-size: clamp(38px, 11vw, 60px); }
+  .pag-foto img { aspect-ratio: 16 / 11; border-radius: 32px; }
+  .pag-foto-so-desktop .pag-foto { display: none; }
+  .pag-topo-grade.pag-foto-so-desktop .pag-topo-texto { min-height: 0; }
+  .serv-intro, .cruz-quando, .cruz-resolve, .serv-section, .serv-como, .serv-cotacao, .serv-nao, .conversao-passos, .benefits, .transfer-story, .confianca-pagina, .historia-page-content, .epoca-section { padding: 40px 0; }
+  .serv-grid, .serv-passos, .cruz-temporadas, .cruz-lista, .conversao-lista, .faixa-prova-grid { grid-template-columns: 1fr; }
+  .serv-nao-inner, .cotacao-caixa { grid-template-columns: 1fr; gap: 24px; padding: 30px 24px; border-radius: 28px; }
+  .transfer-story-grid, .transfer-story-grid:has(> .transfer-img:first-child) { grid-template-columns: 1fr; gap: 28px; }
+  .epoca-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .serv-cta > .container, .transfer-cta > .container { padding: 36px 24px; border-radius: 28px; }
+  .epoca-cta { padding: 36px 24px; border-radius: 28px; }
+  .confianca-lista { grid-template-columns: 1fr; gap: 4px; }
+  .confianca-lista dd { margin-bottom: 14px; }
+  .historia-block { font-size: 18px; }
+  .historia-lead { font-size: 21px !important; }
+  .serv-cta, .transfer-cta { padding-bottom: 64px; }
+}
+@media (max-width: 600px) {
+  .epoca-grid, .benefits-grid { grid-template-columns: 1fr; }
+  .epoca-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+  .epoca-chips::-webkit-scrollbar { display: none; }
+  .epoca-chip { white-space: nowrap; }
+  .pag-cta .btn, .pag-cta .btn-primary { width: 100%; }
+  .founder-card { flex-direction: column; align-items: flex-start; }
+}

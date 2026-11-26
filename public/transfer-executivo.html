@@ -18,13 +18,13 @@
     <meta name="twitter:description" content="Transfer Executivo Terra Venture: recepção profissional no aeroporto e chegada tranquila até sua casa. Conforto, pontualidade e discrição.">
     <meta name="twitter:image" content="https://terraventureviagens.com.br/transfer_hero_interior.webp">
     <link rel="icon" type="image/webp" href="icon.webp">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all';this.onload=null">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-    <link rel="stylesheet" href="terra.css?v=5dd8ebc7">
+    <link rel="preload" href="fonts/figtree-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/fraunces-logo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="site.css?v=0e90e419">
+    <link rel="stylesheet" href="paginas.css?v=b885db30">
     <meta name="description" content="Transfer Executivo Terra Venture: recepção profissional no aeroporto e chegada tranquila até sua casa. Conforto, pontualidade e discrição.">
     <!-- Meta Pixel Code -->
     <script>
@@ -33,34 +33,41 @@
     </script>
     <noscript><img alt="" height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1383241600338162&ev=PageView&noscript=1"/></noscript>
 </head>
-<body>
+
+<body class="pagina subpage">
+
+    <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
     <header class="navbar" id="navbar">
-        <div class="container nav-container">
+        <div class="wrap nav-container">
             <a href="/" class="logo">Terra Venture</a>
-            <nav>
-                <ul class="nav-links">
+            <nav aria-label="Principal">
+                <ul class="nav-links" id="menu">
                     <li><a href="/destinos">Destinos</a></li>
-                    <li><a href="/servicos">Serviços</a></li>
                     <li><a href="/cruzeiros">Cruzeiros</a></li>
-                    <li><a href="/melhor-epoca">Melhor Época</a></li>
                     <li><a href="/blog">Diário</a></li>
-                    <li><a href="/historia">A Terra Venture</a></li>
-                    <li><a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Gostaria%20de%20reservar%20um%20transfer%20executivo." class="btn-primary nav-btn" target="_blank" rel="noopener">Falar no WhatsApp</a></li>
+                    <li><a href="/historia">Sobre</a></li>
+                    <li><a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Gostaria%20de%20reservar%20um%20transfer%20executivo." class="btn btn-verde btn-pequeno nav-btn" target="_blank" rel="noopener">Conversar</a></li>
                 </ul>
             </nav>
-            <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+            <button type="button" class="menu-toggle" id="mobile-menu" aria-label="Abrir o menu" aria-controls="menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
         </div>
     </header>
 
-    <section class="page-hero" id="home" style="padding: 210px 0 120px;">
-        <div class="page-hero-bg"><img decoding="async" width="640" height="640" src="transfer_hero_interior.webp" alt="Interior de transfer executivo" loading="eager"></div>
-        <div class="container">
-            <span class="eyebrow">Transfer Executivo</span>
-            <h1>Sua experiência começa na porta de casa.</h1>
-            <p>Recepção profissional no aeroporto e uma chegada tranquila até sua casa. Você só relaxa.</p>
-            <div style="margin-top: 34px; display: flex; justify-content: center;">
-                <a href="#reservar" class="btn-primary btn-large">Reservar meu transfer</a>
+    <main id="conteudo">
+    <section class="pag-topo" id="home">
+        <div class="wrap pag-topo-grade">
+            <div class="pag-topo-texto">
+                <span class="pilula">Transfer Executivo</span>
+                <h1>Sua experiência começa na porta de casa.</h1>
+                <p class="pag-sub">Recepção profissional no aeroporto e uma chegada tranquila até sua casa. Você só relaxa.</p>
+                <div class="pag-cta">
+                    <a href="#reservar" class="btn-primary btn-large">Reservar meu transfer</a>
+                </div>
             </div>
+            <figure class="pag-foto">
+                <img decoding="async" width="640" height="640" src="transfer_hero_interior.webp" alt="Interior de transfer executivo" loading="lazy">
+            </figure>
         </div>
     </section>
 
@@ -107,7 +114,7 @@
         </div>
     </section>
 
-    <section class="transfer-story" id="cobertura" style="background: var(--cream-deep);">
+    <section class="transfer-story" id="cobertura">
         <div class="container">
             <div class="transfer-story-grid">
                 <div class="transfer-img"><img width="640" height="640" loading="lazy" decoding="async" src="transfer_hospitality.webp" alt="Rota executiva Terra Venture"></div>
@@ -135,6 +142,7 @@
             </div>
         </div>
     </section>
+    </main>
 
     <footer class="footer">
         <div class="footer-main">
