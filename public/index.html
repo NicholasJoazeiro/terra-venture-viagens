@@ -19,24 +19,20 @@
     <meta name="twitter:description" content="Terra Venture Viagens: consultoria de viagem sob medida e roteiros exclusivos desenhados à mão, do primeiro sonho ao retorno pra casa.">
     <meta name="twitter:image" content="https://terraventureviagens.com.br/og-image.jpg">
     <link rel="icon" type="image/webp" href="icon.webp">
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all';this.onload=null">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <noscript></noscript>
-    <!-- O hero e o LCP da home. Dois preloads com media, para o navegador pedir
-         o recorte certo antes de descobrir a tag <picture>. -->
-    <link rel="preload" as="image" media="(max-width: 700px)" href="hero-lago-molveno-vertical.webp" fetchpriority="high">
-    <link rel="preload" as="image" media="(min-width: 701px)"
-          imagesrcset="hero-lago-molveno-800.webp 800w, hero-lago-molveno-1600.webp 1600w, hero-lago-molveno.webp 1800w"
-          imagesizes="100vw" href="hero-lago-molveno-1600.webp" fetchpriority="high">
 
-    <!-- Estilo Terra Venture -->
-    <link rel="stylesheet" href="terra.css?v=5dd8ebc7">
+    <!-- Fontes locais. O logo e o unico uso da Fraunces. -->
+    <link rel="preload" href="fonts/figtree-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/fraunces-logo.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- O hero e o LCP so no desktop; no celular o titulo vem primeiro. -->
+    <link rel="preload" as="image" media="(min-width: 961px)" href="hero-santorini.webp" fetchpriority="high">
+
+    <!-- Estilo da home -->
+    <link rel="stylesheet" href="home.css?v=9d9d090f">
 
     <meta name="description" content="Consultoria de viagem sob medida, de Ivoti, RS, para clientes de todo o Brasil. Roteiros desenhados um por vez, cruzeiros e suporte no WhatsApp durante a viagem.">
 
@@ -101,88 +97,167 @@
 
 <body class="home">
 
+    <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
     <!-- NAV -->
     <header class="navbar" id="navbar">
-        <div class="container nav-container">
+        <div class="wrap nav-container">
             <a href="#home" class="logo">Terra Venture</a>
-            <nav>
-                <ul class="nav-links">
+            <nav aria-label="Principal">
+                <ul class="nav-links" id="menu">
                     <li><a href="/destinos">Destinos</a></li>
-                    <li><a href="/servicos">Serviços</a></li>
                     <li><a href="/cruzeiros">Cruzeiros</a></li>
-                    <li><a href="/melhor-epoca">Melhor Época</a></li>
                     <li><a href="/blog">Diário</a></li>
-                    <li><a href="/historia">A Terra Venture</a></li>
-                    <li><a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Gostaria%20de%20conversar%20sobre%20minha%20pr%C3%B3xima%20viagem." class="btn-primary nav-btn" target="_blank" rel="noopener">Falar no WhatsApp</a></li>
+                    <li><a href="/historia">Sobre</a></li>
+                    <li><a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Gostaria%20de%20conversar%20sobre%20minha%20pr%C3%B3xima%20viagem." class="btn btn-verde btn-pequeno nav-btn" target="_blank" rel="noopener">Conversar</a></li>
                 </ul>
             </nav>
-            <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+            <button type="button" class="menu-toggle" id="mobile-menu" aria-label="Abrir o menu" aria-controls="menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
         </div>
     </header>
 
+    <main id="conteudo">
+
     <!-- HERO -->
     <section class="hero" id="home">
-        <div class="hero-bg-image">
-            <picture>
-                <!-- TODO(nicholas): a foto de origem tem 1800px de largura. Para o tamanho
-                     2400 e um recorte vertical proprio, mandar um arquivo de 2400px ou mais. -->
-                <source media="(max-width: 700px)" srcset="hero-lago-molveno-vertical.webp" width="809" height="1011">
-                <source srcset="hero-lago-molveno-800.webp 800w, hero-lago-molveno-1600.webp 1600w, hero-lago-molveno.webp 1800w" sizes="100vw">
-                <img src="hero-lago-molveno-1600.webp" width="1600" height="899"
-                    alt="Vista aérea do Lago Molveno, com água turquesa entre encostas de floresta e os picos do Brenta ao fundo, nas Dolomitas italianas"
-                    loading="eager" fetchpriority="high" decoding="async">
-            </picture>
-        </div>
-        <div class="hero-content">
-            <h1 class="hero-title">Tem lugar no mundo que muda quem volta.</h1>
-            <p class="hero-subtitle">Roteiros sob medida e cruzeiros, desenhados um por vez. A gente cuida das reservas, dos documentos e do suporte enquanto você está fora.</p>
-            <div class="hero-cta">
-                <a class="btn-primary btn-large" href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Gostaria%20de%20conversar%20sobre%20minha%20pr%C3%B3xima%20viagem." target="_blank" rel="noopener">Falar com Nicholas e Giovana</a>
-                <a class="link-plain" href="#briefing">Prefiro contar o básico primeiro</a>
+        <div class="wrap hero-grid">
+            <div class="hero-texto">
+                <span class="pilula">Para casais e famílias</span>
+                <h1 class="hero-title">Tem lugar no mundo que <mark>muda quem volta.</mark></h1>
+                <p class="hero-subtitle">Roteiros sob medida e cruzeiros, desenhados um por vez. A gente cuida das reservas, dos documentos e do suporte enquanto você está fora.</p>
+                <div class="hero-cta">
+                    <a class="btn btn-sol" href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Gostaria%20de%20conversar%20sobre%20minha%20pr%C3%B3xima%20viagem." target="_blank" rel="noopener">Falar com o Nicholas</a>
+                    <a class="btn btn-contorno" href="#briefing">Prefiro contar o básico primeiro</a>
+                </div>
             </div>
-        </div>
-        <div class="hero-rodape">
-            <span class="hero-role">Role</span>
-            <span class="hero-credito">Lago Molveno, Dolomitas &middot; Itália</span>
-        </div>
-    </section>
-
-    <section class="faixa-prova" aria-label="Credenciais da Terra Venture">
-        <div class="container faixa-prova-grid">
-            <!-- TODO(nicholas): quando tiver o numero de avaliacoes do Google na
-                 data da publicacao, acrescente aqui, por exemplo
-                 "em 12 avaliações". Deixei de fora porque nao invento numero. -->
-            <a class="prova-item" href="https://maps.app.goo.gl/fRx9mZDwVB4Kp1466" target="_blank" rel="noopener">
-                <strong>5,0 no Google</strong>
-                <span>Ver as avaliações da agência</span>
-            </a>
-            <a class="prova-item" href="https://cadastur.turismo.gov.br/cadastur/#!/public/qrcode/63865418000181" target="_blank" rel="noopener">
-                <strong>Cadastrada no Cadastur</strong>
-                <span>Agência de turismo registrada no Ministério do Turismo</span>
-            </a>
-            <div class="prova-item prova-item-estatico">
-                <strong>Desde novembro de 2025</strong>
-                <span>Consultoria de Ivoti, RS, para clientes do Brasil inteiro</span>
+            <div class="colagem">
+                <div class="blob b1"><img src="hero-santorini.webp" width="900" height="1000" fetchpriority="high" decoding="async" alt="Pôr do sol sobre as casas brancas e as cúpulas azuis de Santorini, na Grécia"></div>
+                <div class="blob b2"><img src="hero-clientes-bonito.webp" width="560" height="560" loading="lazy" decoding="async" alt="Joice e Rui, clientes da Terra Venture, numa trilha de Bonito, no Mato Grosso do Sul"></div>
             </div>
         </div>
     </section>
 
+    <!-- PROVA -->
+    <div class="prova-faixa">
+        <svg class="onda" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 60V30C120 0 240 0 360 24s240 30 360 10 240-34 360-14 240 36 360 14V60z"/></svg>
+        <section class="faixa-prova" aria-label="Credenciais da Terra Venture">
+            <div class="wrap prova-grid">
+                <a class="prova-item" href="https://cadastur.turismo.gov.br/cadastur/#!/public/qrcode/63865418000181" target="_blank" rel="noopener">
+                    <strong>Cadastrada no Cadastur</strong>
+                    <span>Agência registrada no Ministério do Turismo</span>
+                </a>
+                <div class="prova-item">
+                    <strong>Consultoria de Ivoti, RS</strong>
+                    <span>Desde novembro de 2025, para clientes do Brasil inteiro</span>
+                </div>
+                <div class="prova-item">
+                    <strong>Um roteiro por vez</strong>
+                    <span>Nada sai de catálogo: cada viagem nasce de uma conversa</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- DESTINOS -->
+    <section class="destinos" id="destinos">
+        <div class="wrap">
+            <div class="topo">
+                <h2 class="titulo">Para onde você quer <mark>ir?</mark></h2>
+                <div class="tabs" role="group" aria-label="Filtrar os destinos por região">
+                    <button class="tab on" data-grupo="todos" type="button" aria-pressed="true">Todos</button>
+                    <button class="tab" data-grupo="europa" type="button" aria-pressed="false">Europa</button>
+                    <button class="tab" data-grupo="america" type="button" aria-pressed="false">Américas</button>
+                    <button class="tab" data-grupo="africa" type="button" aria-pressed="false">África</button>
+                    <button class="tab" data-grupo="asia" type="button" aria-pressed="false">Ásia</button>
+                </div>
+            </div>
+            <div class="rail-caixa">
+                <ul class="rail" id="rail-destinos" tabindex="-1">
+                <li class="rail-item" data-grupo="europa"><a class="cartao" href="/costa-amalfitana">
+                    <img src="trilho-costa-amalfitana.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
+                    <h3>Costa Amalfitana</h3>
+                    <p>Itália</p>
+                </a></li>
+                <li class="rail-item" data-grupo="america"><a class="cartao" href="/patagonia">
+                    <img src="trilho-patagonia.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
+                    <h3>Patagônia</h3>
+                    <p>Chile e Argentina</p>
+                </a></li>
+                <li class="rail-item" data-grupo="europa"><a class="cartao" href="/santorini">
+                    <img src="trilho-santorini.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
+                    <h3>Santorini</h3>
+                    <p>Grécia</p>
+                </a></li>
+                <li class="rail-item" data-grupo="africa"><a class="cartao" href="/tanzania">
+                    <img src="trilho-tanzania.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
+                    <h3>Safári na Tanzânia</h3>
+                    <p>Vida selvagem</p>
+                </a></li>
+                <li class="rail-item" data-grupo="asia"><a class="cartao" href="/bali">
+                    <img src="trilho-bali.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
+                    <h3>Bali</h3>
+                    <p>Indonésia</p>
+                </a></li>
+                <li class="rail-item" data-grupo="america"><a class="cartao" href="/machu-picchu">
+                    <img src="trilho-machu-picchu.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
+                    <h3>Machu Picchu</h3>
+                    <p>Peru</p>
+                </a></li>
+                <li class="rail-item" data-grupo="europa"><a class="cartao" href="/alpes-suicos">
+                    <img src="trilho-alpes-suicos.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
+                    <h3>Alpes Suíços</h3>
+                    <p>Suíça</p>
+                </a></li>
+                <li class="rail-item" data-grupo="america"><a class="cartao" href="/noronha">
+                    <img src="trilho-noronha.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
+                    <h3>Fernando de Noronha</h3>
+                    <p>Brasil</p>
+                </a></li>
+                <li class="rail-item" data-grupo="africa"><a class="cartao" href="/egito">
+                    <img src="trilho-egito.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
+                    <h3>Egito Histórico</h3>
+                    <p>Egito</p>
+                </a></li>
+                <li class="rail-item" data-grupo="europa"><a class="cartao" href="/islandia">
+                    <img src="trilho-islandia.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
+                    <h3>Islândia</h3>
+                    <p>Gelo e fogo</p>
+                </a></li>
+                <li class="rail-item" data-grupo="asia"><a class="cartao" href="/maldivas">
+                    <img src="trilho-maldivas.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
+                    <h3>Ilhas Maldivas</h3>
+                    <p>Oceano Índico</p>
+                </a></li>
+                <li class="rail-item" data-grupo="africa"><a class="cartao" href="/marrakech">
+                    <img src="trilho-marrakech.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
+                    <h3>Marrakech</h3>
+                    <p>Marrocos</p>
+                </a></li>
+                <li class="rail-item" data-grupo="asia"><a class="cartao" href="/petra">
+                    <img src="trilho-petra.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
+                    <h3>Petra</h3>
+                    <p>Jordânia</p>
+                </a></li>
+                </ul>
+                <div class="rail-setas">
+                    <button class="rail-seta" id="rail-ant" type="button" aria-label="Destinos anteriores"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+                    <button class="rail-seta" id="rail-prox" type="button" aria-label="Próximos destinos"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                </div>
+            </div>
+            <div class="dest-cta">
+                <a href="/destinos" class="btn btn-verde">Ver todos os destinos</a>
+                <a href="#briefing" class="btn btn-contorno">Contar o que eu quero</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
     <section class="processo" id="como-funciona">
-        <div class="container">
-            <div class="rota" aria-hidden="true">
-                <svg viewBox="0 0 320 54" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M4 40 C 62 6, 118 50, 174 22 S 268 8, 316 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="1 7"/>
-                    <circle cx="4" cy="40" r="3.2" fill="currentColor"/>
-                    <circle cx="316" cy="18" r="3.2" fill="currentColor"/>
-                </svg>
-            </div>
+        <div class="wrap">
             <div class="processo-intro">
-                <h2 class="section-title">Como a gente trabalha</h2>
-                <p class="section-desc">Da primeira mensagem no WhatsApp até o dia em que você desfaz a mala em casa.</p>
+                <h2 class="titulo">Como a gente <mark>trabalha</mark></h2>
+                <p class="subtitulo">Da primeira mensagem no WhatsApp até o dia em que você desfaz a mala em casa.</p>
             </div>
-            <!-- TODO(nicholas): cada passo ganharia muito com uma prova visual: um
-                 trecho de roteiro de verdade, o print de um dia do itinerário ou uma
-                 foto de bastidor. Me manda e eu troco o texto pela imagem. -->
             <ol class="processo-lista">
                 <li class="processo-passo">
                     <span class="passo-num">01</span>
@@ -200,113 +275,32 @@
                     <p>Reservas feitas, documentos conferidos, seguro contratado. Durante a viagem a gente responde no WhatsApp e faz check-in quando você precisa.</p>
                 </li>
             </ol>
-        </div>
-    </section>
-
-    <section class="destinos-editorial" id="destinos">
-        <div class="container">
-            <div class="de-head">
+            <div class="oferta" id="o-que-incluimos">
+                <h3 class="oferta-titulo">Em quase toda viagem</h3>
+                <p class="oferta-desc">Nem tudo entra em toda viagem. Depende do que você contrata. Estes três aparecem em quase todas.</p>
+                <div class="oferta-grade">
+                    <article class="oferta-item"><h4>Suporte durante a viagem, não só antes</h4><p>A gente acompanha enquanto você está fora, responde no WhatsApp e faz check-in quando você precisa desse apoio.</p></article>
+                    <article class="oferta-item"><h4>A burocracia do aeroporto é com a gente</h4><p>Transfer executivo de casa ao aeroporto e de volta, mais orientação sobre o que fazer em cada balcão.</p></article>
+                    <article class="oferta-item"><h4>Seguro e documentos conferidos antes</h4><p>A gente cota o seguro, explica o que cada cobertura faz e confere passaporte, visto e vacina antes de você comprar passagem.</p></article>
+                </div>
+                <a class="cartao-cruzeiros" href="/cruzeiros">
                 <div>
-                    <h2 class="de-title">Quatro destinos com dossiê pronto</h2>
-                    <p class="de-sub">Cada um tem página própria, com melhor época, o que ver e quanto tempo faz sentido ficar.</p>
+                    <h3>Cruzeiros</h3>
+                    <p>Escolha de navio e cabine, voos com folga para o embarque, noites antes e depois no porto, seguro e transfer. A reserva do navio é a parte menor.</p>
                 </div>
-                <div class="vibe-filter" role="group" aria-label="Filtrar os destinos por vibe">
-                    <button class="vibe-chip active" data-vibe="todos" type="button" aria-pressed="true">Todos</button>
-                    <button class="vibe-chip" data-vibe="aventura" type="button" aria-pressed="false">Aventura</button>
-                    <button class="vibe-chip" data-vibe="cultura" type="button" aria-pressed="false">Cultura</button>
-                    <button class="vibe-chip" data-vibe="romance" type="button" aria-pressed="false">Romance</button>
-                </div>
-            </div>
-            <!-- TODO(nicholas): quando tiver "dias ideais" e "a partir de" de
-                 verdade, eles voltam para dentro de .dossie-meta, junto de Vibe e
-                 Melhor época. Tirei os campos vazios porque espaço reservado sem
-                 valor parece defeito, nao promessa. -->
-            <div class="dossie-list">
-                <!-- TODO(nicholas): Rio de Janeiro, Bonito e Buenos Aires tem
-                     depoimento de cliente mas nao tem pagina de destino nem foto do
-                     lugar, so foto de cliente. Enquanto nao tiverem, nao da para
-                     coloca-los aqui na frente. Vale criar as tres paginas. -->
-                <a class="dossie-row" href="/paris" data-vibe="cultura romance">
-                    <figure class="dossie-media">
-                        <img width="800" height="533" loading="lazy" decoding="async" src="https://images.pexels.com/photos/338515/pexels-photo-338515.jpeg?auto=compress&cs=tinysrgb&w=800" alt="A Torre Eiffel vista dos jardins do Trocadéro, num dia de céu azul com nuvens altas">
-                        <figcaption class="dossie-legenda">Torre Eiffel, Paris</figcaption>
-                    </figure>
-                    <div class="dossie-body">
-                        <span class="dossie-regiao">Europa</span>
-                        <h3>Paris Secreta</h3>
-                        <p class="dossie-line">A Cidade Luz por trás da cortina de veludo, longe do óbvio dos cartões-postais.</p>
-                        <div class="dossie-meta">
-                            <span>Vibe<b>Cultura & romance</b></span>
-                            <span>Melhor época<b>O ano todo</b></span>
-                        </div>
-                        <span class="dossie-link">Ver o dossiê <i class="fas fa-arrow-right"></i></span>
-                    </div>
-                </a>
-                <a class="dossie-row flip" href="/costa-amalfitana" data-vibe="cultura romance">
-                    <figure class="dossie-media">
-                        <img width="1200" height="909" loading="lazy" decoding="async" src="costa-amalfitana-encosta-casas.webp" alt="Casas em tons de rosa, ocre e branco empilhadas na encosta de Positano, com buganvílias em primeiro plano">
-                        <figcaption class="dossie-legenda">Positano, Costa Amalfitana <!-- TODO(nicholas): ano da foto, se souber --></figcaption>
-                    </figure>
-                    <div class="dossie-body">
-                        <span class="dossie-regiao">Europa</span>
-                        <h3>Costa Amalfitana</h3>
-                        <p class="dossie-line">A Itália que a Zoraia e a Márcia conheceram com a gente: limão, encosta e almoço longo.</p>
-                        <div class="dossie-meta">
-                            <span>Vibe<b>Cultura &amp; romance</b></span>
-                            <span>Melhor época<b>Mai a Set</b></span>
-                        </div>
-                        <span class="dossie-link">Ver o dossiê <i class="fas fa-arrow-right"></i></span>
-                    </div>
-                </a>
-                <a class="dossie-row" href="/patagonia" data-vibe="aventura">
-                    <figure class="dossie-media">
-                        <img width="1000" height="1500" loading="lazy" decoding="async" src="patagonia-torres-del-paine.webp" alt="As três torres de granito do Paine erguidas acima de um lago glacial turquesa, no sul do Chile">
-                        <figcaption class="dossie-legenda">Torres del Paine, Chile <!-- TODO(nicholas): ano da foto, se souber --></figcaption>
-                    </figure>
-                    <div class="dossie-body">
-                        <span class="dossie-regiao">América do Sul</span>
-                        <h3>Patagônia</h3>
-                        <p class="dossie-line">O fim do mundo, onde o silêncio tem o tamanho de uma geleira.</p>
-                        <div class="dossie-meta">
-                            <span>Vibe<b>Aventura & natureza</b></span>
-                            <span>Melhor época<b>Out a Mar</b></span>
-                        </div>
-                        <span class="dossie-link">Ver o dossiê <i class="fas fa-arrow-right"></i></span>
-                    </div>
-                </a>
-                <a class="dossie-row flip" href="/santiago" data-vibe="cultura">
-                    <figure class="dossie-media">
-                        <img width="1000" height="1500" loading="lazy" decoding="async" src="dest_santiago_skycostanera.webp" alt="A torre de vidro do Costanera Center sobre os prédios de Santiago, com a Cordilheira dos Andes atrás">
-                        <figcaption class="dossie-legenda">Sky Costanera, Santiago <!-- TODO(nicholas): ano da foto, se souber --></figcaption>
-                    </figure>
-                    <div class="dossie-body">
-                        <span class="dossie-regiao">América do Sul</span>
-                        <h3>Santiago</h3>
-                        <p class="dossie-line">A Cordilheira dos Andes sobre a cidade, e o vinho que nasce no vale ao lado.</p>
-                        <div class="dossie-meta">
-                            <span>Vibe<b>Cultura & cidade</b></span>
-                            <span>Melhor época<b>Set, Abr</b></span>
-                        </div>
-                        <span class="dossie-link">Ver o dossiê <i class="fas fa-arrow-right"></i></span>
-                    </div>
-                </a>
-                <!-- TODO(nicholas): a linha do Japão saiu daqui porque a foto era de
-                     banco de imagem, e o brief pede nada de banco em destaque. A
-                     página /japao continua no ar. Me manda uma foto sua ou de
-                     cliente no Japão e eu devolvo a linha. -->
-            </div>
-            <div class="de-cta">
-                <a href="/destinos" class="btn-primary">Ver todos os destinos</a>
-                <a href="#briefing" class="btn-outline-white">Contar o que eu quero</a>
+                <span class="cartao-cruzeiros-link">Ver a página de cruzeiros</span>
+            </a>
+                <p class="oferta-todos"><a class="link-sutil" href="/servicos">Ver a lista completa de serviços</a></p>
             </div>
         </div>
     </section>
 
+    <!-- DEPOIMENTOS -->
     <section class="testimonials" id="depoimentos">
         <div class="container">
             <div class="section-header">
                 <h2 class="section-title">Quem viajou, conta</h2>
-                <p class="section-desc">Mensagens que chegaram no WhatsApp depois da volta, publicadas com autorização.</p>
+                <p class="section-desc">Mensagens que chegaram no WhatsApp depois da volta, publicadas com autorização. <a class="link-sutil" href="https://maps.app.goo.gl/fRx9mZDwVB4Kp1466" target="_blank" rel="noopener">Ver as avaliações no Google</a></p>
             </div>
 
             <article class="depo-destaque">
@@ -375,56 +369,33 @@
                     </footer>
                 </article>
             </div>
+    <div class="comunidade-cta">
+                <a href="https://instagram.com/terraventureviagens" target="_blank" rel="noopener" class="btn-outline-white">Ver mais no Instagram, @terraventureviagens</a>
+            </div>
         </div>
     </section>
 
-    <section class="quem-somos" id="quem-somos">
-        <div class="container">
-            <div class="quem-somos-wrapper">
-                <div class="quem-somos-img">
-                    <img width="800" height="800" loading="lazy" decoding="async" src="nicholas-e-giovana-fundadores-terra-venture.webp" alt="Nicholas Joazeiro e Giovana Konrath, fundadores da Terra Venture">
-                    <!-- TODO(nicholas): uma foto de voces dois VIAJANDO vale mais do
-                         que a foto posada. Salve como
-                         nicholas-e-giovana-em-viagem.webp (800x1000 serve) e
-                         descomente o bloco abaixo.
-                    <img class="quem-somos-img-viagem" width="800" height="1000" loading="lazy" decoding="async"
-                         src="nicholas-e-giovana-em-viagem.webp"
-                         alt="Nicholas e Giovana em viagem, [descreva o lugar]">
-                    -->
-                    <!-- TODO(nicholas): video curto de voces se apresentando, ate 40
-                         segundos, vertical. Precisa do poster, senao o navegador
-                         baixa parte do video so para mostrar o primeiro quadro.
-                    <video class="quem-somos-video" controls preload="none" width="800" height="1000"
-                           poster="nicholas-e-giovana-video-poster.webp">
-                        <source src="nicholas-e-giovana.mp4" type="video/mp4">
-                        Seu navegador não abre vídeo. <a href="nicholas-e-giovana.mp4">Baixe o arquivo</a>.
-                    </video>
-                    -->
-                </div>
-                <div class="quem-somos-content">
-                    <span class="eyebrow">Quem cuida da sua viagem</span>
-                    <h2 class="section-title">Somos Nicholas e Giovana.</h2>
-                    <p class="lead-text">Apaixonados por viagens e por criar experiências que ficam pra vida toda.</p>
-                    <p>Acreditamos que planejar uma viagem deveria ser tão prazeroso quanto vivê-la. Por isso assumimos toda a complexidade, a logística, as reservas, os imprevistos, pra que no dia você só precise acordar e ir.</p>
-                    <p>Cada roteiro nasce de uma conversa, não de um catálogo. É desenhado à mão, com a precisão de um arquiteto e a alma de quem também ama partir.</p>
-                    <p class="signature">Nicholas &amp; Giovana, Terra Venture</p>
-                    <a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Gostaria%20de%20conversar%20sobre%20minha%20pr%C3%B3xima%20viagem." class="btn-primary" target="_blank" rel="noopener" style="margin-top:20px;">Mandar mensagem no WhatsApp</a>
-                    <a class="link-plain" href="/historia" style="margin-left:18px;">Conheça nossa história</a>
+    <!-- SOBRE -->
+    <section class="sobre" id="quem-somos">
+        <div class="wrap sobre-grid">
+            <figure class="sobre-foto">
+                <img src="sobre-nicholas.webp" width="640" height="800" loading="lazy" decoding="async" alt="Nicholas Joazeiro, da Terra Venture">
+            </figure>
+            <div class="sobre-texto">
+                <span class="pilula">Quem cuida da sua viagem</span>
+                <h2 class="titulo">Oi, eu sou o <mark>Nicholas.</mark></h2>
+                <p class="lead-text">Eu desenho cada roteiro da Terra Venture e falo com você do primeiro contato até a volta pra casa.</p>
+                <p>Cada roteiro nasce de uma conversa, não de um catálogo. É desenhado à mão, com a precisão de um arquiteto e a alma de quem também ama partir.</p>
+                <p>Moro em Ivoti, no Vale dos Sinos, e atendo clientes do Brasil inteiro. Se você já sabe aonde quer ir, ou se ainda não faz ideia, a conversa começa do mesmo jeito: pelo WhatsApp, sem compromisso.</p>
+                <div class="sobre-cta">
+                    <a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Gostaria%20de%20conversar%20sobre%20minha%20pr%C3%B3xima%20viagem." class="btn btn-verde" target="_blank" rel="noopener">Falar com o Nicholas</a>
+                    <a class="link-sutil" href="/historia">Conheça a nossa história</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="faixa-foto">
-        <img width="1500" height="780" decoding="async" loading="lazy" src="historia-estrada-andes.webp" alt="Estrada de terra cortando um vale nos Andes, com a cordilheira ao fundo">
-        <div class="faixa-foto-texto">
-            <div class="container">
-                <h2>Nenhum roteiro nosso sai de catálogo</h2>
-                <p>Cada viagem começa numa conversa sobre quem vai, quando e quanto dá para gastar. O que sai dali não serve para mais ninguém.</p>
-            </div>
-        </div>
-    </section>
-
+    <!-- BRIEFING -->
     <section class="briefing" id="briefing">
         <div class="container">
             <div class="briefing-intro">
@@ -532,134 +503,7 @@
         </div>
     </section>
 
-    <section class="diferenciais" id="o-que-incluimos">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">O que a gente oferece</h2>
-                <p class="section-desc">Nem tudo entra em toda viagem. Depende do que você contrata. Estes três aparecem em quase todas.</p>
-            </div>
-            <div class="diferenciais-grid">
-                <article class="diferencial-card">
-                    <h3>Suporte durante a viagem, não só antes</h3>
-                    <p>A gente acompanha enquanto você está fora, responde no WhatsApp e faz check-in quando você precisa desse apoio.</p>
-                    <blockquote class="prova">
-                        <p>"Passando pra agradecer a organização da viagem, a hospedagem, os ingressos e o suporte quando ficamos sem o celular com o endereço do Airbnb."</p>
-                        <cite>Márcia Reis, Itália</cite>
-                    </blockquote>
-                </article>
-                <article class="diferencial-card">
-                    <h3>A burocracia do aeroporto é com a gente</h3>
-                    <p>Transfer executivo de casa ao aeroporto e de volta, mais orientação sobre o que fazer em cada balcão.</p>
-                    <blockquote class="prova">
-                        <p>"Recebemos auxílio do planejamento até a volta pra casa, dicas ótimas do que fazer e ajuda com toda a burocracia do aeroporto."</p>
-                        <cite>Gabriel Dilly, Rio de Janeiro</cite>
-                    </blockquote>
-                </article>
-                <article class="diferencial-card">
-                    <h3>Seguro e documentos conferidos antes</h3>
-                    <p>A gente cota o seguro, explica o que cada cobertura faz e confere passaporte, visto e vacina antes de você comprar passagem.</p>
-                    <blockquote class="prova">
-                        <p>"O processo pra contratar o seguro viagem foi fácil e rápido, tudo bem detalhado. Com certeza fez diferença viajar com mais segurança e suporte."</p>
-                        <cite>Júlia e Manuela, Buenos Aires</cite>
-                    </blockquote>
-                </article>
-            </div>
-            <a class="cartao-cruzeiros" href="/cruzeiros">
-                <div>
-                    <h3>Cruzeiros</h3>
-                    <p>Escolha de navio e cabine, voos com folga para o embarque, noites antes e depois no porto, seguro e transfer. A reserva do navio é a parte menor.</p>
-                </div>
-                <span class="cartao-cruzeiros-link">Ver a página de cruzeiros</span>
-            </a>
-            <div class="incl-cta"><a class="link-plain" href="/servicos">Ver a lista completa de serviços</a></div>
-        </div>
-    </section>
-
-    <section class="map-explorer-section" id="explorador">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">O mapa dos dossiês</h2>
-                <p class="section-desc">Cada ponto é um destino com página própria aqui no site. Clique para abrir.</p>
-            </div>
-            <div class="map-wrapper">
-                <div id="map-main"></div>
-                <div class="map-controls">
-                    <button id="zoom-in" aria-label="Aproximar"><i class="fas fa-plus"></i></button>
-                    <button id="zoom-out" aria-label="Afastar"><i class="fas fa-minus"></i></button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="comunidade" id="comunidade">
-        <div class="container">
-            <div class="section-header">
-                <span class="eyebrow">#ViajeComATerra</span>
-                <h2 class="section-title">Quem já foi com a Terra Venture</h2>
-                <p class="section-desc">As fotos que os clientes mandaram da viagem. Os depoimentos completos estão logo acima.</p>
-            </div>
-            <div class="comunidade-grid">
-                <figure class="comunidade-item">
-                    <img width="800" height="800" loading="lazy" decoding="async" src="zoraia-joazeiro-depoimento-italia.webp" alt="Zoraia, cliente na Itália">
-                </figure>
-                <figure class="comunidade-item">
-                    <img width="800" height="800" loading="lazy" decoding="async" src="joice-e-rui-clientes-bonito-ms.webp" alt="Joice e Rui em Bonito/MS">
-                </figure>
-                <figure class="comunidade-item">
-                    <img width="800" height="800" loading="lazy" decoding="async" src="gabriel-dilly-cliente-rio-de-janeiro.webp" alt="Gabriel no Rio de Janeiro">
-                </figure>
-                <figure class="comunidade-item">
-                    <img width="800" height="800" loading="lazy" decoding="async" src="julia-e-manuela-clientes-buenos-aires.webp" alt="Júlia e Manuela em Buenos Aires">
-                </figure>
-                <figure class="comunidade-item">
-                    <img width="800" height="800" loading="lazy" decoding="async" src="marcia-reis-cliente-italia.webp" alt="Márcia Reis sorrindo na neve, em frente a um prédio histórico de cúpula, durante a viagem à Itália">
-                </figure>
-                <figure class="comunidade-item">
-                    <img width="800" height="800" loading="lazy" decoding="async" src="michele-e-daniel-clientes-paris-londres.webp" alt="Michele e Daniel em frente ao Moulin Rouge, em Paris">
-                </figure>
-            </div>
-            <div class="comunidade-cta">
-                <a href="https://instagram.com/terraventureviagens" target="_blank" rel="noopener" class="btn-outline-white">Ver mais no Instagram, @terraventureviagens</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================================================================
-         BLOCOS OPCIONAIS DE PROVA SOCIAL, PRONTOS E DESLIGADOS
-         Instrucoes completas em README-prova-social.md, na raiz do repositorio
-         Para ligar: apague as duas linhas de comentario que cercam o bloco e
-         coloque os arquivos citados dentro de public/.
-         =================================================================== -->
-    <!--
-    <section class="prints" aria-label="Mensagens de clientes">
-        <div class="container">
-            <h2 class="section-title">O que chega no WhatsApp</h2>
-            <div class="prints-grid">
-                <figure class="print-item"><img width="600" height="900" loading="lazy" decoding="async" src="print-cliente-1.webp" alt="Descreva aqui o que a mensagem diz"></figure>
-                <figure class="print-item"><img width="600" height="900" loading="lazy" decoding="async" src="print-cliente-2.webp" alt="Descreva aqui o que a mensagem diz"></figure>
-                <figure class="print-item"><img width="600" height="900" loading="lazy" decoding="async" src="print-cliente-3.webp" alt="Descreva aqui o que a mensagem diz"></figure>
-            </div>
-        </div>
-    </section>
-    -->
-    <!--
-    <section class="video-cliente" aria-label="Vídeo de cliente">
-        <div class="container">
-            <h2 class="section-title">Em trinta segundos, por quem viajou</h2>
-            <video class="video-cliente-player" controls preload="none" width="1080" height="1920"
-                   poster="video-cliente-poster.webp">
-                <source src="video-cliente.mp4" type="video/mp4">
-                Seu navegador não abre vídeo. <a href="video-cliente.mp4">Baixe o arquivo</a>.
-            </video>
-            <p class="video-cliente-legenda">Nome do cliente, destino, mês e ano</p>
-        </div>
-    </section>
-    -->
-
-
-
-
-
+    <!-- DIARIO -->
     <section class="no-diario">
         <div class="container">
             <h2>Do diário</h2>
@@ -673,6 +517,7 @@
         </div>
     </section>
 
+    <!-- FAQ -->
     <section class="faq-section" id="faq">
         <div class="container">
             <div class="section-header">
@@ -712,6 +557,7 @@
         </div>
     </section>
 
+    <!-- CONTATO -->
     <section class="contato" id="contato">
         <div class="container">
             <div class="contato-wrapper">
@@ -757,6 +603,8 @@
             </div>
         </div>
     </section>
+
+    </main>
 
     <!-- FOOTER -->
     <footer class="footer">
@@ -829,13 +677,8 @@
         <i class="fab fa-whatsapp"></i>
     </a>
 
-    <!-- Map Preview Card -->
-    <div id="map-preview" class="map-preview-card">
-        <h3 id="preview-title" class="preview-title">Destino</h3>
-    </div>
-
     <!-- Scripts -->
-    <script src="script.js?v=18e2aec0"></script>
+    <script src="script.js?v=403251d5"></script>
 </body>
 
 </html>

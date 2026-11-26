@@ -102,6 +102,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (mobileMenuBtn && navLinks) {
         mobileMenuBtn.addEventListener('click', () => {
             navLinks.classList.toggle('active');
+            mobileMenuBtn.setAttribute('aria-expanded', navLinks.classList.contains('active') ? 'true' : 'false');
+            mobileMenuBtn.setAttribute('aria-label', navLinks.classList.contains('active') ? 'Fechar o menu' : 'Abrir o menu');
             // Toggle icon between bars and times (close)
             const icon = mobileMenuBtn.querySelector('i');
             if (navLinks.classList.contains('active')) {
@@ -642,30 +644,52 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* =========================================================================
-       9. FILTRO POR VIBE (home destinos)
+       9. DESTINOS DA HOME: FILTRO POR REGIAO E SETAS DO TRILHO
+       =========================================================================
+       Sem a lista de destinos o bloco nao faz nada. Os cartoes ficam todos no
+       HTML (links reais, que o Google segue); o filtro so esconde com [hidden].
        ========================================================================= */
-    const vibeChips = document.querySelectorAll('.vibe-chip');
-    const vibeCards = document.querySelectorAll('.dossie-row[data-vibe]');
+    const abasDestino = document.querySelectorAll('.tab[data-grupo]');
+    const itensDestino = document.querySelectorAll('.rail-item[data-grupo]');
+    const trilhoDestino = document.getElementById('rail-destinos');
+    const setaAnt = document.getElementById('rail-ant');
+    const setaProx = document.getElementById('rail-prox');
 
-    if (vibeChips.length && vibeCards.length) {
-        vibeChips.forEach(chip => {
-            chip.addEventListener('click', () => {
-                const vibe = chip.dataset.vibe;
+    function passoDoTrilho() {
+        const primeiro = trilhoDestino.querySelector('.rail-item:not([hidden])');
+        if (!primeiro) return 300;
+        return primeiro.getBoundingClientRect().width + 20;
+    }
+    function atualizarSetas() {
+        if (!trilhoDestino || !setaAnt || !setaProx) return;
+        const max = trilhoDestino.scrollWidth - trilhoDestino.clientWidth - 2;
+        setaAnt.disabled = trilhoDestino.scrollLeft <= 2;
+        setaProx.disabled = trilhoDestino.scrollLeft >= max;
+    }
 
-                vibeChips.forEach(c => {
-                    c.classList.remove('active');
-                    c.setAttribute('aria-pressed', 'false');
+    if (abasDestino.length && itensDestino.length) {
+        abasDestino.forEach(aba => {
+            aba.addEventListener('click', () => {
+                const grupo = aba.dataset.grupo;
+                abasDestino.forEach(a => {
+                    const ativa = a === aba;
+                    a.classList.toggle('on', ativa);
+                    a.setAttribute('aria-pressed', ativa ? 'true' : 'false');
                 });
-                chip.setAttribute('aria-pressed', 'true');
-                chip.classList.add('active');
-
-                vibeCards.forEach(card => {
-                    const cardVibes = (card.dataset.vibe || '').split(' ');
-                    const show = vibe === 'todos' || cardVibes.includes(vibe);
-                    card.style.display = show ? '' : 'none';
-                });
+                itensDestino.forEach(item => { item.hidden = !(grupo === 'todos' || item.dataset.grupo === grupo); });
+                trilhoDestino.scrollLeft = 0;
+                atualizarSetas();
             });
         });
+    }
+    if (trilhoDestino && setaAnt && setaProx) {
+        const semMov = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const rolar = dir => trilhoDestino.scrollBy({ left: dir * passoDoTrilho() * 2, behavior: semMov ? 'auto' : 'smooth' });
+        setaAnt.addEventListener('click', () => rolar(-1));
+        setaProx.addEventListener('click', () => rolar(1));
+        trilhoDestino.addEventListener('scroll', () => requestAnimationFrame(atualizarSetas), { passive: true });
+        window.addEventListener('resize', atualizarSetas, { passive: true });
+        atualizarSetas();
     }
 
     /* =========================================================================
