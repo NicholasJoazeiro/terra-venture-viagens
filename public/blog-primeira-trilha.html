@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>if('IntersectionObserver'in window)document.documentElement.classList.add('js')</script>
+
     <title>5 Dicas Para Sua Primeira Trilha | Blog Terra Venture</title>
     <link rel="canonical" href="https://terraventureviagens.com.br/blog-primeira-trilha">
     <script type="application/ld+json">
@@ -45,16 +46,13 @@
     <meta name="twitter:image" content="https://terraventureviagens.com.br/blog_trilha.webp">
     <meta name="description" content="Vai fazer sua primeira trilha? Confira 5 dicas essenciais para iniciantes: calçado, hidratação, ritmo, segurança e muito mais.">
     <link rel="icon" type="image/webp" href="icon.webp">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
+    <link rel="preload" href="fonts/figtree-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/fraunces-logo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all';this.onload=null">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="terra.css?v=5dd8ebc7">
+    <link rel="stylesheet" href="site.css?v=edcd5386">
+    <link rel="stylesheet" href="artigo.css?v=0458f8ad">
     <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -84,53 +82,50 @@ src="https://www.facebook.com/tr?id=1383241600338162&ev=PageView&noscript=1"
     }
     </script>
 </head>
-<body class="subpage">
+<body class="subpage artigo">
+    <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 
-    <!-- Sticky Navigation -->
-        <header class="navbar" id="navbar">
-        <div class="container nav-container">
+    <header class="navbar" id="navbar">
+        <div class="wrap nav-container">
             <a href="/" class="logo">Terra Venture</a>
-            <nav>
-                <ul class="nav-links">
+            <nav aria-label="Principal">
+                <ul class="nav-links" id="menu">
                     <li><a href="/destinos">Destinos</a></li>
-                    <li><a href="/servicos">Serviços</a></li>
                     <li><a href="/cruzeiros">Cruzeiros</a></li>
-                    <li><a href="/melhor-epoca">Melhor Época</a></li>
                     <li><a href="/blog">Diário</a></li>
-                    <li><a href="/historia">A Terra Venture</a></li>
-                    <li><a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Li%20o%20artigo%20%225%20Dicas%20Para%20Sua%20Primeira%20Trilha%22%20e%20gostaria%20de%20uma%20consultoria%20de%20viagem." class="btn-primary nav-btn" target="_blank" rel="noopener">Falar no WhatsApp</a></li>
+                    <li><a href="/historia">Sobre</a></li>
+                    <li><a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Li%20o%20artigo%20%225%20Dicas%20Para%20Sua%20Primeira%20Trilha%22%20e%20gostaria%20de%20uma%20consultoria%20de%20viagem." class="btn btn-verde btn-pequeno nav-btn" target="_blank" rel="noopener">Conversar</a></li>
                 </ul>
             </nav>
-            <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+            <button type="button" class="menu-toggle" id="mobile-menu" aria-label="Abrir o menu" aria-controls="menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
         </div>
     </header>
 
-    <!-- Article Hero -->
-    <section class="article-hero" style="background-image: url('blog_trilha.webp');">
-        <div class="container article-hero-content">
-            <span class="blog-tag">Guia</span>
-            <h1>5 Dicas Para Sua Primeira Trilha</h1>
-            <div class="article-meta article-byline">
-                <span>Por <strong>Nicholas Joazeiro</strong></span>
-                <span>Publicado em <time datetime="2026-03-06">06/03/2026</time></span>
+
+    <main id="conteudo">
+    <section class="artigo-topo">
+        <div class="wrap">
+            <div class="artigo-topo-miolo">
+                <nav class="blog-breadcrumb" aria-label="Você está em">
+                    <a href="/">Início</a>
+                    <span aria-hidden="true">›</span>
+                    <a href="/blog">Diário</a>
+                </nav>
+                <span class="blog-tag">Guia</span>
+                <h1>5 Dicas Para Sua Primeira Trilha</h1>
+                <div class="article-meta article-byline">
+                    <span>Por <strong>Nicholas Joazeiro</strong></span>
+                    <span>Publicado em <time datetime="2026-03-06">06/03/2026</time></span>
+                </div>
             </div>
         </div>
+        <figure class="wrap artigo-capa">
+            <img src="blog_trilha.webp" width="1200" height="525" fetchpriority="high" decoding="async" alt="">
+        </figure>
     </section>
 
-    <!-- Breadcrumb -->
-    <div class="blog-breadcrumb">
-        <div class="container">
-            <a href="/">Home</a>
-            <span>›</span>
-            <a href="/blog">Blog</a>
-            <span>›</span>
-            <span class="current">Primeira Trilha</span>
-        </div>
-    </div>
-
-    <!-- Article Body -->
     <section class="article-body">
-        <div class="container">
+        <div class="wrap">
             <div class="article-content">
 
                 <p class="lead-text">A primeira trilha é um divisor de águas. É o momento em que você descobre que a melhor vista sempre vem depois da subida mais difícil, e que a natureza tem um poder transformador que nenhuma tela consegue reproduzir.</p>
@@ -238,8 +233,8 @@ src="https://www.facebook.com/tr?id=1383241600338162&ev=PageView&noscript=1"
             </div>
         </div>
     </section>
+    </main>
 
-    <!-- Footer Simples -->
         <footer class="footer">
         <div class="footer-main">
             <div class="container footer-grid">
@@ -257,6 +252,7 @@ src="https://www.facebook.com/tr?id=1383241600338162&ev=PageView&noscript=1"
                     <li><a href="/servicos#compra-avulsa">Compra avulsa</a></li>
                     <li><a href="/destinos">Destinos</a></li>
                     <li><a href="/melhor-epoca">Melhor época para viajar</a></li>
+                    <li><a href="/blog">Diário de Bordo</a></li>
                     <li><a href="/#contato">Formulário de contato</a></li>
                 </ul></div>
                 <div class="footer-links"><h4>Contato</h4><ul>
@@ -293,36 +289,8 @@ src="https://www.facebook.com/tr?id=1383241600338162&ev=PageView&noscript=1"
         </div>
         <div class="footer-bottom"><div class="container"><p>&copy; 2026 Terra Venture Viagens. Todos os direitos reservados.</p></div></div>
     </footer>
+    <a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Li%20o%20artigo%20%225%20Dicas%20Para%20Sua%20Primeira%20Trilha%22%20e%20gostaria%20de%20uma%20consultoria%20de%20viagem." class="whatsapp-float pulse" target="_blank" aria-label="Falar com um Guia Especialista" data-tooltip="Falar com um Guia Especialista"><i class="fab fa-whatsapp"></i></a>
+    <script src="script.js?v=790ba94c"></script>
 
-    <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Li%20o%20artigo%20%225%20Dicas%20Para%20Sua%20Primeira%20Trilha%22%20e%20gostaria%20de%20uma%20consultoria%20de%20viagem." class="whatsapp-float pulse" target="_blank" aria-label="Fale conosco no WhatsApp">
-        <i class="fab fa-whatsapp"></i>
-    </a>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const reveals = document.querySelectorAll('.scroll-reveal');
-            const revealOnScroll = () => {
-                const windowHeight = window.innerHeight;
-                reveals.forEach(reveal => {
-                    const elementTop = reveal.getBoundingClientRect().top;
-                    const revealPoint = windowHeight - 100;
-                    if (elementTop < revealPoint) reveal.classList.add('active');
-                });
-            };
-            window.addEventListener('scroll', revealOnScroll);
-            setTimeout(revealOnScroll, 100);
-
-            const mobileMenu = document.getElementById('mobile-menu');
-            const navLinks = document.querySelector('.nav-links');
-            if (mobileMenu) {
-                mobileMenu.addEventListener('click', () => {
-                    navLinks.classList.toggle('active');
-                });
-            }
-        });
-    </script>
-<script src="script.js?v=790ba94c"></script>
 </body>
 </html>
-

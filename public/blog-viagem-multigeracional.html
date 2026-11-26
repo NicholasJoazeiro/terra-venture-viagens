@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>if('IntersectionObserver'in window)document.documentElement.classList.add('js')</script>
+
     <title>Viagem Multigeracional | Terra Venture</title>
     <link rel="canonical" href="https://terraventureviagens.com.br/blog-viagem-multigeracional">
-    <meta name="description" content="Viajar em família, envolvendo três ou até quatro gerações, é criar um legado de memórias.">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -41,14 +41,15 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Como Organizar uma Viagem Multigeracional Inesquecível | Blog Terra Venture">
     <meta name="twitter:image" content="https://terraventureviagens.com.br/blog_trilha.webp">
+    <meta name="description" content="Viajar em família, envolvendo três ou até quatro gerações, é criar um legado de memórias.">
     <link rel="icon" type="image/webp" href="icon.webp">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preload" href="fonts/figtree-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/fraunces-logo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all';this.onload=null">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-    <link rel="stylesheet" href="terra.css?v=5dd8ebc7">
+    <link rel="stylesheet" href="site.css?v=edcd5386">
+    <link rel="stylesheet" href="artigo.css?v=0458f8ad">
     <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -78,46 +79,50 @@ src="https://www.facebook.com/tr?id=1383241600338162&ev=PageView&noscript=1"
     }
     </script>
 </head>
-<body class="subpage">
-        <header class="navbar" id="navbar">
-        <div class="container nav-container">
+<body class="subpage artigo">
+    <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+    <header class="navbar" id="navbar">
+        <div class="wrap nav-container">
             <a href="/" class="logo">Terra Venture</a>
-            <nav>
-                <ul class="nav-links">
+            <nav aria-label="Principal">
+                <ul class="nav-links" id="menu">
                     <li><a href="/destinos">Destinos</a></li>
-                    <li><a href="/servicos">Serviços</a></li>
                     <li><a href="/cruzeiros">Cruzeiros</a></li>
-                    <li><a href="/melhor-epoca">Melhor Época</a></li>
                     <li><a href="/blog">Diário</a></li>
-                    <li><a href="/historia">A Terra Venture</a></li>
-                    <li><a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Li%20o%20artigo%20%22Como%20Organizar%20uma%20Viagem%20Multigeracional%20Inesquec%C3%ADvel%22%20e%20gostaria%20de%20uma%20consultoria%20de%20viagem." class="btn-primary nav-btn" target="_blank" rel="noopener">Falar no WhatsApp</a></li>
+                    <li><a href="/historia">Sobre</a></li>
+                    <li><a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Li%20o%20artigo%20%22Como%20Organizar%20uma%20Viagem%20Multigeracional%20Inesquec%C3%ADvel%22%20e%20gostaria%20de%20uma%20consultoria%20de%20viagem." class="btn btn-verde btn-pequeno nav-btn" target="_blank" rel="noopener">Conversar</a></li>
                 </ul>
             </nav>
-            <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+            <button type="button" class="menu-toggle" id="mobile-menu" aria-label="Abrir o menu" aria-controls="menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
         </div>
     </header>
 
-    <section class="article-hero" style="background-image: url('blog_trilha.webp');">
-        <div class="container article-hero-content">
-            <span class="blog-tag">Dicas para Viajantes</span>
-            <h1>Como Organizar uma Viagem Multigeracional Inesquecível</h1>
-            <div class="article-meta article-byline">
-                <span>Por <strong>Nicholas Joazeiro</strong></span>
-                <span>Publicado em <time datetime="2026-07-23">23/07/2026</time></span>
+
+    <main id="conteudo">
+    <section class="artigo-topo">
+        <div class="wrap">
+            <div class="artigo-topo-miolo">
+                <nav class="blog-breadcrumb" aria-label="Você está em">
+                    <a href="/">Início</a>
+                    <span aria-hidden="true">›</span>
+                    <a href="/blog">Diário</a>
+                </nav>
+                <span class="blog-tag">Dicas para Viajantes</span>
+                <h1>Como Organizar uma Viagem Multigeracional Inesquecível</h1>
+                <div class="article-meta article-byline">
+                    <span>Por <strong>Nicholas Joazeiro</strong></span>
+                    <span>Publicado em <time datetime="2026-07-23">23/07/2026</time></span>
+                </div>
             </div>
         </div>
+        <figure class="wrap artigo-capa">
+            <img src="blog_trilha.webp" width="1200" height="525" fetchpriority="high" decoding="async" alt="">
+        </figure>
     </section>
 
-    <div class="blog-breadcrumb">
-        <div class="container">
-            <a href="/">Home</a>
-            <span>›</span>
-            <a href="/blog">Blog</a>
-        </div>
-    </div>
-
     <section class="article-body">
-        <div class="container">
+        <div class="wrap">
             <div class="article-content">
                 <p class="lead-text">Viajar em família, envolvendo três ou até quatro gerações, é criar um legado de memórias. No entanto, equilibrar a energia inesgotável das crianças com a necessidade de repouso dos avós e o desejo de sofisticação dos pais requer inteligência logística.</p>
                 <p>Na Terra Venture, observamos que o sucesso de viagens intergeracionais de alto padrão se resume ao respeito aos diferentes cronogramas biológicos, além da escolha astuta do destino e acomodação.</p>
@@ -142,6 +147,7 @@ src="https://www.facebook.com/tr?id=1383241600338162&ev=PageView&noscript=1"
             </div>
         </div>
     </section>
+    </main>
 
         <footer class="footer">
         <div class="footer-main">
@@ -199,5 +205,6 @@ src="https://www.facebook.com/tr?id=1383241600338162&ev=PageView&noscript=1"
     </footer>
     <a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Li%20o%20artigo%20%22Como%20Organizar%20uma%20Viagem%20Multigeracional%20Inesquec%C3%ADvel%22%20e%20gostaria%20de%20uma%20consultoria%20de%20viagem." class="whatsapp-float pulse" target="_blank" aria-label="Falar com um Guia Especialista" data-tooltip="Falar com um Guia Especialista"><i class="fab fa-whatsapp"></i></a>
     <script src="script.js?v=790ba94c"></script>
+
 </body>
 </html>
