@@ -1,0 +1,49 @@
+/* ==========================================================================
+   LISTA DE DESTINOS (/destinos). Soma-se ao site.css.
+   Topo simples, dois filtros (continente e estilo) e cartoes com foto.
+   ========================================================================== */
+
+.lista-topo { padding: 40px 0 8px; }
+.lista-topo h1 { font-size: clamp(38px, 5.4vw, 74px); line-height: 1.02; letter-spacing: -.04em; font-weight: 800; color: var(--verde); }
+.lista-sub { margin-top: 20px; font-size: 20px; color: var(--suave); max-width: 62ch; text-wrap: balance; }
+
+.dest-section { padding: 36px 0 110px; }
+.dest-filtros { display: grid; gap: 18px; margin-bottom: 38px; }
+.dest-filtro { display: flex; align-items: center; gap: 16px 22px; flex-wrap: wrap; }
+.dest-filtro-rotulo { min-width: 176px; font-size: 14px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--verde-2); }
+
+.dest-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.dest-hidden { display: none !important; }
+.dest-vazio { margin-top: 20px; font-size: 19px; color: var(--suave); }
+
+.dest-card { display: flex; flex-direction: column; padding: 11px 11px 22px; border-radius: var(--raio); background: var(--azul); transition: transform .25s var(--ease); }
+.dest-card:nth-child(4n+2) { background: var(--rosa); }
+.dest-card:nth-child(4n+3) { background: var(--musgo-claro); }
+.dest-card:nth-child(4n) { background: var(--areia); }
+.dest-card:hover { transform: translateY(-5px); }
+.dest-card-img { position: relative; }
+.dest-card-img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; background: rgba(255, 255, 255, .5); }
+.dest-eyebrow { position: absolute; left: 12px; top: 12px; background: #fff; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 700; color: var(--verde-2); }
+.dest-card-body { display: flex; flex-direction: column; flex: 1; gap: 6px; padding: 16px 8px 0; }
+.dest-name { font-size: 22px; line-height: 1.2; letter-spacing: -.02em; font-weight: 800; color: var(--verde); text-wrap: balance; }
+.dest-desc { font-size: 15.5px; line-height: 1.45; color: var(--suave); text-wrap: pretty; }
+.dest-go { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; color: var(--verde); }
+.dest-go i { font-size: 13px; transition: transform .2s var(--ease); }
+.dest-card:hover .dest-go i { transform: translateX(4px); }
+
+@media (max-width: 1100px) { .dest-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 960px) {
+  .lista-topo { padding-top: 16px; }
+  .dest-section { padding: 28px 0 80px; }
+  .dest-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+}
+@media (max-width: 600px) {
+  .dest-filtro { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 6px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { white-space: nowrap; }
+  .dest-card { padding: 9px 9px 18px; }
+  .dest-name { font-size: 18px; }
+  .dest-desc { font-size: 14px; }
+  .dest-card-body { padding: 12px 4px 0; }
+}
