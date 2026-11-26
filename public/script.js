@@ -625,6 +625,16 @@ document.addEventListener('DOMContentLoaded', () => {
     /* =========================================================================
        8. FAQ ACCORDION
        ========================================================================= */
+    // Depoimentos: o texto de origem tem espaco inseparavel depois de palavras curtas, o que cria quebra de linha
+    // antes da hora. O texto dos depoimentos nao pode mudar no arquivo, entao o espaco e trocado aqui, no navegador.
+    document.querySelectorAll('blockquote').forEach(bq => {
+        const andador = document.createTreeWalker(bq, NodeFilter.SHOW_TEXT);
+        let no;
+        while ((no = andador.nextNode())) {
+            if (no.nodeValue.indexOf(' ') !== -1) no.nodeValue = no.nodeValue.replace(/ /g, ' ');
+        }
+    });
+
     const faqButtons = document.querySelectorAll('.faq-button');
     faqButtons.forEach(button => {
         button.addEventListener('click', () => {
