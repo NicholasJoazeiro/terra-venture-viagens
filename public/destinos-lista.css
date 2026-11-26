@@ -8,8 +8,8 @@
 .lista-sub { margin-top: 20px; font-size: 20px; color: var(--suave); max-width: 62ch; text-wrap: balance; }
 
 .dest-section { padding: 36px 0 110px; }
-.dest-filtros { display: grid; gap: 18px; margin-bottom: 38px; }
-.dest-filtro { display: flex; align-items: center; gap: 16px 22px; flex-wrap: wrap; }
+.dest-filtros { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-bottom: 38px; }
+.dest-filtro { display: flex; align-items: center; gap: 16px 22px; flex-wrap: wrap; min-width: 0; }
 .dest-filtro-rotulo { min-width: 176px; font-size: 14px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--verde-2); }
 
 .dest-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
@@ -26,19 +26,20 @@
 .dest-eyebrow { position: absolute; left: 12px; top: 12px; background: #fff; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 700; color: var(--verde-2); }
 .dest-card-body { display: flex; flex-direction: column; flex: 1; gap: 6px; padding: 16px 8px 0; }
 .dest-name { font-size: 22px; line-height: 1.2; letter-spacing: -.02em; font-weight: 800; color: var(--verde); text-wrap: balance; }
-.dest-desc { font-size: 15.5px; line-height: 1.45; color: var(--suave); text-wrap: pretty; }
+.dest-desc { font-size: 15.5px; line-height: 1.45; color: var(--suave); }
 .dest-go { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; color: var(--verde); }
 .dest-go i { font-size: 13px; transition: transform .2s var(--ease); }
 .dest-card:hover .dest-go i { transform: translateX(4px); }
 
 @media (max-width: 1100px) { .dest-grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 960px) {
+@media (max-width: 760px) {
   .lista-topo { padding-top: 16px; }
   .dest-section { padding: 28px 0 80px; }
   .dest-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
 }
 @media (max-width: 600px) {
-  .dest-filtro { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .dest-filtro { align-items: stretch; flex-direction: column; gap: 10px; }
+  .dest-filtro .tabs { min-width: 0; }
   .tabs { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 6px; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
   .tab { white-space: nowrap; }

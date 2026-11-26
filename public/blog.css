@@ -39,7 +39,7 @@
 .blog-featured p { font-size: 18px; color: var(--bone-dim); }
 .blog-featured .blog-read-more { color: var(--bege); margin-top: 8px; }
 
-@media (max-width: 960px) {
+@media (max-width: 760px) {
   .lista-topo { padding-top: 16px; }
   .blog-section { padding: 28px 0 80px; }
   .blog-grid { grid-template-columns: repeat(2, 1fr); }

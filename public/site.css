@@ -55,12 +55,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ---------- tipografia ---------- */
 h1, h2, h3, h4 { text-wrap: balance; }
-p, li, blockquote { text-wrap: pretty; }
 h1, h2 { font-weight: 800; letter-spacing: -.035em; line-height: 1.03; color: var(--verde); }
 h3 { font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
 mark { background: var(--sol); color: var(--tinta); padding: 0 .14em; border-radius: .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .titulo, .section-title, .no-diario h2 { font-size: clamp(32px, 4vw, 54px); }
-.subtitulo, .section-desc, .no-diario-intro, .oferta-desc { margin-top: 16px; font-size: 19px; color: var(--suave); text-wrap: balance; }
+.subtitulo, .section-desc, .no-diario-intro, .oferta-desc { margin-top: 16px; font-size: 19px; color: var(--suave); }
 .lead-text { font-size: 21px; line-height: 1.45; font-weight: 600; color: var(--tinta); }
 .eyebrow, .pilula { display: inline-block; background: #fff; border: 1px solid rgba(31, 77, 58, .16); border-radius: 999px; padding: 7px 16px; font-size: 13px; font-weight: 700; color: var(--verde-2); margin-bottom: 22px; }
 .link-sutil, .briefing-alternativa a, .contato-info p a { color: var(--verde); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--sol); }
@@ -143,7 +142,7 @@ a.prova-item:hover strong { text-decoration: underline; text-underline-offset: 5
 .briefing-campo select, .briefing-campo input[type="text"] { width: 100%; padding: 14px 16px; background: #fff; border: 2px solid rgba(31, 77, 58, .18); border-radius: 16px; }
 .briefing-campo-livre { margin-top: 24px; }
 .briefing-nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
-.briefing-alternativa { margin-top: 22px; color: var(--bone-dim); font-size: 16px; text-wrap: balance; }
+.briefing-alternativa { margin-top: 22px; color: var(--bone-dim); font-size: 16px; }
 .briefing-alternativa a { color: #fff; text-decoration-color: var(--sol); }
 
 /* ---------- faq ---------- */
@@ -159,9 +158,9 @@ a.prova-item:hover strong { text-decoration: underline; text-underline-offset: 5
 .faq-item.active .faq-content { max-height: 420px; padding: 0 26px 24px; }
 .faq-content p { color: var(--suave); font-size: 16px; }
 
-/* ---------- responsivo: prova, briefing e faq ---------- */
-@media (max-width: 960px) {
-  .prova-grid, .faixa-prova-grid, .faq-grid { grid-template-columns: 1fr; }
+/* ---------- responsivo: prova, briefing, faq e diario ---------- */
+@media (max-width: 760px) {
+  .prova-grid, .faixa-prova-grid, .faq-grid, .diario-lista { grid-template-columns: 1fr; }
   .briefing, .faq-section { padding-top: 64px; padding-bottom: 64px; }
   .briefing-caixa { padding: 24px 20px; border-radius: 28px; }
 }

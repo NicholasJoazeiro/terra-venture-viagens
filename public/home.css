@@ -114,7 +114,7 @@
 .form-group input:focus, .form-group textarea:focus, .briefing-campo select:focus, .briefing-campo input:focus { border-color: var(--verde); outline: none; box-shadow: 0 0 0 3px rgba(244, 211, 94, .8); }
 
 /* ---------- responsivo: home ---------- */
-@media (max-width: 960px) {
+@media (max-width: 760px) {
   .hero { padding: 12px 0 48px; }
   .hero-grid { grid-template-columns: 1fr; gap: 36px; }
   /* O texto ocupa a primeira tela inteira e a foto aparece ao rolar. Assim o titulo, e nao a foto, e o
@@ -141,4 +141,23 @@
   .briefing-quando { grid-template-columns: 1fr; }
   .hero-cta .btn, .dest-cta .btn { width: 100%; }
   .colagem { height: 380px; }
+}
+
+/* ---------- tablet (761 a 960): duas colunas onde der ---------- */
+@media (min-width: 761px) and (max-width: 960px) {
+  .hero { padding-bottom: 56px; }
+  .hero-grid { gap: 32px; }
+  .hero-title { font-size: clamp(38px, 5.2vw, 50px); }
+  .hero-subtitle { font-size: 18px; }
+  .colagem { height: 440px; }
+  .processo-passo { padding: 26px 22px 28px; }
+  .processo-passo h3 { font-size: 21px; }
+  .oferta-item { padding-right: 18px; }
+  .oferta-item + .oferta-item { padding-left: 18px; }
+  .depo-destaque { grid-template-columns: 250px 1fr; gap: 28px; padding: 22px; }
+  .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+  .testimonial-card, .testimonial-card:nth-child(n+4) { grid-column: auto; }
+  .sobre-grid { grid-template-columns: .75fr 1.25fr; gap: 36px; }
+  .diario-lista { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .contato-wrapper { grid-template-columns: 1fr; gap: 36px; }
 }

@@ -18,11 +18,10 @@
 /* ---------- blocos comuns ---------- */
 .serv-intro, .cruz-quando, .cruz-resolve, .serv-section, .serv-como, .serv-cotacao, .serv-nao, .conversao-passos, .benefits, .transfer-story, .confianca-pagina, .historia-page-content, .epoca-section { padding: 56px 0; }
 .serv-intro { padding-top: 16px; padding-bottom: 24px; }
-.serv-intro p { font-size: clamp(20px, 2.1vw, 25px); line-height: 1.5; font-weight: 600; letter-spacing: -.01em; max-width: 62ch; text-wrap: pretty; }
+.serv-intro p { font-size: clamp(20px, 2.1vw, 25px); line-height: 1.5; font-weight: 600; letter-spacing: -.01em; max-width: 62ch; }
 .section-header { margin-bottom: 36px; }
 .section-header .eyebrow { margin-bottom: 14px; }
 .eyebrow { display: inline-block; }
-.container > p, .transfer-story-text p, .cotacao-texto p { text-wrap: pretty; }
 
 /* cartoes tingidos em sequencia */
 .serv-card, .serv-passo, .cruz-temporada, .benefit-card, .conversao-lista li { border-radius: var(--raio); padding: 30px 30px 26px; }
@@ -78,7 +77,7 @@
 .historia-layout { display: block; max-width: 760px; }
 .historia-timeline-line { display: none; }
 .historia-block { font-size: 19px; line-height: 1.75; margin-bottom: 14px; }
-.historia-block p { margin: 0 0 1.2em; text-wrap: pretty; }
+.historia-block p { margin: 0 0 1.2em; }
 .historia-lead { font-size: 24px !important; line-height: 1.45 !important; font-weight: 600; letter-spacing: -.01em; }
 .historia-block h2 { font-size: 28px; letter-spacing: -.025em; color: var(--verde); margin-bottom: 12px; }
 .historia-destaque { background: var(--azul); border-radius: var(--raio); padding: 30px 32px 12px; margin: 28px 0; }
@@ -153,7 +152,7 @@
   .epoca-grid { grid-template-columns: repeat(3, 1fr); }
   .benefits-grid { grid-template-columns: repeat(2, 1fr); }
 }
-@media (max-width: 960px) {
+@media (max-width: 760px) {
   .pag-topo { padding-bottom: 40px; }
   .pag-topo-grade { grid-template-columns: 1fr; gap: 32px; }
   /* texto ocupa a primeira tela e a foto aparece ao rolar: o titulo, e nao a foto, e o LCP no celular */
@@ -182,4 +181,16 @@
   .epoca-chip { white-space: nowrap; }
   .pag-cta .btn, .pag-cta .btn-primary { width: 100%; }
   .founder-card { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- tablet (761 a 960) ---------- */
+@media (min-width: 761px) and (max-width: 960px) {
+  .pag-topo-grade { gap: 32px; }
+  .pag-topo h1 { font-size: clamp(36px, 5.2vw, 50px); }
+  .pag-sub { font-size: 18px; }
+  .serv-card, .serv-passo, .cruz-temporada, .benefit-card, .conversao-lista li { padding: 24px 22px 20px; }
+  .serv-nao-inner, .cotacao-caixa { gap: 28px; padding: 34px 28px; }
+  .transfer-story-grid { gap: 32px; }
+  .epoca-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .benefits-grid { grid-template-columns: repeat(2, 1fr); }
 }

@@ -23,7 +23,7 @@
 .article-content > * { grid-column: 1; }
 .article-content > .leia-tambem { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 96px; }
 
-.article-content p { margin: 0 0 1.25em; text-wrap: pretty; }
+.article-content p { margin: 0 0 1.25em; }
 .article-content .lead-text { font-size: 23px; line-height: 1.5; font-weight: 600; letter-spacing: -.01em; margin-bottom: 1.4em; }
 .article-content h2 { font-size: clamp(27px, 3vw, 36px); line-height: 1.12; letter-spacing: -.03em; font-weight: 800; color: var(--verde); margin: 2.1em 0 .6em; }
 .article-content h3 { font-size: 24px; line-height: 1.2; letter-spacing: -.02em; color: var(--verde); margin: 1.8em 0 .5em; }
@@ -40,8 +40,8 @@
 
 /* caixa de dica */
 .article-tip { background: var(--azul); border-radius: 24px; padding: 24px 28px 8px; margin: 1.8em 0; }
-.article-tip h4 { display: flex; align-items: center; gap: 10px; }
-.article-tip h4 i { color: var(--verde); }
+.article-tip h3 { display: flex; align-items: center; gap: 10px; font-size: 18px; margin: 0 0 8px; }
+.article-tip h3 i { color: var(--verde); }
 .article-tip p { margin-bottom: 1em; font-size: 18px; }
 
 /* chamada para a conversa */
