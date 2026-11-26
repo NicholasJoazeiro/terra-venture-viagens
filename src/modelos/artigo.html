@@ -40,35 +40,39 @@
     }
     </script>
 </head>
-<body class="subpage">
+<body class="subpage artigo">
 {{cabecalho}}
 
-    <section class="article-hero" style="background-image: url('{{hero}}');">
-        <div class="container article-hero-content">
-            <span class="blog-tag">{{categoria}}</span>
-            <h1>{{h1}}</h1>
-            <div class="article-meta article-byline">
-                <span>Por <strong>Nicholas Joazeiro</strong></span>
-                <span>Publicado em <time datetime="{{publicado}}">{{publicado_br}}</time></span>
+    <main id="conteudo">
+    <section class="artigo-topo">
+        <div class="wrap">
+            <div class="artigo-topo-miolo">
+                <nav class="blog-breadcrumb" aria-label="Você está em">
+                    <a href="/">Início</a>
+                    <span aria-hidden="true">›</span>
+                    <a href="/blog">Diário</a>
+                </nav>
+                <span class="blog-tag">{{categoria}}</span>
+                <h1>{{h1}}</h1>
+                <div class="article-meta article-byline">
+                    <span>Por <strong>Nicholas Joazeiro</strong></span>
+                    <span>Publicado em <time datetime="{{publicado}}">{{publicado_br}}</time></span>
+                </div>
             </div>
         </div>
+        <figure class="wrap artigo-capa">
+            <img src="{{hero}}" width="1200" height="525" fetchpriority="high" decoding="async" alt="">
+        </figure>
     </section>
 
-    <div class="blog-breadcrumb">
-        <div class="container">
-            <a href="/">Home</a>
-            <span>›</span>
-            <a href="/blog">Blog</a>
-        </div>
-    </div>
-
     <section class="article-body">
-        <div class="container">
+        <div class="wrap">
             <div class="article-content">
 {{corpo}}
             </div>
         </div>
     </section>
+    </main>
 
 {{rodape}}
 </body>

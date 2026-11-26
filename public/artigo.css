@@ -1,0 +1,81 @@
+/* ==========================================================================
+   ARTIGO DO DIARIO. Soma-se ao site.css.
+   Coluna de leitura confortavel, titulo grande, capa arredondada, caixa de dica,
+   chamada para o WhatsApp e lista "Leia tambem" fixa ao lado no desktop.
+   ========================================================================== */
+
+/* ---------- topo ---------- */
+.artigo-topo { padding: 20px 0 0; }
+.artigo-topo-miolo { max-width: 920px; margin-left: 0; }
+.blog-breadcrumb { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--suave); margin-bottom: 26px; }
+.blog-breadcrumb a { color: var(--verde); text-decoration: underline; text-decoration-color: var(--sol); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.blog-tag { display: inline-block; background: #fff; border: 1px solid rgba(31, 77, 58, .16); border-radius: 999px; padding: 7px 16px; font-size: 13px; font-weight: 700; color: var(--verde-2); margin-bottom: 22px; }
+.artigo-topo h1 { font-size: clamp(36px, 5vw, 66px); line-height: 1.04; letter-spacing: -.04em; font-weight: 800; color: var(--verde); }
+.article-byline { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 24px; font-size: 16px; color: var(--suave); }
+.article-byline strong { color: var(--tinta); font-weight: 700; }
+
+.artigo-capa { margin: 38px auto 0; }
+.artigo-capa img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border-radius: 36px; background: var(--creme-2); }
+
+/* ---------- corpo ---------- */
+.article-body { padding: 56px 0 96px; }
+.article-content { display: grid; grid-template-columns: minmax(0, 740px) 300px; column-gap: 72px; align-items: start; justify-content: start; font-size: 19px; line-height: 1.75; color: var(--tinta); }
+.article-content > * { grid-column: 1; }
+.article-content > .leia-tambem { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 96px; }
+
+.article-content p { margin: 0 0 1.25em; text-wrap: pretty; }
+.article-content .lead-text { font-size: 23px; line-height: 1.5; font-weight: 600; letter-spacing: -.01em; margin-bottom: 1.4em; }
+.article-content h2 { font-size: clamp(27px, 3vw, 36px); line-height: 1.12; letter-spacing: -.03em; font-weight: 800; color: var(--verde); margin: 2.1em 0 .6em; }
+.article-content h3 { font-size: 24px; line-height: 1.2; letter-spacing: -.02em; color: var(--verde); margin: 1.8em 0 .5em; }
+.article-content h4 { font-size: 18px; font-weight: 800; color: var(--verde); margin: 0 0 8px; }
+.article-content strong { font-weight: 700; }
+.article-content a { color: var(--verde); font-weight: 600; text-decoration: underline; text-decoration-color: var(--sol); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.article-content a:hover { text-decoration-color: var(--verde); }
+.article-content ul, .article-content ol { margin: 0 0 1.4em; padding: 0; list-style: none; }
+.article-content ul > li { position: relative; padding-left: 28px; margin-bottom: .7em; }
+.article-content ul > li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 9px; height: 9px; border-radius: 50%; background: var(--sol); box-shadow: 0 0 0 2px var(--verde); }
+.article-content ol { counter-reset: item; }
+.article-content ol > li { position: relative; padding-left: 44px; margin-bottom: .8em; counter-increment: item; }
+.article-content ol > li::before { content: counter(item); position: absolute; left: 0; top: .1em; width: 30px; height: 30px; border-radius: 50%; background: var(--verde); color: var(--bege); display: grid; place-items: center; font-size: 15px; font-weight: 800; line-height: 1; }
+
+/* caixa de dica */
+.article-tip { background: var(--azul); border-radius: 24px; padding: 24px 28px 8px; margin: 1.8em 0; }
+.article-tip h4 { display: flex; align-items: center; gap: 10px; }
+.article-tip h4 i { color: var(--verde); }
+.article-tip p { margin-bottom: 1em; font-size: 18px; }
+
+/* chamada para a conversa */
+.article-cta { background: var(--verde); color: #fff; border-radius: 30px; padding: 36px 36px 40px; margin: 3em 0 1.6em !important; }
+.article-cta h3 { color: var(--bege); margin: 0 0 8px; font-size: 28px; }
+.article-cta p { color: var(--bone-dim); margin: 0 0 22px; font-size: 18px; }
+.article-cta .btn-primary { background: var(--sol); color: var(--tinta); border-color: var(--sol); text-decoration: none; }
+.article-cta .btn-primary:hover { background: var(--sol-2); transform: translateY(-2px); }
+.artigo-links { font-size: 16px; line-height: 1.7; color: var(--suave); border-top: 1px solid var(--linha); padding-top: 22px; }
+
+/* leia tambem */
+.leia-tambem { background: var(--areia); border-radius: 26px; padding: 26px 24px 18px; font-size: 16px; line-height: 1.45; }
+.leia-tambem h3 { margin: 0 0 14px; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--verde-2); font-weight: 800; }
+.leia-tambem ul { margin: 0; }
+.leia-tambem li { padding: 0 !important; margin: 0 0 12px !important; }
+.leia-tambem li::before { display: none !important; }
+.leia-tambem a { display: block; background: #fff; border-radius: 16px; padding: 14px 16px; font-weight: 700; text-decoration: none; transition: transform .2s var(--ease); }
+.leia-tambem a:hover { transform: translateX(4px); }
+
+/* ---------- responsivo ---------- */
+@media (max-width: 1100px) {
+  .article-content { grid-template-columns: minmax(0, 1fr); }
+  .article-content > .leia-tambem { grid-column: 1; grid-row: auto; position: static; margin-top: 3em; }
+}
+@media (max-width: 960px) {
+  .artigo-topo { padding-top: 8px; }
+  /* capa mais baixa no celular: o titulo, e nao a foto, tem de ser o maior elemento da primeira tela (LCP) */
+  .artigo-capa img { aspect-ratio: 2 / 1; border-radius: 26px; }
+  .artigo-topo h1 { font-size: clamp(36px, 10.4vw, 52px); }
+  .article-body { padding: 40px 0 72px; }
+}
+@media (max-width: 560px) {
+  .article-content { font-size: 18px; }
+  .article-content .lead-text { font-size: 20px; }
+  .article-cta { padding: 26px 22px 30px; border-radius: 24px; }
+  .article-cta .btn { width: 100%; }
+}
