@@ -28,14 +28,15 @@ const partes = {
   rodape: ler('partes/rodape.html'),
 };
 const modeloArtigo = ler('modelos/artigo.html');
-const versoes = { v_terra: hash('terra.css'), v_site: hash('site.css'), v_artigo: hash('artigo.css'), v_script: hash('script.js') };
+const versoes = { v_terra: hash('terra.css'), v_site: hash('site.css'), v_artigo: hash('artigo.css'), v_destino: hash('destino.css'), v_script: hash('script.js') };
 
-function preencher(texto, vars) {
+function preencher(texto, vars) { return preencherCom(texto, vars, partes); }
+function preencherCom(texto, vars, listaDePartes) {
   // duas passadas: partes dentro do modelo, depois as variaveis (que tambem aparecem nas partes)
   let t = texto;
   for (let k = 0; k < 2; k++) {
     t = t.replace(/\{\{([a-z_0-9]+)\}\}/g, (m, nome) => {
-      if (nome in partes) return partes[nome];
+      if (nome in listaDePartes) return listaDePartes[nome];
       if (nome in vars) return String(vars[nome]);
       throw new Error('variavel sem valor: ' + nome);
     });
@@ -95,5 +96,56 @@ function gerarArtigos() {
   return slugs.length;
 }
 
+// ------------------------------------------------------------------ destinos
+// A cabeca de cada destino (title, canonical, metas, JSON-LD) vem pronta, como estava; so os assets mudam.
+function cabecaDestino(raw) {
+  let h = raw;
+  const tira = (de, ate, nome) => {
+    const i = h.indexOf(de); const j = h.indexOf(ate, i + de.length);
+    if (i < 0 || j < 0) throw new Error('cabeca do destino: nao achei ' + nome);
+    h = h.slice(0, i) + h.slice(j + ate.length).replace(/^\n/, '');
+  };
+  // bloco das fontes do Google: dois preconnect e o <link> (que em Japao vem em varias linhas)
+  const iFonte = h.indexOf('    <link rel="preconnect" href="https://fonts.googleapis.com">');
+  const kFonte = h.indexOf('display=swap', iFonte);
+  if (iFonte < 0 || kFonte < 0) throw new Error('cabeca do destino: nao achei google fonts');
+  const fimFonte = h.indexOf('>', kFonte) + 1;
+  h = h.slice(0, iFonte) + h.slice(fimFonte).replace(/^\n/, '');
+  tira('    <style>', '</style>', 'estilo do hero');
+  const css = '    <link rel="stylesheet" href="terra.css?v=';
+  const i = h.indexOf(css);
+  if (i < 0) throw new Error('cabeca do destino: terra.css');
+  const j = h.indexOf('>', i) + 1;
+  h = h.slice(0, i) + [
+    '    <link rel="preload" href="fonts/figtree-wght.woff2" as="font" type="font/woff2" crossorigin>',
+    '    <link rel="preload" href="fonts/fraunces-logo.woff2" as="font" type="font/woff2" crossorigin>',
+    '    <link rel="stylesheet" href="site.css?v=' + versoes.v_site + '">',
+    '    <link rel="stylesheet" href="destino.css?v=' + versoes.v_destino + '">',
+  ].join(NL) + h.slice(j);
+  return '<!DOCTYPE html>' + NL + '<html lang="pt-BR">' + NL + '<head>' + NL + h.replace(/\s+$/, '') + NL + '</head>';
+}
+
+function gerarDestinos() {
+  const dir = path.join(SRC, 'destinos');
+  if (!fs.existsSync(dir)) return 0;
+  const slugs = fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => f.replace(/\.json$/, ''));
+  const modelo = ler('modelos/destino.html');
+  const partesDestino = Object.assign({}, partes, { rodape: ler('partes/rodape-destino.html') });
+  fs.mkdirSync(SAIDA, { recursive: true });
+  for (const slug of slugs) {
+    const d = JSON.parse(ler('destinos/' + slug + '.json'));
+    const vars = Object.assign({}, versoes, d, {
+      cabeca: cabecaDestino(ler('destinos/' + slug + '.cabeca.html')),
+      corpo: ler('destinos/' + slug + '.html').replace(/\n$/, ''),
+      depois: ler('destinos/' + slug + '.depois.html').replace(/\n$/, ''),
+    });
+    const html = preencherCom(modelo, vars, partesDestino);
+    fs.writeFileSync(path.join(SAIDA, slug + '.html'), html.replace(/\n/g, '\r\n'), 'utf8');
+  }
+  return slugs.length;
+}
+
 const n = gerarArtigos();
 console.log('gerados ' + n + ' artigos em ' + SAIDA);
+const nd = gerarDestinos();
+console.log('gerados ' + nd + ' destinos em ' + SAIDA);
