@@ -40,73 +40,15 @@
     <link rel="icon" type="image/webp" href="icon.webp">
     <meta name="description" content="Santiago sob medida: melhor época pra ir, vinícolas do Vale do Maipo e roteiro entre a cidade e os Andes.">
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all';this.onload=null">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="terra.css?v=5dd8ebc7">
-    <style>
-        .destination-hero {
-            height: 70vh;
-            background-image: linear-gradient(to bottom, rgba(10,10,10,0.25), rgba(10,10,10,0.65)), url('dest_santiago_skycostanera.webp');
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: var(--cream);
-            position: relative;
-        }
-        
-        .destination-content {
-            padding: 80px 0;
-            background-color: var(--cream);
-        }
-        
-        .back-link {
-            display: inline-block;
-            margin-bottom: 30px;
-            color: var(--terra);
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 0.9rem;
-        }
-        
-        .back-link:hover {
-            opacity: 0.8;
-        }
-        
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            margin-top: 40px;
-        }
-        
-        .gallery-item {
-            height: 300px;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-        }
-        
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform var(--transition-med);
-        }
-        
-        .gallery-item:hover img {
-            transform: scale(1.05);
-        }
-    </style>
+    <link rel="preload" href="fonts/figtree-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/fraunces-logo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="site.css?v=5ca40f28">
+    <link rel="stylesheet" href="destino.css?v=433d3180">
     <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -136,40 +78,47 @@ src="https://www.facebook.com/tr?id=1383241600338162&ev=PageView&noscript=1"
     }
     </script>
 </head>
-<body class="subpage" data-destino="Santiago">
+<body class="subpage destino" data-destino="Santiago">
+    <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 
-    <!-- Sticky Navigation (Simplified) -->
-        <header class="navbar" id="navbar">
-        <div class="container nav-container">
+    <header class="navbar" id="navbar">
+        <div class="wrap nav-container">
             <a href="/" class="logo">Terra Venture</a>
-            <nav>
-                <ul class="nav-links">
+            <nav aria-label="Principal">
+                <ul class="nav-links" id="menu">
                     <li><a href="/destinos">Destinos</a></li>
-                    <li><a href="/servicos">Serviços</a></li>
                     <li><a href="/cruzeiros">Cruzeiros</a></li>
-                    <li><a href="/melhor-epoca">Melhor Época</a></li>
                     <li><a href="/blog">Diário</a></li>
-                    <li><a href="/historia">A Terra Venture</a></li>
-                    <li><a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Vi%20a%20p%C3%A1gina%20sobre%20Santiago%20e%20gostaria%20de%20uma%20consultoria%20de%20viagem." class="btn-primary nav-btn" target="_blank" rel="noopener">Falar no WhatsApp</a></li>
+                    <li><a href="/historia">Sobre</a></li>
+                    <li><a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Vi%20a%20p%C3%A1gina%20sobre%20Santiago%20e%20gostaria%20de%20uma%20consultoria%20de%20viagem." class="btn btn-verde btn-pequeno nav-btn" target="_blank" rel="noopener">Conversar</a></li>
                 </ul>
             </nav>
-            <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+            <button type="button" class="menu-toggle" id="mobile-menu" aria-label="Abrir o menu" aria-controls="menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
         </div>
     </header>
 
-    <section class="destination-hero">
-        <div class="container hero-content scroll-reveal fade-up">
-            <span class="eyebrow">Chile</span>
-            <h1 class="hero-title">Santiago</h1>
-            <p class="hero-subtitle">Onde a modernidade vibrante encontra a majestade eterna&nbsp;dos Andes.</p>
+
+    <main id="conteudo">
+    <section class="destino-topo">
+        <div class="wrap destino-topo-grade">
+            <div class="destino-topo-texto">
+                <a href="/#destinos" class="destino-voltar"><i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar aos Destinos</a>
+                <span class="pilula">Chile</span>
+                <h1>Santiago</h1>
+                <p class="destino-sub">Onde a modernidade vibrante encontra a majestade eterna&nbsp;dos Andes.</p>
+                <div class="destino-topo-cta">
+                    <a class="btn btn-sol" href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Vi%20a%20p%C3%A1gina%20sobre%20Santiago%20e%20gostaria%20de%20uma%20consultoria%20de%20viagem." target="_blank" rel="noopener">Falar com o Nicholas</a>
+                </div>
+            </div>
+            <figure class="destino-foto">
+                <img src="dest_santiago_skycostanera.webp" width="900" height="1000" fetchpriority="high" decoding="async" alt="">
+            </figure>
         </div>
     </section>
 
-    <section class="destination-content">
-        <div class="container">
-            <a href="/#destinos" class="back-link"><i class="fas fa-arrow-left"></i> Voltar aos Destinos</a>
-            
-            <div class="storytelling scroll-reveal fade-up">
+    <section class="destino-corpo">
+        <div class="wrap destino-conteudo">
+<div class="storytelling scroll-reveal fade-up">
                 <h2 class="section-title">A Metrópole aos Pés da Cordilheira</h2>
                 <p class="lead">Santiago é uma cidade de contrastes poderosos: arranha-céus espelhados com a imponência nevada dos Andes ao fundo, bairros boêmios ao lado de vinícolas centenárias. Setembro a abril traz o céu mais limpo pra ver a cordilheira do alto do Sky Costanera, e é também a janela certa pras vinícolas do Vale do Maipo.</p>
                 <p>Nossos roteiros em Santiago fogem do óbvio. Desenhamos experiências que combinam a energia cosmopolita da capital chilena com a serenidade da cordilheira, passando por gastronomia de alto nível, vinhos premiados e a cultura vibrante de uma das cidades mais sofisticadas da América do Sul.</p>
@@ -207,7 +156,9 @@ src="https://www.facebook.com/tr?id=1383241600338162&ev=PageView&noscript=1"
                 </div>
             </div>
             
-            <div class="text-center mt-5 scroll-reveal fade-up">
+            <div class="destino-cta">
+                <h2>Vamos desenhar a sua viagem?</h2>
+                <p>Conte o básico e a gente volta com um roteiro só seu, sem compromisso.</p>
                 <a href="/#contato" class="btn-primary btn-large">Desenhar meu Roteiro em Santiago</a>
             </div>
         </div>
@@ -225,8 +176,9 @@ src="https://www.facebook.com/tr?id=1383241600338162&ev=PageView&noscript=1"
             </ul>
         </div>
     </section>
+    </main>
 
-        <footer class="footer">
+<footer class="footer">
         <div class="footer-main">
             <div class="container footer-grid">
                 <div class="footer-brand">
@@ -280,28 +232,8 @@ src="https://www.facebook.com/tr?id=1383241600338162&ev=PageView&noscript=1"
         <div class="footer-bottom"><div class="container"><p>&copy; 2026 Terra Venture Viagens. Todos os direitos reservados.</p></div></div>
     </footer>
 
-    <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Vi%20a%20p%C3%A1gina%20sobre%20Santiago%20e%20gostaria%20de%20uma%20consultoria%20de%20viagem." class="whatsapp-float pulse" target="_blank" aria-label="Fale conosco no WhatsApp">
-        <i class="fab fa-whatsapp"></i>
-    </a>
-
-    <!-- Custom Script Custom for Animations -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const reveals = document.querySelectorAll('.scroll-reveal');
-            const revealOnScroll = () => {
-                const windowHeight = window.innerHeight;
-                reveals.forEach(reveal => {
-                    const elementTop = reveal.getBoundingClientRect().top;
-                    const revealPoint = windowHeight - 100;
-                    if (elementTop < revealPoint) reveal.classList.add('active');
-                });
-            };
-            window.addEventListener('scroll', revealOnScroll);
-            setTimeout(revealOnScroll, 100);
-        });
-    </script>
-<script src="script.js?v=790ba94c"></script>
+    <script src="script.js?v=790ba94c"></script>
+    <a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Vi%20a%20p%C3%A1gina%20sobre%20Santiago%20e%20gostaria%20de%20uma%20consultoria%20de%20viagem." class="whatsapp-float pulse" target="_blank" aria-label="Falar com um Guia Especialista" data-tooltip="Falar com um Guia Especialista"><i class="fab fa-whatsapp"></i></a>
 </body>
 </html>
 
