@@ -660,11 +660,16 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!primeiro) return 300;
         return primeiro.getBoundingClientRect().width + 20;
     }
+    function limiteDoTrilho() {
+        return trilhoDestino.scrollWidth - trilhoDestino.clientWidth;
+    }
+    // As setas so se apagam quando tudo cabe na tela (filtro com poucos destinos).
+    // Fora isso elas dao a volta: no fim, "proximo" volta ao comeco; no comeco, "anterior" vai ao fim.
     function atualizarSetas() {
         if (!trilhoDestino || !setaAnt || !setaProx) return;
-        const max = trilhoDestino.scrollWidth - trilhoDestino.clientWidth - 2;
-        setaAnt.disabled = trilhoDestino.scrollLeft <= 2;
-        setaProx.disabled = trilhoDestino.scrollLeft >= max;
+        const cabe = limiteDoTrilho() <= 2;
+        setaAnt.disabled = cabe;
+        setaProx.disabled = cabe;
     }
 
     if (abasDestino.length && itensDestino.length) {
@@ -684,7 +689,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (trilhoDestino && setaAnt && setaProx) {
         const semMov = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const rolar = dir => trilhoDestino.scrollBy({ left: dir * passoDoTrilho() * 2, behavior: semMov ? 'auto' : 'smooth' });
+        const comportamento = semMov ? 'auto' : 'smooth';
+        const rolar = dir => {
+            const max = limiteDoTrilho();
+            const x = trilhoDestino.scrollLeft;
+            if (dir > 0 && x >= max - 2) trilhoDestino.scrollTo({ left: 0, behavior: comportamento });
+            else if (dir < 0 && x <= 2) trilhoDestino.scrollTo({ left: max, behavior: comportamento });
+            else trilhoDestino.scrollBy({ left: dir * passoDoTrilho() * 2, behavior: comportamento });
+        };
         setaAnt.addEventListener('click', () => rolar(-1));
         setaProx.addEventListener('click', () => rolar(1));
         trilhoDestino.addEventListener('scroll', () => requestAnimationFrame(atualizarSetas), { passive: true });
