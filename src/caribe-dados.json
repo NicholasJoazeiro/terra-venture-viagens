@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "punta-cana",
+    "nome": "Punta Cana",
+    "pais": "República Dominicana",
+    "estilo": "praia"
+  },
+  {
+    "slug": "cancun",
+    "nome": "Cancún e Riviera Maya",
+    "pais": "México",
+    "estilo": "praia"
+  },
+  {
+    "slug": "aruba",
+    "nome": "Aruba",
+    "pais": "Aruba",
+    "estilo": "praia"
+  },
+  {
+    "slug": "curacao",
+    "nome": "Curaçao",
+    "pais": "Curaçao",
+    "estilo": "praia"
+  },
+  {
+    "slug": "jamaica",
+    "nome": "Jamaica",
+    "pais": "Jamaica",
+    "estilo": "praia"
+  },
+  {
+    "slug": "bahamas",
+    "nome": "Bahamas",
+    "pais": "Bahamas",
+    "estilo": "praia"
+  }
+]

@@ -74,7 +74,7 @@ function variaveisArtigo(d, corpo) {
     img_abs: BASE + '/' + d.imagem,
     h1_json: JSON.stringify(h1txt), desc_json: JSON.stringify(decodificar(d.descricao).replace(/ /g, ' ')),
     og_titulo: d.ogTitulo || d.titulo, tw_titulo: d.twTitulo || d.ogTitulo || d.titulo,
-    wa: d.wa || 'https://wa.me/5551994596233?text=' + encodeURIComponent('Olá, Nicholas e Giovana! Li o artigo "' + h1txt + '" e gostaria de uma consultoria de viagem.'),
+    wa: d.wa || 'https://wa.me/5551994596233?text=' + encodeURIComponent('Olá, Nicholas! Li o artigo "' + h1txt + '" e gostaria de uma consultoria de viagem.'),
     corpo: corpo.replace(/\n$/, ''),
     hero: d.hero || d.imagem,
   });
@@ -108,20 +108,22 @@ function cabecaDestino(raw) {
   // bloco das fontes do Google: dois preconnect e o <link> (que em Japao vem em varias linhas)
   const iFonte = h.indexOf('    <link rel="preconnect" href="https://fonts.googleapis.com">');
   const kFonte = h.indexOf('display=swap', iFonte);
-  if (iFonte < 0 || kFonte < 0) throw new Error('cabeca do destino: nao achei google fonts');
-  const fimFonte = h.indexOf('>', kFonte) + 1;
-  h = h.slice(0, iFonte) + h.slice(fimFonte).replace(/^\n/, '');
-  tira('    <style>', '</style>', 'estilo do hero');
+  if (iFonte >= 0 && kFonte >= 0) {
+    const fimFonte = h.indexOf('>', kFonte) + 1;
+    h = h.slice(0, iFonte) + h.slice(fimFonte).replace(/^\n/, '');
+  }
+  if (h.includes('    <style>')) tira('    <style>', '</style>', 'estilo do hero');
   const css = '    <link rel="stylesheet" href="terra.css?v=';
-  const i = h.indexOf(css);
-  if (i < 0) throw new Error('cabeca do destino: terra.css');
-  const j = h.indexOf('>', i) + 1;
+  let i = h.indexOf(css);
+  let j = h.indexOf('>', i) + 1;
+  // destinos novos nao trazem o link do terra.css: os CSS entram antes do Meta Pixel
+  if (i < 0) { i = h.indexOf('    <!-- Meta Pixel Code -->'); j = i; if (i < 0) throw new Error('cabeca do destino: sem ponto para os CSS'); }
   h = h.slice(0, i) + [
     '    <link rel="preload" href="fonts/figtree-wght.woff2" as="font" type="font/woff2" crossorigin>',
     '    <link rel="preload" href="fonts/fraunces-logo.woff2" as="font" type="font/woff2" crossorigin>',
     '    <link rel="stylesheet" href="site.css?v=' + versoes.v_site + '">',
     '    <link rel="stylesheet" href="destino.css?v=' + versoes.v_destino + '">',
-  ].join(NL) + h.slice(j);
+  ].join(NL) + (j === i ? NL : '') + h.slice(j);
   return '<!DOCTYPE html>' + NL + '<html lang="pt-BR">' + NL + '<head>' + NL + h.replace(/\s+$/, '') + NL + '</head>';
 }
 
