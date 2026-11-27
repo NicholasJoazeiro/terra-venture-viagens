@@ -23,8 +23,8 @@
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="preload" href="fonts/figtree-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/fraunces-logo.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="site.css?v=e9ba342e">
-    <link rel="stylesheet" href="destinos-lista.css?v=2c2ebc2e">
+    <link rel="stylesheet" href="site.css?v=558d721e">
+    <link rel="stylesheet" href="destinos-lista.css?v=4ac1aa6d">
     <meta name="description" content="Todos os destinos da Terra Venture: da Patagônia ao Egito, roteiros exclusivos desenhados à mão.">
     <!-- Meta Pixel Code -->
     <script>
@@ -47,7 +47,7 @@
                     <li><a href="/cruzeiros">Cruzeiros</a></li>
                     <li><a href="/blog">Diário</a></li>
                     <li><a href="/historia">Sobre</a></li>
-                    <li><a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Vi%20a%20lista%20de%20destinos%20e%20gostaria%20de%20uma%20consultoria%20de%20viagem." class="btn btn-verde btn-pequeno nav-btn" target="_blank" rel="noopener">Conversar</a></li>
+                    <li><a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas!%20Vi%20a%20lista%20de%20destinos%20e%20gostaria%20de%20uma%20consultoria%20de%20viagem." class="btn btn-verde btn-pequeno nav-btn" target="_blank" rel="noopener">Conversar</a></li>
                 </ul>
             </nav>
             <button type="button" class="menu-toggle" id="mobile-menu" aria-label="Abrir o menu" aria-controls="menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
@@ -71,6 +71,7 @@
                     <div class="tabs" id="filter-continent" role="group" aria-labelledby="rotulo-continente">
                     <button class="tab on" data-group="cont" data-filter="all" type="button" aria-pressed="true">Todos</button>
                     <button class="tab" data-group="cont" data-filter="america" type="button" aria-pressed="false">América</button>
+                    <button class="tab" data-group="cont" data-filter="caribe" type="button" aria-pressed="false">Caribe</button>
                     <button class="tab" data-group="cont" data-filter="europa" type="button" aria-pressed="false">Europa</button>
                     <button class="tab" data-group="cont" data-filter="asia" type="button" aria-pressed="false">Ásia</button>
                     <button class="tab" data-group="cont" data-filter="africa" type="button" aria-pressed="false">África</button>
@@ -92,6 +93,17 @@
                 </div>
             </div>
             <div class="dest-grid" id="dest-grid">
+                <a class="dest-card" href="/punta-cana" data-continent="caribe" data-style="praia">
+                    <div class="dest-card-img">
+                        <img src="caribe-punta-cana.svg" width="640" height="800" loading="lazy" decoding="async" alt="">
+                        <span class="dest-eyebrow">Caribe</span>
+                    </div>
+                    <div class="dest-card-body">
+                        <h2 class="dest-name">Punta Cana</h2>
+                        <p class="dest-desc">Resort, areia clara e mar calmo. Furacões de junho a novembro.</p>
+                        <span class="dest-go">Explorar <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </div>
+                </a>
                 <a class="dest-card" href="/patagonia" data-continent="america" data-style="montanha">
                     <div class="dest-card-img">
                         <img src="destinos-mini/patagonia-torres-del-paine.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
@@ -477,6 +489,61 @@
                         <span class="dest-go">Explorar <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
+                <a class="dest-card" href="/cancun" data-continent="caribe" data-style="praia">
+                    <div class="dest-card-img">
+                        <img src="caribe-cancun.svg" width="640" height="800" loading="lazy" decoding="async" alt="">
+                        <span class="dest-eyebrow">Caribe</span>
+                    </div>
+                    <div class="dest-card-body">
+                        <h2 class="dest-name">Cancún e Riviera Maya</h2>
+                        <p class="dest-desc">México: praia, cenotes e ruínas maias.</p>
+                        <span class="dest-go">Explorar <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </div>
+                </a>
+                <a class="dest-card" href="/aruba" data-continent="caribe" data-style="praia">
+                    <div class="dest-card-img">
+                        <img src="caribe-aruba.svg" width="640" height="800" loading="lazy" decoding="async" alt="">
+                        <span class="dest-eyebrow">Caribe</span>
+                    </div>
+                    <div class="dest-card-body">
+                        <h2 class="dest-name">Aruba</h2>
+                        <p class="dest-desc">Sol quase o ano todo, fora da rota dos furacões.</p>
+                        <span class="dest-go">Explorar <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </div>
+                </a>
+                <a class="dest-card" href="/curacao" data-continent="caribe" data-style="praia">
+                    <div class="dest-card-img">
+                        <img src="caribe-curacao.svg" width="640" height="800" loading="lazy" decoding="async" alt="">
+                        <span class="dest-eyebrow">Caribe</span>
+                    </div>
+                    <div class="dest-card-body">
+                        <h2 class="dest-name">Curaçao</h2>
+                        <p class="dest-desc">Cidade colorida e mergulho, fora da rota dos furacões.</p>
+                        <span class="dest-go">Explorar <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </div>
+                </a>
+                <a class="dest-card" href="/jamaica" data-continent="caribe" data-style="praia">
+                    <div class="dest-card-img">
+                        <img src="caribe-jamaica.svg" width="640" height="800" loading="lazy" decoding="async" alt="">
+                        <span class="dest-eyebrow">Caribe</span>
+                    </div>
+                    <div class="dest-card-body">
+                        <h2 class="dest-name">Jamaica</h2>
+                        <p class="dest-desc">Música, cachoeira e praia. Melhor de dezembro a abril.</p>
+                        <span class="dest-go">Explorar <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </div>
+                </a>
+                <a class="dest-card" href="/bahamas" data-continent="caribe" data-style="praia">
+                    <div class="dest-card-img">
+                        <img src="caribe-bahamas.svg" width="640" height="800" loading="lazy" decoding="async" alt="">
+                        <span class="dest-eyebrow">Caribe</span>
+                    </div>
+                    <div class="dest-card-body">
+                        <h2 class="dest-name">Bahamas</h2>
+                        <p class="dest-desc">Mais de setecentas ilhas de água turquesa.</p>
+                        <span class="dest-go">Explorar <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </div>
+                </a>
             </div>
             <p class="dest-vazio" id="dest-vazio" hidden>Nenhum destino combina com essa escolha. Tente outro continente ou estilo.</p>
         </div>
@@ -490,7 +557,7 @@
                     <h3 class="logo-text">Terra Venture</h3>
                     <p>Consultoria de viagem sob medida e cruzeiros.</p>
                     <p>Com sede em Ivoti, no Vale dos Sinos, atendemos clientes de todo o Brasil.</p>
-                    <div class="footer-social" style="margin-top:16px;"><a href="https://www.instagram.com/terraventureviagens/" target="_blank" style="display:inline-flex;align-items:center;gap:8px;color:var(--bone-dim);font-size:.95rem;"><i class="fab fa-instagram" style="font-size:1.3rem;"></i> @terraventureviagens</a></div>
+                    <div class="footer-social"><a class="footer-insta" href="https://www.instagram.com/terraventureviagens/" target="_blank" rel="noopener"><span class="insta-icone"><i class="fab fa-instagram" aria-hidden="true"></i></span><span>@terraventureviagens</span></a></div>
                 </div>
                 <div class="footer-links"><h4>Navegação</h4><ul>
                     <li><a href="/historia">A Terra Venture</a></li>
@@ -503,7 +570,7 @@
                     <li><a href="/#contato">Formulário de contato</a></li>
                 </ul></div>
                 <div class="footer-links"><h4>Contato</h4><ul>
-                    <li><a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Vi%20a%20lista%20de%20destinos%20e%20gostaria%20de%20uma%20consultoria%20de%20viagem." target="_blank">WhatsApp</a></li>
+                    <li><a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas!%20Vi%20a%20lista%20de%20destinos%20e%20gostaria%20de%20uma%20consultoria%20de%20viagem." target="_blank">WhatsApp</a></li>
                     <li><a href="mailto:contato@terraventureviagens.com.br">Email</a></li>
                     <li><a href="/transfer-executivo">Transfer Executivo</a></li>
                 </ul></div>
@@ -512,6 +579,7 @@
                     <ul>
                         <li><span>Sede</span> Ivoti, RS, no Vale dos Sinos</li>
                         <li><span>Atuação</span> desde novembro de 2025</li>
+                        <li><span>Avaliações</span> <a href="https://maps.app.goo.gl/fRx9mZDwVB4Kp1466" target="_blank" rel="noopener">Ver no Google</a></li>
                     </ul>
                 </div>
 </div>
@@ -537,7 +605,7 @@
         <div class="footer-bottom"><div class="container"><p>&copy; 2026 Terra Venture Viagens. Todos os direitos reservados.</p></div></div>
     </footer>
 
-    <a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas%20e%20Giovana!%20Vi%20a%20lista%20de%20destinos%20e%20gostaria%20de%20uma%20consultoria%20de%20viagem." class="whatsapp-float pulse" target="_blank" aria-label="Falar com um Guia Especialista" data-tooltip="Falar com um Guia Especialista"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas!%20Vi%20a%20lista%20de%20destinos%20e%20gostaria%20de%20uma%20consultoria%20de%20viagem." class="whatsapp-float pulse" target="_blank" aria-label="Falar com um Guia Especialista" data-tooltip="Falar com um Guia Especialista"><i class="fab fa-whatsapp"></i></a>
 
     <script>
     (function(){
