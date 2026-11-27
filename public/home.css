@@ -59,12 +59,9 @@
 .oferta-item + .oferta-item { padding-left: 28px; border-left: 1px solid var(--linha); }
 .oferta-item h4 { font-size: 20px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; color: var(--verde); margin-bottom: 8px; }
 .oferta-item p { font-size: 16px; color: var(--suave); }
-.cartao-cruzeiros { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 36px; padding: 28px 32px; background: var(--verde); color: #fff; border-radius: var(--raio); transition: transform .25s var(--ease); }
-.cartao-cruzeiros:hover { transform: translateY(-4px); }
-.cartao-cruzeiros h3 { font-size: 26px; color: var(--bege); margin-bottom: 6px; }
-.cartao-cruzeiros p { color: var(--bone-dim); max-width: 62ch; font-size: 16px; }
-.cartao-cruzeiros-link { background: var(--sol); color: var(--tinta); border-radius: 999px; padding: 12px 22px; font-weight: 700; font-size: 15px; white-space: nowrap; }
-.oferta-todos { margin-top: 24px; }
+.oferta-todos { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.oferta-sep { color: var(--suave); }
+@media (max-width: 560px) { .oferta-todos { flex-direction: column; align-items: flex-start; gap: 12px; } .oferta-sep { display: none; } }
 
 /* ---------- depoimentos ---------- */
 .testimonials { padding: 96px 0; }
