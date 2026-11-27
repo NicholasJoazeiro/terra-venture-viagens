@@ -692,6 +692,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     a.setAttribute('aria-pressed', ativa ? 'true' : 'false');
                 });
                 itensDestino.forEach(item => { item.hidden = !(grupo === 'todos' || item.dataset.grupo === grupo); });
+                let ordemVisivel = 0;
+                itensDestino.forEach(item => { if (!item.hidden) item.dataset.cor = String(ordemVisivel++ % 4); });
                 trilhoDestino.scrollLeft = 0;
                 atualizarSetas();
             });

@@ -26,6 +26,11 @@
 .rail-item:nth-child(4n+2) .cartao { background: var(--rosa); }
 .rail-item:nth-child(4n+3) .cartao { background: var(--musgo-claro); }
 .rail-item:nth-child(4n) .cartao { background: var(--areia); }
+/* com um filtro ativo o script repinta pela ordem visivel, para dois vizinhos nunca terem a mesma cor */
+.rail-item[data-cor="0"] .cartao { background: var(--azul); }
+.rail-item[data-cor="1"] .cartao { background: var(--rosa); }
+.rail-item[data-cor="2"] .cartao { background: var(--musgo-claro); }
+.rail-item[data-cor="3"] .cartao { background: var(--areia); }
 .cartao:hover { transform: translateY(-6px) rotate(-.5deg); }
 .cartao img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; }
 .cartao h3 { font-size: 21px; color: var(--verde); margin: 14px 6px 2px; }
