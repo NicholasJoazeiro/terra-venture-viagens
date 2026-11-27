@@ -161,3 +161,26 @@
   .diario-lista { grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .contato-wrapper { grid-template-columns: 1fr; gap: 36px; }
 }
+
+/* ---------- destaque: Punta Cana ---------- */
+.destaque { padding: 8px 0 96px; }
+.destaque-card { display: grid; grid-template-columns: .78fr 1.22fr; gap: 52px; align-items: center; background: var(--azul); border-radius: 40px; padding: 28px; }
+.destaque-arte img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 28px; background: rgba(255, 255, 255, .5); }
+.destaque-texto { padding: 8px 20px 8px 0; }
+.destaque-lead { margin: 18px 0 22px; font-size: 20px; line-height: 1.5; color: var(--tinta); max-width: 52ch; }
+.destaque-lista { display: grid; gap: 12px; margin: 0 0 28px; }
+.destaque-lista li { position: relative; padding-left: 26px; font-size: 17px; line-height: 1.45; color: var(--tinta); }
+.destaque-lista li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 10px; height: 10px; border-radius: 50%; background: var(--verde); }
+.destaque-lista strong { display: inline-block; min-width: 118px; color: var(--verde); font-weight: 800; }
+.destaque-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+.destaque-mais { margin-top: 22px; font-size: 16px; color: var(--suave); }
+.destaque-mais a { color: var(--verde); font-weight: 700; text-decoration: underline; text-decoration-color: var(--sol); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+@media (max-width: 960px) { .destaque-card { gap: 32px; } .destaque-texto { padding-right: 6px; } }
+@media (max-width: 760px) {
+  .destaque { padding-bottom: 64px; }
+  .destaque-card { grid-template-columns: 1fr; padding: 16px 16px 26px; border-radius: 30px; gap: 22px; }
+  .destaque-arte img { aspect-ratio: 16 / 10; border-radius: 22px; }
+  .destaque-texto { padding: 0 8px; }
+  .destaque-lista strong { display: block; min-width: 0; }
+}
+@media (max-width: 560px) { .destaque-cta .btn { width: 100%; } }

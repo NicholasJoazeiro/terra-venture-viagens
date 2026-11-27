@@ -5,7 +5,7 @@
 
 .lista-topo { padding: 40px 0 8px; }
 .lista-topo h1 { font-size: clamp(38px, 5.4vw, 74px); line-height: 1.02; letter-spacing: -.04em; font-weight: 800; color: var(--verde); }
-.lista-sub { margin-top: 20px; font-size: 20px; color: var(--suave); max-width: 62ch; text-wrap: balance; }
+.lista-sub { margin-top: 20px; font-size: 20px; color: var(--suave); text-wrap: balance; }
 
 .dest-section { padding: 36px 0 110px; }
 .dest-filtros { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-bottom: 38px; }
