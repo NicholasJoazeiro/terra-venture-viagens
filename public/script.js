@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (el.closest('.whatsapp-float')) return 'botao-flutuante';
         if (el.closest('.navbar')) return 'menu';
         if (el.closest('footer')) return 'rodape';
-        if (el.closest('.hero, .page-hero, .epoca-hero')) return 'hero';
+        if (el.closest('.hero, .page-hero, .epoca-hero, .pag-topo, .destino-topo, .lista-topo')) return 'hero';
         if (el.closest('#briefing')) return 'briefing';
         if (el.closest('.contato')) return 'formulario';
         if (el.closest('.article-content, .artigo-cta')) return 'artigo';
