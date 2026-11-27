@@ -11,8 +11,9 @@ document.addEventListener('DOMContentLoaded', () => {
        funcionar com GA4 sem GTM. Se nenhum dos dois estiver instalado, nada
        quebra: as funcoes somem sozinhas.
 
-       TODO(nicholas): falta o ID do GA4 (G-XXXXXXX) ou do GTM (GTM-XXXXXXX)
-       no <head> das paginas. Os eventos abaixo ja estao prontos para ele.
+       O GA4 (G-46SBZMSSJ1) entra no <head> de todas as paginas, logo depois
+       do Meta Pixel. Nos modelos do gerador ele esta em partes/cabeca-assets.html
+       e destinos/*.cabeca.html; nas paginas feitas a mao, direto no HTML.
        ========================================================================= */
     window.dataLayer = window.dataLayer || [];
 
