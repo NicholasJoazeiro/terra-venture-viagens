@@ -74,7 +74,10 @@
 .historia-page-content { padding-top: 24px; }
 .historia-topo { margin-bottom: 22px; }
 .historia-topo a, .back-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--verde); text-decoration: underline; text-decoration-color: var(--sol); text-decoration-thickness: 2px; text-underline-offset: 5px; }
-.historia-layout { display: block; max-width: 760px; }
+/* texto de um lado; a foto dos avos acompanha a rolagem do outro, pequena (em tela estreita volta para dentro do texto) */
+.historia-layout { display: grid; grid-template-columns: minmax(0, 760px) 250px; column-gap: 88px; align-items: start; }
+.historia-content { display: contents; }
+.historia-content > * { grid-column: 1; }
 .historia-timeline-line { display: none; }
 .historia-block { font-size: 19px; line-height: 1.75; margin-bottom: 14px; }
 .historia-block p { margin: 0 0 1.2em; }
@@ -199,8 +202,13 @@
 .cruz-quando .section-title, .cruz-resolve .section-title { margin-bottom: 34px; }
 
 /* historia: foto dos avos e foto do Nicholas */
-.historia-foto { margin: 34px 0 40px; }
-.historia-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 32px; background: var(--creme-2); }
-.historia-foto figcaption { margin-top: 14px; font-size: 16px; line-height: 1.55; color: var(--suave); max-width: 62ch; }
+.historia-content > .historia-foto { grid-column: 2; grid-row: 1 / span 16; align-self: start; position: sticky; top: 112px; margin: 8px 0 0; }
+.historia-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; background: var(--creme-2); }
+.historia-foto figcaption { margin-top: 12px; font-size: 14.5px; line-height: 1.55; color: var(--suave); }
+@media (max-width: 960px) {
+  .historia-layout { display: block; max-width: 760px; }
+  .historia-content { display: block; }
+  .historia-content > .historia-foto { position: static; max-width: 320px; margin: 26px 0 32px; }
+}
 .founder-photo, .founder-card img { object-position: 50% 22%; }
 .pag-foto img[src="sobre-nicholas.webp"] { object-position: 50% 24%; }

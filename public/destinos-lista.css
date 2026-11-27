@@ -8,9 +8,14 @@
 .lista-sub { margin-top: 20px; font-size: 20px; color: var(--suave); text-wrap: balance; }
 
 .dest-section { padding: 36px 0 110px; }
-.dest-filtros { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-bottom: 38px; }
-.dest-filtro { display: flex; align-items: center; gap: 16px 22px; flex-wrap: wrap; min-width: 0; }
-.dest-filtro-rotulo { min-width: 176px; font-size: 14px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--verde-2); }
+/* os dois filtros ficam juntos num painel; a segunda linha leva a contagem e o "limpar" */
+.dest-filtros { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin-bottom: 38px; padding: 6px 28px; border-radius: 28px; background: var(--creme-2); }
+.dest-filtro { display: flex; align-items: center; gap: 12px 22px; flex-wrap: wrap; min-width: 0; padding: 16px 0; }
+.dest-filtro + .dest-filtro { border-top: 1px solid rgba(31, 77, 58, .12); }
+.dest-filtro-rotulo { min-width: 150px; font-size: 13px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--verde-2); }
+.dest-resumo { margin-left: auto; display: flex; align-items: center; gap: 16px; font-size: 15px; font-weight: 700; color: var(--suave); }
+.dest-limpar { padding: 0; border: 0; background: none; font: inherit; font-weight: 800; color: var(--verde); cursor: pointer; text-decoration: underline; text-decoration-color: var(--sol); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.dest-limpar[hidden] { display: none; }
 
 .dest-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
 .dest-hidden { display: none !important; }
@@ -38,7 +43,9 @@
   .dest-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
 }
 @media (max-width: 600px) {
-  .dest-filtro { align-items: stretch; flex-direction: column; gap: 10px; }
+  .dest-filtros { padding: 4px 18px; border-radius: 22px; }
+  .dest-filtro { align-items: stretch; flex-direction: column; gap: 10px; padding: 14px 0; }
+  .dest-resumo { margin-left: 0; justify-content: space-between; }
   .dest-filtro .tabs { min-width: 0; }
   .tabs { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 6px; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }

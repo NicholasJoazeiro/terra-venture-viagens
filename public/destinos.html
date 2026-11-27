@@ -24,7 +24,7 @@
     <link rel="preload" href="fonts/figtree-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/fraunces-logo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="site.css?v=558d721e">
-    <link rel="stylesheet" href="destinos-lista.css?v=4ac1aa6d">
+    <link rel="stylesheet" href="destinos-lista.css?v=b1796f35">
     <meta name="description" content="Todos os destinos da Terra Venture: da Patagônia ao Egito, roteiros exclusivos desenhados à mão.">
     <!-- Meta Pixel Code -->
     <script>
@@ -90,17 +90,18 @@
                     <button class="tab" data-group="style" data-filter="vida-selvagem" type="button" aria-pressed="false">Vida Selvagem</button>
                     <button class="tab" data-group="style" data-filter="historia" type="button" aria-pressed="false">História</button>
                     </div>
+                    <div class="dest-resumo"><span id="dest-contagem" aria-live="polite">41 destinos</span><button class="dest-limpar" id="dest-limpar" type="button" hidden>Limpar filtros</button></div>
                 </div>
             </div>
             <div class="dest-grid" id="dest-grid">
                 <a class="dest-card" href="/punta-cana" data-continent="caribe" data-style="praia">
                     <div class="dest-card-img">
-                        <img src="caribe-punta-cana.svg" width="640" height="800" loading="lazy" decoding="async" alt="">
+                        <img src="destinos-mini/caribe-punta-cana.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                         <span class="dest-eyebrow">Caribe</span>
                     </div>
                     <div class="dest-card-body">
                         <h2 class="dest-name">Punta Cana</h2>
-                        <p class="dest-desc">Resort, areia clara e mar calmo. Furacões de junho a novembro.</p>
+                        <p class="dest-desc">Resort com tudo incluído, areia clara e mar calmo.</p>
                         <span class="dest-go">Explorar <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
@@ -491,7 +492,7 @@
                 </a>
                 <a class="dest-card" href="/cancun" data-continent="caribe" data-style="praia">
                     <div class="dest-card-img">
-                        <img src="caribe-cancun.svg" width="640" height="800" loading="lazy" decoding="async" alt="">
+                        <img src="destinos-mini/caribe-cancun.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                         <span class="dest-eyebrow">Caribe</span>
                     </div>
                     <div class="dest-card-body">
@@ -502,7 +503,7 @@
                 </a>
                 <a class="dest-card" href="/aruba" data-continent="caribe" data-style="praia">
                     <div class="dest-card-img">
-                        <img src="caribe-aruba.svg" width="640" height="800" loading="lazy" decoding="async" alt="">
+                        <img src="destinos-mini/caribe-aruba.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                         <span class="dest-eyebrow">Caribe</span>
                     </div>
                     <div class="dest-card-body">
@@ -513,7 +514,7 @@
                 </a>
                 <a class="dest-card" href="/curacao" data-continent="caribe" data-style="praia">
                     <div class="dest-card-img">
-                        <img src="caribe-curacao.svg" width="640" height="800" loading="lazy" decoding="async" alt="">
+                        <img src="destinos-mini/caribe-curacao.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                         <span class="dest-eyebrow">Caribe</span>
                     </div>
                     <div class="dest-card-body">
@@ -524,7 +525,7 @@
                 </a>
                 <a class="dest-card" href="/jamaica" data-continent="caribe" data-style="praia">
                     <div class="dest-card-img">
-                        <img src="caribe-jamaica.svg" width="640" height="800" loading="lazy" decoding="async" alt="">
+                        <img src="destinos-mini/caribe-jamaica.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                         <span class="dest-eyebrow">Caribe</span>
                     </div>
                     <div class="dest-card-body">
@@ -535,7 +536,7 @@
                 </a>
                 <a class="dest-card" href="/bahamas" data-continent="caribe" data-style="praia">
                     <div class="dest-card-img">
-                        <img src="caribe-bahamas.svg" width="640" height="800" loading="lazy" decoding="async" alt="">
+                        <img src="destinos-mini/caribe-bahamas.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                         <span class="dest-eyebrow">Caribe</span>
                     </div>
                     <div class="dest-card-body">
@@ -613,6 +614,8 @@
         var chips=document.querySelectorAll(".dest-filtros .tab");
         var cards=document.querySelectorAll("#dest-grid .dest-card");
         var vazio=document.getElementById("dest-vazio");
+        var contagem=document.getElementById("dest-contagem");
+        var limpar=document.getElementById("dest-limpar");
         function apply(){
             var visiveis=0;
             cards.forEach(function(c){
@@ -621,6 +624,8 @@
                 if(ok)visiveis++;
             });
             vazio.hidden=visiveis>0;
+            contagem.textContent=visiveis+(visiveis===1?" destino":" destinos");
+            limpar.hidden=(f.cont==="all"&&f.style==="all");
         }
         chips.forEach(function(ch){
             ch.addEventListener("click",function(){
@@ -630,6 +635,11 @@
                 f[g]=ch.dataset.filter;
                 apply();
             });
+        });
+        limpar.addEventListener("click",function(){
+            f={cont:"all",style:"all"};
+            chips.forEach(function(x){var on=x.dataset.filter==="all";x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false");});
+            apply();
         });
     })();
     </script>
