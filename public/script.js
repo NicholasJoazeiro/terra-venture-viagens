@@ -53,6 +53,27 @@ document.addEventListener('DOMContentLoaded', () => {
         if (typeof fbq === 'function') fbq('track', 'Contact');
     }, true);
 
+    // video de um ano (/historia): a capa vira o video no clique, entao o arquivo
+    // so baixa quando a pessoa quer ver. Sem JS, o link leva ao reel no Instagram.
+    document.querySelectorAll('.um-ano-capa[data-video]').forEach(capa => {
+        capa.addEventListener('click', function (e) {
+            e.preventDefault();
+            const video = document.createElement('video');
+            video.src = capa.dataset.video;
+            video.poster = capa.querySelector('img').getAttribute('src');
+            video.controls = true;
+            video.autoplay = true;
+            video.playsInline = true;
+            video.setAttribute('aria-label', capa.getAttribute('aria-label') || 'Vídeo');
+            capa.replaceWith(video);
+            video.focus();
+            const play = video.play();
+            if (play && play.catch) play.catch(() => { /* o navegador pediu um novo toque: os controles ja estao na tela */ });
+            evento('video_play', { video_titulo: 'um-ano-terra-venture' });
+            video.addEventListener('ended', () => evento('video_complete', { video_titulo: 'um-ano-terra-venture' }), { once: true });
+        });
+    });
+
     // UTM e fbclid: sem isso a origem da visita morre no primeiro clique
     // interno, e a campanha aparece no relatorio como trafego direto.
     (function propagarOrigem() {

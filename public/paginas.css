@@ -210,5 +210,27 @@
   .historia-content { display: block; }
   .historia-content > .historia-foto { position: static; max-width: 320px; margin: 26px 0 32px; }
 }
+/* historia: video de um ano (a capa vira o video no clique; sem JS, leva ao Instagram) */
+.um-ano { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; align-items: center; margin: 64px 0 8px; padding: 52px 56px; background: var(--verde); color: var(--bege); border-radius: 32px; }
+.um-ano-selo { display: inline-block; margin-bottom: 18px; padding: 7px 16px; border: 1px solid rgba(234, 223, 196, .35); border-radius: 999px; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--bege); }
+.um-ano h2 { margin: 0 0 18px; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -.03em; color: #fff; }
+.um-ano h2 mark { background: var(--sol); color: var(--tinta); padding: 0 .16em; border-radius: 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.um-ano p { margin: 0 0 1em; max-width: 46ch; font-size: 18px; line-height: 1.7; }
+.um-ano-insta { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 700; color: var(--bege); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: rgba(234, 223, 196, .45); transition: color .2s, text-decoration-color .2s; }
+.um-ano-insta:hover { color: #fff; text-decoration-color: var(--sol); }
+.um-ano-video { margin: 0; width: 100%; }
+.um-ano-capa, .um-ano-video video { display: block; position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 26px; overflow: hidden; background: var(--escuro); box-shadow: 0 22px 50px -18px rgba(0, 0, 0, .55); }
+.um-ano-capa img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.um-ano-capa:hover img { transform: scale(1.03); }
+.um-ano-capa:focus-visible { outline: 3px solid var(--sol); outline-offset: 4px; }
+.um-ano-play { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--sol); color: var(--tinta); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); transition: transform .25s var(--ease), background .2s; }
+.um-ano-capa:hover .um-ano-play { transform: scale(1.08); background: var(--sol-2); }
+.um-ano-play svg { width: 30px; height: 30px; margin-left: 4px; }
+.um-ano-duracao { position: absolute; right: 12px; bottom: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(16, 26, 20, .72); color: #fff; font-size: 13px; font-weight: 700; }
+.um-ano-video figcaption { margin-top: 12px; font-size: 14px; text-align: center; color: var(--bone-dim); }
+@media (max-width: 960px) {
+  .um-ano { grid-template-columns: 1fr; gap: 32px; margin-top: 48px; padding: 36px 24px 32px; border-radius: 26px; }
+  .um-ano-video { max-width: 300px; justify-self: center; }
+}
 .founder-photo, .founder-card img { object-position: 50% 22%; }
 .pag-foto img[src="sobre-nicholas.webp"] { object-position: 50% 24%; }
