@@ -8,7 +8,11 @@
 .hero-title { font-size: clamp(42px, 4.6vw, 68px); line-height: 1.02; letter-spacing: -.04em; font-weight: 800; }
 .hero-subtitle { margin: 26px 0 34px; font-size: 20px; color: var(--suave); max-width: 44ch; text-wrap: balance; }
 .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-nota { margin-top: 18px; font-size: 15px; line-height: 1.45; color: var(--suave); }
+.hero-nota span { display: inline-block; text-wrap: balance; }
 .colagem { position: relative; height: 560px; }
+.colagem-legenda { position: absolute; right: 0; bottom: -14px; z-index: 2; margin: 0; white-space: nowrap; }
+.colagem-legenda span { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--creme); color: var(--tinta); font-size: 13px; font-weight: 700; line-height: 1.3; box-shadow: 0 2px 10px rgba(23, 38, 30, .16); }
 .blob { position: absolute; overflow: hidden; }
 .blob img { width: 100%; height: 100%; object-fit: cover; }
 .b1 { inset: 0 16% 12% 0; border-radius: 44% 56% 52% 48% / 38% 42% 58% 62%; }
@@ -17,6 +21,7 @@
 /* ---------- destinos ---------- */
 .destinos { padding: 96px 0 90px; }
 .topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+.topo-texto { flex: 1 1 420px; max-width: 700px; }
 .rail-caixa { position: relative; }
 .rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 285px); gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; padding: 4px 2px 18px; scrollbar-width: none; }
 .rail::-webkit-scrollbar { display: none; }
@@ -35,6 +40,7 @@
 .cartao img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; }
 .cartao h3 { font-size: 21px; color: var(--verde); margin: 14px 6px 2px; }
 .cartao p { margin: 0 6px 8px; font-size: 15px; font-weight: 600; color: var(--suave); }
+.cartao .cartao-frase { margin: -2px 6px 10px; font-size: 13.5px; font-weight: 500; line-height: 1.4; text-wrap: balance; }
 .rail-setas { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; }
 .rail-seta { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--verde); background: transparent; color: var(--verde); cursor: pointer; font-size: 16px; transition: .2s var(--ease); }
 .rail-seta:hover:not(:disabled) { background: var(--verde); color: #fff; }
@@ -44,21 +50,29 @@
 /* ---------- como funciona ---------- */
 .processo { padding: 96px 0; background: var(--creme-2); }
 .processo-lista { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
-.processo-passo { background: #fff; border-radius: var(--raio); padding: 32px 30px 34px; }
-.processo-passo:nth-child(1) { background: var(--azul); }
-.processo-passo:nth-child(2) { background: var(--rosa); }
-.processo-passo:nth-child(3) { background: var(--musgo-claro); }
-.passo-num { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--verde); color: var(--bege); font-weight: 800; font-size: 19px; letter-spacing: -.02em; margin-bottom: 22px; }
+.processo-passo { display: flex; flex-direction: column; align-items: flex-start; background: var(--cartao-neutro); border: 1px solid var(--borda-cartao); border-radius: var(--raio); padding: 32px 30px 34px; }
+.passo-num { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--verde); color: var(--dourado); font-weight: 800; font-size: 19px; letter-spacing: -.02em; margin-bottom: 22px; }
 .processo-passo h3 { font-size: 24px; color: var(--verde); margin-bottom: 10px; }
 .processo-passo p { color: var(--tinta); font-size: 17px; }
+/* trecho real de proposta/guia: fica na base do card, para os tres passos continuarem alinhados */
+.passo-figura { width: 100%; margin: auto 0 0; padding-top: 24px; }
+.passo-figura img { display: block; width: 100%; height: auto; aspect-ratio: 2.07 / 1; object-fit: cover; border-radius: var(--raio); box-shadow: 0 6px 18px rgba(23, 38, 30, .14); }
+.passo-topicos { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 8px; list-style: none; margin: 0; padding: 18px; aspect-ratio: 2.07 / 1; border-radius: var(--raio); background: var(--creme); border: 1px solid var(--borda-cartao); }
+.passo-topicos li { padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--dourado); color: var(--verde); font-size: 14px; font-weight: 700; line-height: 1.3; }
+.passo-figura figcaption { margin-top: 10px; font-size: 13px; line-height: 1.4; color: var(--suave); text-wrap: balance; }
+.processo-mais { margin-top: 30px; font-size: 17px; color: var(--tinta); }
 .oferta { margin-top: 84px; }
 .oferta-titulo { font-size: clamp(26px, 3vw, 38px); letter-spacing: -.03em; color: var(--verde); }
 
-.oferta-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 30px; border-top: 2px solid var(--verde); }
+.oferta-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 30px; border-top: 2px solid var(--dourado); }
 .oferta-item { padding: 26px 28px 8px 0; }
-.oferta-item + .oferta-item { padding-left: 28px; border-left: 1px solid var(--linha); }
+.oferta-item + .oferta-item { padding-left: 28px; border-left: 1px solid var(--dourado); }
 .oferta-item h4 { font-size: 20px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; color: var(--verde); margin-bottom: 8px; }
 .oferta-item p { font-size: 16px; color: var(--suave); }
+.oferta-aviso { display: grid; grid-template-columns: minmax(180px, 280px) 1fr; gap: 12px 48px; align-items: start; margin-top: 36px; padding: 28px 34px; border-radius: var(--raio); background: var(--creme); }
+.oferta-aviso h4 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; color: var(--verde); }
+.oferta-aviso p { font-size: 17px; line-height: 1.55; color: var(--tinta); max-width: 68ch; }
+@media (max-width: 760px) { .oferta-aviso { grid-template-columns: 1fr; padding: 22px 22px 24px; } }
 .oferta-todos { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .oferta-sep { color: var(--suave); }
 @media (max-width: 560px) { .oferta-todos { flex-direction: column; align-items: flex-start; gap: 12px; } .oferta-sep { display: none; } }
@@ -75,11 +89,7 @@
 .testimonials-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
 .testimonial-card { grid-column: span 2; }
 .testimonial-card:nth-child(n+4) { grid-column: span 3; }
-.testimonial-card { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 28px; border-radius: var(--raio); background: var(--azul); }
-.testimonial-card:nth-child(2) { background: var(--rosa); }
-.testimonial-card:nth-child(3) { background: var(--musgo-claro); }
-.testimonial-card:nth-child(4) { background: var(--areia); }
-.testimonial-card:nth-child(5) { background: var(--azul); }
+.testimonial-card { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 28px; border-radius: var(--raio); background: var(--cartao-neutro); border: 1px solid var(--borda-cartao); }
 .testimonial-text p { font-size: 17px; line-height: 1.55; color: var(--tinta); }
 .testimonial-author { display: flex; align-items: center; gap: 14px; }
 .author-img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
@@ -117,18 +127,11 @@
 
 /* ---------- responsivo: home ---------- */
 @media (max-width: 760px) {
-  .hero { padding: 12px 0 48px; }
-  .hero-grid { grid-template-columns: 1fr; gap: 36px; }
-  /* O texto ocupa a primeira tela inteira e a foto aparece ao rolar. Assim o titulo, e nao a foto, e o
-     maior elemento visivel no celular (LCP). */
-  .hero-texto { min-height: calc(100svh - 120px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
-  .hero-title { font-size: clamp(44px, 13vw, 64px); }
-  .colagem { height: 440px; max-width: 520px; }
   .prova-grid, .processo-lista, .oferta-grade, .diario-lista, .contato-wrapper, .faq-grid { grid-template-columns: 1fr; }
   .testimonials-grid { grid-template-columns: 1fr; }
   .testimonial-card, .testimonial-card:nth-child(n+4) { grid-column: auto; }
   .oferta-item, .oferta-item + .oferta-item { padding: 22px 0 6px; border-left: 0; }
-  .oferta-item + .oferta-item { border-top: 1px solid var(--linha); }
+  .oferta-item + .oferta-item { border-top: 1px solid var(--dourado); }
   .depo-destaque { grid-template-columns: 1fr; gap: 24px; padding: 18px 18px 28px; }
   .depo-destaque-foto img { aspect-ratio: 4 / 4; }
   .sobre-grid { grid-template-columns: 1fr; gap: 36px; }
@@ -138,11 +141,11 @@
   .briefing-caixa, .contato-form { padding: 24px 20px; border-radius: 28px; }
 }
 @media (max-width: 560px) {
-  .rail { grid-auto-columns: 72%; }
+  .rail { grid-auto-columns: 80%; }
+  .cartao .cartao-frase { font-size: 13px; }
   .rail-setas { display: none; }
   .briefing-quando { grid-template-columns: 1fr; }
   .hero-cta .btn, .dest-cta .btn { width: 100%; }
-  .colagem { height: 380px; }
 }
 
 /* ---------- tablet (761 a 960): duas colunas onde der ---------- */
@@ -164,6 +167,22 @@
   .contato-wrapper { grid-template-columns: 1fr; gap: 36px; }
 }
 
+/* ---------- hero no celular (ate 767px): fotos primeiro, texto depois, sem vao em branco ---------- */
+@media (max-width: 767px) {
+  .hero { padding: 8px 0 44px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+  .colagem { order: -1; width: 100%; max-width: 520px; height: 40svh; min-height: 240px; margin: 0 auto; }
+  .hero-texto { min-height: 0; }
+  .hero-title { font-size: clamp(31px, 8.7vw, 42px); line-height: 1.04; }
+  .hero-subtitle { margin: 16px 0 22px; font-size: 17px; }
+  .hero-nota { margin-top: 14px; }
+}
+
+/* ---------- cores da marca: etiquetas e cards do Diario (so na home) ---------- */
+.home .pilula { border-color: var(--dourado); color: var(--verde); }
+.home .diario-tag { border: 1px solid var(--dourado); color: var(--verde); }
+.home .diario-lista li a { background: var(--cartao-neutro); border: 1px solid var(--borda-cartao); }
+
 /* ---------- destaque: Punta Cana ---------- */
 .destaque { padding: 8px 0 96px; }
 .destaque-card { display: grid; grid-template-columns: .78fr 1.22fr; gap: 52px; align-items: center; background: var(--azul); border-radius: 40px; padding: 28px; }
@@ -172,7 +191,7 @@
 .destaque-lead { margin: 18px 0 22px; font-size: 20px; line-height: 1.5; color: var(--tinta); max-width: 52ch; }
 .destaque-lista { display: grid; gap: 12px; margin: 0 0 28px; }
 .destaque-lista li { position: relative; padding-left: 26px; font-size: 17px; line-height: 1.45; color: var(--tinta); }
-.destaque-lista li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 10px; height: 10px; border-radius: 50%; background: var(--verde); }
+.destaque-lista li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 10px; height: 10px; border-radius: 50%; background: var(--dourado); }
 .destaque-lista strong { display: inline-block; min-width: 118px; color: var(--verde); font-weight: 800; }
 .destaque-cta { display: flex; gap: 14px; flex-wrap: wrap; }
 .destaque-mais { margin-top: 22px; font-size: 16px; color: var(--suave); }

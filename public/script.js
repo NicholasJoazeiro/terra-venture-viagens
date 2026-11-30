@@ -238,55 +238,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     /* =========================================================================
-       6. FORM SUBMISSION → WHATSAPP
-       ========================================================================= */
-    const briefingForm = document.getElementById('briefingForm');
-    if (briefingForm) {
-        briefingForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const btn = briefingForm.querySelector('button[type="submit"]');
-            const originalText = btn.innerHTML;
-
-            // Coleta os dados do formulário
-            const nome = document.getElementById('name').value.trim();
-            const telefone = document.getElementById('phone').value.trim();
-            const destino = document.getElementById('destination').value.trim() || 'Não informado';
-            const mensagem = document.getElementById('message').value.trim();
-
-            // Monta a mensagem formatada para WhatsApp
-            const texto = [
-                'Olá! Mandei uma mensagem pelo formulário do site.',
-                '',
-                'Nome: ' + nome,
-                'WhatsApp: ' + telefone,
-                'Destino desejado: ' + destino,
-                'Sobre a ocasião: ' + mensagem,
-            ].join('\n');
-
-            // Número da Terra Venture (já cadastrado no site)
-            const numero = '5551994596233';
-            const url = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
-
-            // Feedback visual antes de redirecionar
-            btn.innerHTML = '<i class="fas fa-check"></i> Redirecionando ao WhatsApp...';
-            btn.style.opacity = '0.8';
-
-            evento('formulario_enviado', { link_location: 'formulario' });
-            if (typeof fbq === 'function') fbq('track', 'Lead');
-
-            setTimeout(() => {
-                window.open(url, '_blank');
-                briefingForm.reset();
-
-                setTimeout(() => {
-                    btn.innerHTML = originalText;
-                    btn.style.opacity = '1';
-                }, 3000);
-            }, 800);
-        });
-    }
-
-    /* =========================================================================
        7. EXPLORADOR GLOBAL INTERATIVO (MAPA)
        ========================================================================= */
     const mapContainer = document.getElementById('map-main');
@@ -656,6 +607,35 @@ document.addEventListener('DOMContentLoaded', () => {
             if (no.nodeValue.indexOf(' ') !== -1) no.nodeValue = no.nodeValue.replace(/ /g, ' ');
         }
     });
+
+    // Nunca deixar uma palavra sozinha na ultima linha de um texto: cola as duas
+    // ultimas palavras com espaco inseparavel. So muda o texto no navegador, o HTML
+    // segue com espaco normal. Complementa o text-wrap: pretty do site.css. Fica depois
+    // da troca de espacos dos depoimentos acima, que desfaria a cola.
+    (function colarUltimasPalavras() {
+        const feitos = new Set();
+        const candidatos = [];
+        document.querySelectorAll('main p, main li, main figcaption, main h1, main h2, main h3, main h4, main .dest-name, main .dest-desc, main .diario-desc, .footer p').forEach(el => {
+            if (feitos.has(el)) return;
+            feitos.add(el);
+            if (el.querySelector('p, li, h1, h2, h3, h4, div, article, blockquote, ul, ol')) return;
+            const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+            let ultimo = null, no;
+            while ((no = walker.nextNode())) if (no.nodeValue.trim()) ultimo = no;
+            if (!ultimo) return;
+            const texto = ultimo.nodeValue;
+            const m = /(\S+)\s+(\S+)(\s*)$/.exec(texto);
+            if (!m || m[1].length + m[2].length > 28) return;
+            candidatos.push({ el, no: ultimo, texto, m });
+        });
+        // 1) le todas as larguras de uma vez (um unico layout); colunas muito estreitas ficam de fora,
+        //    porque ali a dupla colada vira quase uma linha inteira e cria outra palavra sozinha
+        const alvos = candidatos.filter(c => c.el.clientWidth >= 200);
+        // 2) escreve a cola
+        alvos.forEach(c => { c.no.nodeValue = c.texto.slice(0, c.m.index) + c.m[1] + ' ' + c.m[2] + c.m[3]; });
+        // 3) se a dupla colada nao cabe na largura do elemento (palavras muito longas), desfaz
+        alvos.forEach(c => { if (c.el.scrollWidth > c.el.clientWidth + 1) c.no.nodeValue = c.texto; });
+    })();
 
     const faqButtons = document.querySelectorAll('.faq-button');
     faqButtons.forEach(button => {

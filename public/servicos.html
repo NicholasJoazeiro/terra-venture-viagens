@@ -56,8 +56,8 @@
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="preload" href="fonts/figtree-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/fraunces-logo.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="site.css?v=558d721e">
-    <link rel="stylesheet" href="paginas.css?v=3290f452">
+    <link rel="stylesheet" href="site.css?v=57154493">
+    <link rel="stylesheet" href="paginas.css?v=90905698">
     <!-- Meta Pixel Code -->
     <script>
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -85,7 +85,7 @@
             <nav aria-label="Principal">
                 <ul class="nav-links" id="menu">
                     <li><a href="/destinos">Destinos</a></li>
-                    <li><a href="/cruzeiros">Cruzeiros</a></li>
+                    <li><a href="/servicos" aria-current="page">Serviços</a></li>
                     <li><a href="/blog">Diário</a></li>
                     <li><a href="/historia">Sobre</a></li>
                     <li><a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas!%20Vi%20a%20p%C3%A1gina%20de%20servi%C3%A7os%20e%20gostaria%20de%20uma%20consultoria%20de%20viagem." class="btn btn-verde btn-pequeno nav-btn" target="_blank" rel="noopener">Conversar</a></li>
@@ -101,7 +101,7 @@
             <div class="pag-topo-texto">
                 <span class="pilula">O que fazemos</span>
                 <h1>A viagem inteira, do sonho ao sofá de casa.</h1>
-                <p class="pag-sub">Não vendemos pacote. Desenhamos uma viagem por vez, à mão, para uma pessoa por vez.</p>
+                <p class="pag-sub">Não vendemos pacote pronto. Desenhamos uma viagem por vez, à mão, para uma pessoa por vez.</p>
             </div>
             <figure class="pag-foto">
                 <img width="1125" height="1500" src="patagonia-parque-los-glaciares.webp" alt="Montanhas e geleiras do Parque Los Glaciares, na Patagônia argentina" loading="lazy">
@@ -199,7 +199,7 @@
                     <ul class="serv-list">
                         <li>Ida e volta ao aeroporto</li>
                         <li>Pontualidade e privacidade</li>
-                        <li>Opcional ou incluído no pacote</li>
+                        <li>Opcional, para quem sai do Vale dos Sinos</li>
                     </ul>
                     <a class="serv-link" href="/transfer-executivo">Conhecer o transfer <i class="fas fa-arrow-right"></i></a>
                 </article>
@@ -210,10 +210,23 @@
                     <p>Voo cancelado, hotel com problema, plano que mudou no meio do caminho. Você não fica sozinho resolvendo em outra língua e outro fuso. A gente acompanha até você chegar em casa.</p>
                     <ul class="serv-list">
                         <li>Acompanhamento durante toda a viagem</li>
-                        <li>Check-in sempre que você precisar desse apoio</li>
+                        <li>Ajuda com o check-in dos voos</li>
+                        <li>Resposta em até 2 horas, das 7h às 23h (horário de Brasília)</li>
                         <li>Apoio em imprevistos e emergências</li>
                         <li>Ajustes de roteiro em andamento</li>
                     </ul>
+                </article>
+
+                <article class="serv-card serv-card-larga">
+                    <div class="serv-card-texto">
+                        <span class="serv-num">09</span>
+                        <h3>Cruzeiros</h3>
+                        <p>Também montamos viagens de cruzeiro. Ajudamos a escolher navio, roteiro e cabine, e acompanhamos do embarque à volta.</p>
+                        <a class="serv-link" href="/cruzeiros">Conhecer os cruzeiros <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <figure class="serv-foto">
+                        <img src="cruzeiro-card.webp" width="900" height="600" loading="lazy" decoding="async" alt="Navio de cruzeiro deixando o porto em dia de céu limpo, visto de proa, com a cidade e as colinas ao fundo">
+                    </figure>
                 </article>
             </div>
         </div>
@@ -240,7 +253,7 @@
         <div class="container">
             <div class="section-header">
                 <span class="eyebrow">Como funciona</span>
-                <h2 class="section-title">Três passos, sem compromisso no primeiro</h2>
+                <h2 class="section-title">Três passos, sem&nbsp;compromisso no&nbsp;primeiro</h2>
             </div>
             <div class="serv-passos">
                 <div class="serv-passo">
@@ -259,7 +272,7 @@
                     <p>A gente executa tudo e acompanha do embarque ao retorno. Sua única tarefa é estar presente.</p>
                 </div>
             </div>
-            <p class="serv-nota">O valor varia conforme destino, duração e o que você quer incluir. O transfer executivo pode entrar no pacote ou ficar de fora. Nada é cobrado antes de você aprovar a proposta.</p>
+            <p class="serv-nota">O valor varia conforme destino, duração e o que você quer incluir. O transfer executivo é opcional. Nada é cobrado antes de você aprovar a proposta.</p>
         </div>
     </section>
 
@@ -331,7 +344,6 @@
                     <li><a href="/destinos">Destinos</a></li>
                     <li><a href="/melhor-epoca">Melhor época para viajar</a></li>
                     <li><a href="/blog">Diário de Bordo</a></li>
-                    <li><a href="/#contato">Formulário de contato</a></li>
                 </ul></div>
                 <div class="footer-links"><h4>Contato</h4><ul>
                     <li><a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas!%20Vi%20a%20p%C3%A1gina%20de%20servi%C3%A7os%20e%20gostaria%20de%20uma%20consultoria%20de%20viagem." target="_blank">WhatsApp</a></li>
@@ -370,6 +382,6 @@
     </footer>
 
     <a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas!%20Vi%20a%20p%C3%A1gina%20de%20servi%C3%A7os%20e%20gostaria%20de%20uma%20consultoria%20de%20viagem." class="whatsapp-float pulse" target="_blank" aria-label="Falar com um Guia Especialista"><i class="fab fa-whatsapp"></i></a>
-    <script src="script.js?v=1a241662"></script>
+    <script src="script.js?v=88b5b538"></script>
 </body>
 </html>

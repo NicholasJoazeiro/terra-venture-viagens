@@ -29,11 +29,11 @@
     <link rel="preload" href="fonts/figtree-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/fraunces-logo.woff2" as="font" type="font/woff2" crossorigin>
     <!-- O hero e o LCP so no desktop; no celular o titulo vem primeiro. -->
-    <link rel="preload" as="image" media="(min-width: 961px)" href="hero-aviao-pouso.webp" fetchpriority="high">
+    <link rel="preload" as="image" media="(min-width: 961px)" href="hero-experiencia.webp" fetchpriority="high">
 
     <!-- Estilo da home -->
-    <link rel="stylesheet" href="site.css?v=558d721e">
-    <link rel="stylesheet" href="home.css?v=262f35e4">
+    <link rel="stylesheet" href="site.css?v=57154493">
+    <link rel="stylesheet" href="home.css?v=a83d5cc8">
 
     <meta name="description" content="Consultoria de viagem sob medida, de Ivoti, RS, para clientes de todo o Brasil. Roteiros desenhados um por vez, cruzeiros e suporte no WhatsApp durante a viagem.">
 
@@ -116,7 +116,7 @@
             <nav aria-label="Principal">
                 <ul class="nav-links" id="menu">
                     <li><a href="/destinos">Destinos</a></li>
-                    <li><a href="/cruzeiros">Cruzeiros</a></li>
+                    <li><a href="/servicos">Serviços</a></li>
                     <li><a href="/blog">Diário</a></li>
                     <li><a href="/historia">Sobre</a></li>
                     <li><a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas!%20Gostaria%20de%20conversar%20sobre%20minha%20pr%C3%B3xima%20viagem." class="btn btn-verde btn-pequeno nav-btn" target="_blank" rel="noopener">Conversar</a></li>
@@ -132,16 +132,18 @@
     <section class="hero" id="home">
         <div class="wrap hero-grid">
             <div class="hero-texto">
-                <h1 class="hero-title">Tem lugar no mundo que <mark>muda quem volta.</mark></h1>
-                <p class="hero-subtitle">Viagens desenhadas do zero, só para você. Você escolhe o sonho, a gente cuida do resto até a volta pra casa.</p>
+                <h1 class="hero-title">A agência que desenha sua viagem do zero e <mark>fica por perto até a volta.</mark></h1>
+                <p class="hero-subtitle">Você conta como imagina a viagem, a dois, em família ou com os amigos. A gente monta cada detalhe e acompanha tudo pelo WhatsApp.</p>
                 <div class="hero-cta">
-                    <a class="btn btn-sol" href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas!%20Gostaria%20de%20conversar%20sobre%20minha%20pr%C3%B3xima%20viagem." target="_blank" rel="noopener">Falar com o Nicholas</a>
-                    <a class="btn btn-contorno" href="#briefing">Prefiro contar o básico primeiro</a>
+                    <a class="btn btn-sol" href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas!%20Gostaria%20de%20conversar%20sobre%20minha%20pr%C3%B3xima%20viagem." target="_blank" rel="noopener">Contar minha ideia ao Nicholas</a>
+                    <a class="btn btn-contorno" href="#briefing">Responder 5 perguntas rápidas</a>
                 </div>
+                <p class="hero-nota"><span>Conversa pelo WhatsApp, sem custo e sem compromisso.</span> <span>Quem responde é o próprio Nicholas.</span></p>
             </div>
             <div class="colagem">
-                <div class="blob b1"><img src="hero-aviao-pouso.webp" width="736" height="736" fetchpriority="high" decoding="async" alt="Avião pousando ao entardecer, com as luzes da pista acesas e o céu cor de pêssego"></div>
-                <div class="blob b2"><img src="hero-clientes-bonito.webp" width="560" height="560" loading="lazy" decoding="async" alt="Joice e Rui, clientes da Terra Venture, numa trilha de Bonito, no Mato Grosso do Sul"></div>
+                <div class="blob b1"><img src="hero-experiencia.webp" width="736" height="736" fetchpriority="high" decoding="async" alt="Balões de ar quente sobrevoando o vale da Capadócia ao amanhecer, com o céu em tons de azul e laranja"></div>
+                <div class="blob b2"><img src="hero-clientes-bonito.webp" width="560" height="560" decoding="async" alt="Joice e Rui, clientes da Terra Venture, numa trilha de Bonito, no Mato Grosso do Sul"></div>
+                <p class="colagem-legenda"><span>Joice e Rui, Bonito/MS</span></p>
             </div>
         </div>
     </section>
@@ -161,7 +163,7 @@
                 </div>
                 <div class="prova-item">
                     <strong>Um roteiro por vez</strong>
-                    <span>Nada de catálogo. Cada viagem é só sua.</span>
+                    <span>Cada viagem é montada do zero para quem vai.</span>
                 </div>
             </div>
         </section>
@@ -171,7 +173,10 @@
     <section class="destinos" id="destinos">
         <div class="wrap">
             <div class="topo">
-                <h2 class="titulo">Para onde você quer <mark>ir?</mark></h2>
+                <div class="topo-texto">
+                    <h2 class="titulo">Tem lugar no mundo que muda quem volta.</h2>
+                    <p class="subtitulo">Nenhum desses lugares tem roteiro pronto aqui. Cada viagem a gente monta de acordo com quem vai.</p>
+                </div>
                 <div class="tabs" role="group" aria-label="Filtrar os destinos por região">
                     <button class="tab on" data-grupo="todos" type="button" aria-pressed="true">Todos</button>
                     <button class="tab" data-grupo="europa" type="button" aria-pressed="false">Europa</button>
@@ -186,106 +191,127 @@
                     <img src="trilho-punta-cana.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                     <h3>Punta Cana</h3>
                     <p>República Dominicana</p>
+                    <p class="cartao-frase">Resort pé na areia, com o mar na porta do quarto.</p>
                 </a></li>
                 <li class="rail-item" data-grupo="asia"><a class="cartao" href="/japao">
                     <img src="trilho-japao.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                     <h3>Japão Clássico</h3>
-                    <p>Tradição e modernidade</p>
+                    <p>Japão</p>
+                    <p class="cartao-frase">De Tóquio a Kyoto de trem-bala, com tempo para os templos.</p>
                 </a></li>
                 <li class="rail-item" data-grupo="america"><a class="cartao" href="/machu-picchu">
                     <img src="trilho-machu-picchu.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                     <h3>Machu Picchu</h3>
                     <p>Peru</p>
+                    <p class="cartao-frase">A cidade inca no alto da montanha, com ingresso por horário.</p>
                 </a></li>
                 <li class="rail-item" data-grupo="europa"><a class="cartao" href="/santorini">
                     <img src="trilho-santorini.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                     <h3>Santorini</h3>
                     <p>Grécia</p>
+                    <p class="cartao-frase">Casas brancas no penhasco e o pôr do sol de Oia.</p>
                 </a></li>
                 <li class="rail-item" data-grupo="america"><a class="cartao" href="/patagonia">
                     <img src="trilho-patagonia.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                     <h3>Patagônia</h3>
                     <p>Chile e Argentina</p>
+                    <p class="cartao-frase">Geleiras e trilhas perto do Fitz Roy e de Torres del Paine.</p>
                 </a></li>
                 <li class="rail-item" data-grupo="asia"><a class="cartao" href="/maldivas">
                     <img src="trilho-maldivas.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                     <h3>Ilhas Maldivas</h3>
                     <p>Oceano Índico</p>
+                    <p class="cartao-frase">Bangalô sobre a água e mar transparente em volta.</p>
                 </a></li>
                 <li class="rail-item" data-grupo="africa"><a class="cartao" href="/tanzania">
                     <img src="trilho-tanzania.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                     <h3>Safári na Tanzânia</h3>
-                    <p>Vida selvagem</p>
+                    <p>Tanzânia</p>
+                    <p class="cartao-frase">Safári no Serengeti, com os animais perto do carro.</p>
                 </a></li>
                 <li class="rail-item" data-grupo="europa"><a class="cartao" href="/costa-amalfitana">
                     <img src="trilho-costa-amalfitana.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                     <h3>Costa Amalfitana</h3>
                     <p>Itália</p>
+                    <p class="cartao-frase">As vilas de Positano e Amalfi penduradas sobre o mar.</p>
                 </a></li>
                 <li class="rail-item" data-grupo="europa"><a class="cartao" href="/capadocia">
                     <img src="trilho-capadocia.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                     <h3>Capadócia</h3>
                     <p>Turquia</p>
+                    <p class="cartao-frase">Voo de balão ao amanhecer sobre as chaminés de pedra.</p>
                 </a></li>
                 <li class="rail-item" data-grupo="oceania"><a class="cartao" href="/bora-bora">
                     <img src="trilho-bora-bora.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                     <h3>Bora Bora</h3>
                     <p>Polinésia Francesa</p>
+                    <p class="cartao-frase">A lagoa azul em volta do Monte Otemanu.</p>
                 </a></li>
                 <li class="rail-item" data-grupo="africa"><a class="cartao" href="/egito">
                     <img src="trilho-egito.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                     <h3>Egito Histórico</h3>
                     <p>Egito</p>
+                    <p class="cartao-frase">Pirâmides de Gizé e um cruzeiro pelo Nilo.</p>
                 </a></li>
                 <li class="rail-item" data-grupo="europa"><a class="cartao" href="/alpes-suicos">
                     <img src="trilho-alpes-suicos.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                     <h3>Alpes Suíços</h3>
                     <p>Suíça</p>
+                    <p class="cartao-frase">Trem panorâmico entre lagos e picos nevados.</p>
                 </a></li>
                 <li class="rail-item" data-grupo="asia"><a class="cartao" href="/bali">
                     <img src="trilho-bali.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                     <h3>Bali</h3>
                     <p>Indonésia</p>
+                    <p class="cartao-frase">Arrozais em terraço em Ubud e praias no sul da ilha.</p>
                 </a></li>
                 <li class="rail-item" data-grupo="america"><a class="cartao" href="/noronha">
                     <img src="trilho-noronha.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                     <h3>Fernando de Noronha</h3>
                     <p>Brasil</p>
+                    <p class="cartao-frase">Mergulho com tartarugas em água transparente.</p>
                 </a></li>
                 <li class="rail-item" data-grupo="europa"><a class="cartao" href="/islandia">
                     <img src="trilho-islandia.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                     <h3>Islândia</h3>
-                    <p>Gelo e fogo</p>
+                    <p>Atlântico Norte</p>
+                    <p class="cartao-frase">Estrada pela costa sul, com cachoeiras e geleiras no caminho.</p>
                 </a></li>
                 <li class="rail-item" data-grupo="africa"><a class="cartao" href="/seychelles">
                     <img src="destinos-mini/dest_seychelles.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                     <h3>Seychelles</h3>
                     <p>Oceano Índico</p>
+                    <p class="cartao-frase">Praias com pedras de granito e mar morno.</p>
                 </a></li>
                 <li class="rail-item" data-grupo="asia"><a class="cartao" href="/petra">
                     <img src="trilho-petra.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                     <h3>Petra</h3>
                     <p>Jordânia</p>
+                    <p class="cartao-frase">A cidade esculpida na rocha, no fim do cânion do Siq.</p>
                 </a></li>
                 <li class="rail-item" data-grupo="africa"><a class="cartao" href="/marrakech">
                     <img src="trilho-marrakech.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                     <h3>Marrakech</h3>
                     <p>Marrocos</p>
+                    <p class="cartao-frase">Mercados da medina e noites em um riad.</p>
                 </a></li>
                 <li class="rail-item" data-grupo="africa"><a class="cartao" href="/cidade-do-cabo">
                     <img src="destinos-mini/dest_capetown.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                     <h3>Cidade do Cabo</h3>
                     <p>África do Sul</p>
+                    <p class="cartao-frase">A Table Mountain e as vinícolas a uma hora da cidade.</p>
                 </a></li>
                 <li class="rail-item" data-grupo="asia"><a class="cartao" href="/sri-lanka">
                     <img src="destinos-mini/dest_srilanka.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                     <h3>Sri Lanka</h3>
-                    <p>Ilha no Oceano Índico</p>
+                    <p>Oceano Índico</p>
+                    <p class="cartao-frase">Plantações de chá nas montanhas e praias no sul.</p>
                 </a></li>
                 <li class="rail-item" data-grupo="asia"><a class="cartao" href="/vietna">
                     <img src="destinos-mini/dest_halong.webp" width="640" height="800" loading="lazy" decoding="async" alt="">
                     <h3>Vietnã</h3>
-                    <p>Baía de Ha Long</p>
+                    <p>Sudeste Asiático</p>
+                    <p class="cartao-frase">Barco pela Baía de Ha Long, entre ilhas de calcário.</p>
                 </a></li>
             </ul>
                 <div class="rail-setas">
@@ -300,27 +326,27 @@
         </div>
     </section>
 
-    <!-- DESTAQUE: PUNTA CANA -->
-    <section class="destaque" id="punta-cana">
+    <!-- DESTAQUE: ITALIA -->
+    <section class="destaque" id="italia">
         <div class="wrap">
             <div class="destaque-card">
                 <figure class="destaque-arte">
-                    <img src="trilho-punta-cana.webp" width="640" height="800" loading="lazy" decoding="async" alt="Vista aérea de um resort em Punta Cana, com praia de areia clara e um píer de palha sobre o mar turquesa">
+                    <img src="destaque-italia.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Monterosso al Mare, na Ligúria, com casas coloridas ao pé da montanha, praia e barcos no mar verde-azulado">
                 </figure>
                 <div class="destaque-texto">
                     <span class="pilula">Em destaque</span>
-                    <h2 class="titulo">Punta Cana, <mark>sem estresse</mark></h2>
-                    <p class="destaque-lead">Praia de areia clara, mar calmo e resort com tudo incluído. Um destino para descansar a dois ou em família, com pouca coisa para organizar no dia a dia.</p>
+                    <h2 class="titulo">Itália, no ritmo certo</h2>
+                    <p class="destaque-lead">Roma, Florença, Toscana e Costa Amalfitana cabem numa viagem só. Para dar certo, alguém precisa pensar na ordem das cidades, nos trens e nos ingressos que costumam esgotar. Essa parte fica com a gente.</p>
                     <ul class="destaque-lista">
-                        <li><strong>O que tem</strong> Resorts à beira-mar, praias longas e passeios como a Ilha Saona</li>
-                        <li><strong>Melhor época</strong> De dezembro a abril, com mar calmo e pouca chuva</li>
-                        <li><strong>Furacões</strong> De junho a novembro. A gente planeja a data com você</li>
+                        <li><strong>O que tem</strong> Roma, Florença, as vinícolas da Toscana e as cidades no penhasco da Costa Amalfitana</li>
+                        <li><strong>Melhor época</strong> De abril a junho e de setembro a outubro, com clima bom e menos lotação</li>
+                        <li><strong>O que esgota</strong> Coliseu e Vaticano na alta temporada. A gente compra na janela certa</li>
                     </ul>
                     <div class="destaque-cta">
-                        <a class="btn btn-verde" href="/punta-cana">Ver o destino</a>
-                        <a class="btn btn-contorno" href="/blog-punta-cana-quando-ir">Ler o guia de épocas</a>
+                        <a class="btn btn-verde" href="/costa-amalfitana">Ver a Costa Amalfitana</a>
+                        <a class="btn btn-contorno" href="/melhor-epoca">Ler o guia de épocas</a>
                     </div>
-                    <p class="destaque-mais">Também no Caribe: <a href="/cancun">Cancún</a>, <a href="/aruba">Aruba</a>, <a href="/curacao">Curaçao</a>, <a href="/jamaica">Jamaica</a> e <a href="/bahamas">Bahamas</a>.</p>
+                    <p class="destaque-mais">Quem já foi para a Itália com a gente <a href="#depoimentos">conta como foi</a>.</p>
                 </div>
             </div>
         </div>
@@ -330,33 +356,56 @@
     <section class="processo" id="como-funciona">
         <div class="wrap">
             <div class="processo-intro">
-                <h2 class="titulo">Como a gente <mark>trabalha</mark></h2>
+                <h2 class="titulo">Como a gente&nbsp;trabalha</h2>
                 <p class="subtitulo">Da primeira mensagem no WhatsApp até o dia em que você desfaz a mala em casa.</p>
             </div>
             <ol class="processo-lista">
                 <li class="processo-passo">
                     <span class="passo-num">01</span>
                     <h3>Você conta o que quer</h3>
-                    <p>Uma conversa no WhatsApp, sem custo e sem compromisso. Quem viaja, quando, quantos dias e quanto você quer gastar.</p>
+                    <p>Uma conversa no WhatsApp, sem custo e sem compromisso. Quem viaja, quando, por quantos dias e qual orçamento faz sentido pra você.</p>
+                    <figure class="passo-figura">
+                        <ul class="passo-topicos">
+                            <li>Quem viaja</li>
+                            <li>Quando</li>
+                            <li>Quantos dias</li>
+                            <li>Quanto investir</li>
+                            <li>O que não pode faltar</li>
+                        </ul>
+                        <figcaption>Os 5 temas da primeira conversa, os mesmos do quiz abaixo.</figcaption>
+                    </figure>
                 </li>
                 <li class="processo-passo">
                     <span class="passo-num">02</span>
                     <h3>A gente monta e você ajusta</h3>
                     <p>Volta para você um roteiro com hospedagem, deslocamentos e horários. Você pede mudança quantas vezes precisar, até ficar do seu jeito.</p>
+                    <figure class="passo-figura">
+                        <img src="proposta-trecho.webp" width="1000" height="485" loading="lazy" decoding="async" alt="Trecho de uma proposta de viagem da Terra Venture, com os dados do cliente desfocados">
+                        <figcaption>Trecho de uma proposta real. Dados do cliente escondidos.</figcaption>
+                    </figure>
                 </li>
                 <li class="processo-passo">
                     <span class="passo-num">03</span>
                     <h3>Você viaja e a gente fica por perto</h3>
                     <p>Reservas feitas, documentos conferidos, seguro contratado. Durante a viagem a gente responde no WhatsApp e faz check-in quando você precisa.</p>
+                    <figure class="passo-figura">
+                        <img src="guia-trecho.webp" width="1000" height="475" loading="lazy" decoding="async" alt="Página de um guia de viagem da Terra Venture, com os dados do cliente desfocados">
+                        <figcaption>Página de um guia de viagem real. Dados do cliente escondidos.</figcaption>
+                    </figure>
                 </li>
             </ol>
+            <p class="processo-mais">Quer ver como é uma proposta nossa? <a class="link-sutil" href="https://wa.me/5551994596233?text=Oi%2C%20Nicholas!%20Queria%20ver%20um%20exemplo%20de%20proposta%20da%20Terra%20Venture." target="_blank" rel="noopener">Peça um exemplo pelo WhatsApp</a>.</p>
             <div class="oferta" id="o-que-incluimos">
-                <h3 class="oferta-titulo">Em quase toda viagem</h3>
-                <p class="oferta-desc">Nem tudo entra em toda viagem. Depende do que você contrata. Estes três aparecem em quase todas.</p>
+                <h3 class="oferta-titulo">Em toda viagem</h3>
+                <p class="oferta-desc">Vale para qualquer viagem que a gente monta.</p>
                 <div class="oferta-grade">
-                    <article class="oferta-item"><h4>Suporte durante a viagem, não só antes</h4><p>A gente acompanha enquanto você está fora, responde no WhatsApp e faz check-in quando você precisa desse apoio.</p></article>
-                    <article class="oferta-item"><h4>A burocracia do aeroporto é com a gente</h4><p>Transfer executivo de casa ao aeroporto e de volta, mais orientação sobre o que fazer em cada balcão.</p></article>
+                    <article class="oferta-item"><h4>Alguém por perto durante a viagem</h4><p>Do embarque até a volta, você fala com a gente pelo WhatsApp. Resposta em até 2 horas, das 7h às 23h (horário de Brasília).</p></article>
+                    <article class="oferta-item"><h4>Check-in dos voos com você</h4><p>A gente avisa quando o check-in do voo abre e ajuda você a fazer, com calma, antes de chegar ao aeroporto.</p></article>
                     <article class="oferta-item"><h4>Seguro e documentos conferidos antes</h4><p>A gente cota o seguro, explica o que cada cobertura faz e confere passaporte, visto e vacina antes de você comprar passagem.</p></article>
+                </div>
+                <div class="oferta-aviso">
+                    <h4>Se o voo der problema</h4>
+                    <p>Se o voo atrasar, for cancelado ou tiver overbooking, procure primeiro o balcão da companhia aérea no aeroporto. É ela que consegue remarcar na hora. Se não resolver, ou se você quiser ajuda para escolher entre as opções que oferecerem, chama a gente no WhatsApp.</p>
                 </div>
                 <p class="oferta-todos"><a class="link-sutil" href="/servicos">Ver a lista completa de serviços</a><span class="oferta-sep" aria-hidden="true">·</span><a class="link-sutil" href="/cruzeiros">Também fazemos cruzeiros</a></p>
             </div>
@@ -387,32 +436,22 @@
 
             <div class="testimonials-grid">
                 <article class="testimonial-card">
-                    <blockquote class="testimonial-text"><p>"Procurar a Terra Venture foi a melhor coisa que fiz. Quando decidi conhecer a Itália não tinha ideia de por onde começar, e o Nicholas não só montou o roteiro como cuidou de hospedagem e seguro, sempre à disposição pra tudo. Recomendo 100%, superou minha expectativa!"</p></blockquote>
-                    <footer class="testimonial-author">
-                        <img class="author-img" width="200" height="200" loading="lazy" decoding="async" src="zoraia-joazeiro-depoimento-italia-avatar.webp" alt="Zoraia Joazeiro, cliente da Terra Venture">
-                        <span class="author-info">
-                            <span class="author-name">Zoraia Joazeiro</span>
-                            <span class="author-destination">Itália</span>
-                        </span>
-                    </footer>
-                </article>
-                <article class="testimonial-card">
-                    <blockquote class="testimonial-text"><p>"Passando pra agradecer a organização da viagem, a hospedagem, os ingressos e o suporte quando ficamos sem o celular com o endereço do Airbnb. Sem sua ajuda não teria sido tão tranquilo. Até a próxima, com certeza!"</p></blockquote>
-                    <footer class="testimonial-author">
-                        <img class="author-img" width="200" height="200" loading="lazy" decoding="async" src="marcia-reis-cliente-italia-avatar.webp" alt="Márcia Reis, cliente da Terra Venture">
-                        <span class="author-info">
-                            <span class="author-name">Márcia Reis</span>
-                            <span class="author-destination">Itália</span>
-                        </span>
-                    </footer>
-                </article>
-                <article class="testimonial-card">
                     <blockquote class="testimonial-text"><p>"Viajar pro Rio com a Terra Venture foi uma experiência sem igual. Recebemos auxílio do planejamento até a volta pra casa, dicas ótimas do que fazer e ajuda com toda a burocracia do aeroporto. Foi tudo muito tranquilo."</p></blockquote>
                     <footer class="testimonial-author">
-                        <img class="author-img" width="200" height="200" loading="lazy" decoding="async" src="gabriel-dilly-cliente-rio-de-janeiro-avatar.webp" alt="Gabriel Dilly, cliente da Terra Venture">
+                        <img class="author-img" width="200" height="200" loading="lazy" decoding="async" src="gabriel-depoimento-rio-de-janeiro-avatar.webp" alt="Gabriel D., cliente da Terra Venture">
                         <span class="author-info">
-                            <span class="author-name">Gabriel Dilly</span>
+                            <span class="author-name">Gabriel D.</span>
                             <span class="author-destination">Rio de Janeiro</span>
+                        </span>
+                    </footer>
+                </article>
+                <article class="testimonial-card">
+                    <blockquote class="testimonial-text"><p>"A experiência do passeio pra Bonito/MS foi extremamente positiva. Bem organizado, passeios ótimos com contato único com a natureza. Hotel, refeições, receptivo e transfers de qualidade. Atendimento acolhedor e eficiente, do início ao pós-venda. Recomendamos!"</p></blockquote>
+                    <footer class="testimonial-author">
+                        <img class="author-img" width="200" height="200" loading="lazy" decoding="async" src="joice-e-rui-clientes-bonito-ms-avatar.webp" alt="Joice &amp; Rui, cliente da Terra Venture">
+                        <span class="author-info">
+                            <span class="author-name">Joice &amp; Rui</span>
+                            <span class="author-destination">Bonito / MS</span>
                         </span>
                     </footer>
                 </article>
@@ -427,12 +466,22 @@
                     </footer>
                 </article>
                 <article class="testimonial-card">
-                    <blockquote class="testimonial-text"><p>"A experiência do passeio pra Bonito/MS foi extremamente positiva. Bem organizado, passeios ótimos com contato único com a natureza. Hotel, refeições, receptivo e transfers de qualidade. Atendimento acolhedor e eficiente, do início ao pós-venda. Recomendamos!"</p></blockquote>
+                    <blockquote class="testimonial-text"><p>"Procurar a Terra Venture foi a melhor coisa que fiz. Quando decidi conhecer a Itália não tinha ideia de por onde começar, e o Nicholas não só montou o roteiro como cuidou de hospedagem e seguro, sempre à disposição pra tudo. Recomendo 100%, superou minha expectativa!"</p></blockquote>
                     <footer class="testimonial-author">
-                        <img class="author-img" width="200" height="200" loading="lazy" decoding="async" src="joice-e-rui-clientes-bonito-ms-avatar.webp" alt="Joice &amp; Rui, cliente da Terra Venture">
+                        <img class="author-img" width="200" height="200" loading="lazy" decoding="async" src="zoraia-depoimento-italia-avatar.webp" alt="Zoraia J., cliente da Terra Venture">
                         <span class="author-info">
-                            <span class="author-name">Joice &amp; Rui</span>
-                            <span class="author-destination">Bonito / MS</span>
+                            <span class="author-name">Zoraia J.</span>
+                            <span class="author-destination">Itália</span>
+                        </span>
+                    </footer>
+                </article>
+                <article class="testimonial-card">
+                    <blockquote class="testimonial-text"><p>"Passando pra agradecer a organização da viagem, a hospedagem, os ingressos e o suporte quando ficamos sem o celular com o endereço do Airbnb. Sem sua ajuda não teria sido tão tranquilo. Até a próxima, com certeza!"</p></blockquote>
+                    <footer class="testimonial-author">
+                        <img class="author-img" width="200" height="200" loading="lazy" decoding="async" src="marcia-depoimento-italia-avatar.webp" alt="Márcia R., cliente da Terra Venture">
+                        <span class="author-info">
+                            <span class="author-name">Márcia R.</span>
+                            <span class="author-destination">Itália</span>
                         </span>
                     </footer>
                 </article>
@@ -565,11 +614,10 @@
 
             <noscript>
                 <p class="briefing-alternativa">
-                    O briefing precisa de JavaScript para funcionar. <a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas!%20Gostaria%20de%20conversar%20sobre%20minha%20pr%C3%B3xima%20viagem." target="_blank" rel="noopener">Fale direto no WhatsApp</a> ou use o formulário no fim da página.
+                    O briefing precisa de JavaScript para funcionar. <a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas!%20Gostaria%20de%20conversar%20sobre%20minha%20pr%C3%B3xima%20viagem." target="_blank" rel="noopener">Fale direto no WhatsApp</a>.
                 </p>
             </noscript>
             <p class="briefing-alternativa">
-                Prefere escrever com calma? <a href="#contato">Use o formulário no fim da página</a>.
                 Prefere falar agora? <a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas!%20Gostaria%20de%20conversar%20sobre%20minha%20pr%C3%B3xima%20viagem." target="_blank" rel="noopener">Chame no WhatsApp</a>.
             </p>
         </div>
@@ -583,7 +631,7 @@
             <ul class="diario-lista">
                 <li><a href="/blog-gramado-canela-como-planejar"><img class="diario-img" src="diario-gramado.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="diario-tag">Rio Grande do Sul</span><strong>Gramado e Canela: Como Planejar Sem Cair nas Filas</strong><span class="diario-desc">Quando ir a Gramado e Canela, quantos dias ficar, onde se hospedar e como fugir da multidão na Serra Gaúcha.</span></a></li>
                 <li><a href="/blog-documentos-para-viajar"><img class="diario-img" src="diario-documentos.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="diario-tag">Dicas para Viajantes</span><strong>Documentos para Viajar: O Que Conferir Antes de Comprar a Passagem</strong><span class="diario-desc">Validade de passaporte, visto, autorização de menor e as exigências que só aparecem no balcão do check-in.</span></a></li>
-                <li><a href="/blog-melhor-epoca-viajar"><img class="diario-img" src="diario-melhor-epoca.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="diario-tag">Dicas para Viajantes</span><strong>Melhor Época para Viajar: Um Guia por Estação e Continente</strong><span class="diario-desc">Alta, baixa e a temporada de ombro, o segredo de quem viaja bem gastando menos.</span></a></li>
+                <li><a href="/blog-melhor-epoca-viajar"><img class="diario-img" src="diario-melhor-epoca.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="diario-tag">Dicas para Viajantes</span><strong>Melhor Época para Viajar: Um Guia por Estação e Continente</strong><span class="diario-desc">Alta, baixa e meia temporada: como escolher a época com clima bom e menos fila.</span></a></li>
             </ul>
             <p class="diario-todos"><a href="/blog">Ver todos os artigos do diário</a></p>
         </div>
@@ -598,83 +646,29 @@
             </div>
             <div class="faq-grid">
                 <div class="faq-item">
-                    <button class="faq-button"><span class="faq-title">Quanto custa uma consultoria?</span><i class="fas fa-chevron-down"></i></button>
-                    <div class="faq-content"><p>Os preços variam de acordo com destino, duração e suas preferências. O transfer executivo é opcional ou pode ser incluído no pacote. Na consulta inicial entendemos seu orçamento e criamos uma proposta personalizada, sem surpresas.</p></div>
+                    <button class="faq-button"><span class="faq-title">Quanto custa?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-content"><p>A primeira conversa é gratuita. Se você reservar a viagem com a gente (dois itens ou mais, como aéreo e hotel), a consultoria já está incluída e não tem taxa extra. Ela só é cobrada à parte quando a gente planeja a viagem e você fecha conosco um item só, ou nenhum. Se você quer apenas comprar uma passagem ou um hotel, sem planejamento, também não tem taxa. O valor da viagem aparece na proposta, antes de você decidir qualquer coisa.</p></div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-button"><span class="faq-title">Vocês trabalham com quais destinos?</span><i class="fas fa-chevron-down"></i></button>
-                    <div class="faq-content"><p>Com qualquer destino que você sonhe! Itália, Buenos Aires, Rio, Europa, América Latina, Ásia... Se existe um lugar que você quer conhecer, a gente organiza. Nossa rede global dá acesso a propriedades exclusivas e experiências autênticas em qualquer canto do mundo.</p></div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-button"><span class="faq-title">Como funciona o transfer executivo?</span><i class="fas fa-chevron-down"></i></button>
-                    <div class="faq-content"><p>Você é buscado em casa e levado ao aeroporto. Na volta, o mesmo: buscamos você no aeroporto e deixamos em casa. Serviço profissional, confortável e confiável, perfeito pra sair tranquilo, sem se preocupar com estacionamento ou trânsito.</p></div>
+                    <button class="faq-button"><span class="faq-title">Vocês vendem pacotes prontos?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-content"><p>Não. A gente vende a viagem completa, com aéreo, hospedagem, passeios e seguro num valor só. A diferença é que cada pacote é montado por nós, do zero, para quem vai viajar. Não revendemos pacote pronto de operadora.</p></div>
                 </div>
                 <div class="faq-item">
                     <button class="faq-button"><span class="faq-title">E se eu não souber para onde ir?</span><i class="fas fa-chevron-down"></i></button>
-                    <div class="faq-content"><p>Ótimo! Essa é a nossa especialidade. Na consulta inicial entendemos seus interesses, orçamento e época ideal, e sugerimos o destino perfeito pra você. Isso é parte do valor que entregamos, não é só planejamento, é consultoria de verdade.</p></div>
+                    <div class="faq-content"><p>Acontece bastante. Na primeira conversa a gente entende do que você gosta, seu orçamento e quando você pode viajar, e sugere destinos que fazem sentido pra você.</p></div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-button"><span class="faq-title">Qual é o próximo passo?</span><i class="fas fa-chevron-down"></i></button>
-                    <div class="faq-content"><p>Manda uma mensagem no WhatsApp! Você conta um pouco sobre você e sua viagem dos sonhos. Sem compromisso, a conversa inicial é gratuita, e a gente entende se consegue realizar seu sonho da melhor forma possível.</p></div>
+                    <button class="faq-button"><span class="faq-title">Como funciona o suporte durante a viagem?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-content"><p>Você fala direto com a gente pelo WhatsApp, do embarque até a volta, com resposta em até 2 horas, das 7h às 23h (horário de Brasília). A gente ajuda no check-in dos voos e dá apoio quando algo sai do plano.</p></div>
                 </div>
-                <!-- TODO(nicholas): a pergunta "Como a Terra Venture é remunerada?"
-                     estava aqui com a resposta vazia. Tirei do ar: pergunta sem
-                     resposta e pior do que pergunta nenhuma. Me manda como voce
-                     cobra, em uma ou duas frases, e eu devolvo o item inteiro. -->
                 <div class="faq-item">
-                    <button class="faq-button"><span class="faq-title">Vocês vendem pacotes prontos?</span><i class="fas fa-chevron-down"></i></button>
-                    <div class="faq-content"><p>Fazemos roteiros sob medida e também cruzeiros. Em todos os casos, a viagem é montada para quem vai, e a gente cuida do planejamento e do suporte.</p></div>
+                    <button class="faq-button"><span class="faq-title">Com quais destinos vocês trabalham?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-content"><p>Brasil e exterior. Os destinos do site são só alguns exemplos.</p></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CONTATO -->
-    <section class="contato" id="contato">
-        <div class="container">
-            <div class="contato-wrapper">
-                <div class="contato-info">
-                    <h2 class="section-title">Prefiro escrever</h2>
-                    <p>Se você quer contar a sua ideia com mais calma, escreva aqui. A gente responde em até 24 horas, no WhatsApp que você deixar.</p>
-                    <p>Se der para resumir em cinco cliques, <a href="#briefing">o briefing é mais rápido</a>.</p>
-                    <div class="contact-details">
-                        <div class="detail-item">
-                            <i class="fab fa-whatsapp"></i>
-                            <div><h3 class="detail-titulo">WhatsApp</h3><a href="https://wa.me/5551994596233?text=Ol%C3%A1%2C%20Nicholas!%20Gostaria%20de%20conversar%20sobre%20minha%20pr%C3%B3xima%20viagem." target="_blank">+55 51 99459-6233</a></div>
-                        </div>
-                        <div class="detail-item">
-                            <i class="far fa-envelope"></i>
-                            <div><h3 class="detail-titulo">Email</h3><p>contato@terraventureviagens.com.br</p></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="contato-form">
-                    <!-- action e method de verdade: sem JS o envio abre a conversa no WhatsApp
-                         com o texto escrito, em vez de recarregar a home. Os campos nao
-                         tinham name, entao nada era enviado. -->
-                    <form id="briefingForm" action="https://wa.me/5551994596233" method="get" target="_blank">
-                        <div class="form-group">
-                            <label for="name">Nome completo</label>
-                            <input type="text" id="name" name="nome" autocomplete="name" placeholder="Como gosta de ser chamado" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="phone">WhatsApp</label>
-                            <input type="tel" id="phone" name="whatsapp" autocomplete="tel" placeholder="(00) 00000-0000" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="destination">Destino dos sonhos (ou deixe a gente sugerir)</label>
-                            <input type="text" id="destination" name="destino" placeholder="Ex: Safári na África, Costa Amalfitana...">
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Conte um pouco sobre a ocasião</label>
-                            <textarea id="message" name="text" rows="4" placeholder="Ex: Lua de mel, aniversário, viagem em família..." required></textarea>
-                        </div>
-                        <button type="submit" class="btn-primary w-100 mt-2">Enviar pelo WhatsApp</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
 
     </main>
 
@@ -698,7 +692,6 @@
                     <li><a href="/servicos#compra-avulsa">Compra avulsa</a></li>
                     <li><a href="/destinos">Destinos</a></li>
                     <li><a href="/melhor-epoca">Melhor época para viajar</a></li>
-                        <li><a href="#contato">Formulário de contato</a></li>
                         <li><a href="/transfer-executivo">Transfer Executivo</a></li>
                     </ul>
                 </div>
@@ -749,7 +742,7 @@
     </a>
 
     <!-- Scripts -->
-    <script src="script.js?v=1a241662"></script>
+    <script src="script.js?v=88b5b538"></script>
 </body>
 
 </html>
