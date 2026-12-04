@@ -80,22 +80,44 @@
 /* ---------- depoimentos ---------- */
 .testimonials { padding: 96px 0; }
 .section-header { margin-bottom: 44px; }
-.depo-destaque { display: grid; grid-template-columns: 340px 1fr; gap: 44px; align-items: center; background: var(--verde); color: #fff; border-radius: 36px; padding: 28px; margin-bottom: 20px; }
-.depo-destaque-foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 22px; }
-.depo-destaque-texto blockquote p { font-size: clamp(20px, 2.1vw, 27px); line-height: 1.4; font-weight: 600; letter-spacing: -.015em; }
-.depo-assinatura { display: flex; flex-direction: column; margin-top: 22px; }
-.depo-nome { font-weight: 800; font-size: 19px; color: var(--bege); }
-.depo-destino { color: var(--bone-dim); font-size: 16px; }
+/* depoimentos: cards coloridos de altura parecida que se encaixam (2 largos, 3 estreitos, 2 largos), cada um com um arranjo levemente diferente */
 .testimonials-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
-.testimonial-card { grid-column: span 2; }
-.testimonial-card:nth-child(n+4) { grid-column: span 3; }
-.testimonial-card { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 28px; border-radius: var(--raio); background: var(--cartao-neutro); border: 1px solid var(--borda-cartao); }
+.testimonial-card { grid-column: span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 28px; border-radius: var(--raio); background: var(--cartao-neutro); }
+.tc-azul { background: var(--azul); }
+.tc-rosa { background: var(--rosa); }
+.tc-musgo { background: var(--musgo-claro); }
+.tc-areia { background: var(--areia); }
 .testimonial-text p { font-size: 17px; line-height: 1.55; color: var(--tinta); }
 .testimonial-author { display: flex; align-items: center; gap: 14px; }
-.author-img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+.author-img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255, 255, 255, .75); }
 .author-info { display: flex; flex-direction: column; line-height: 1.25; }
 .author-name { font-weight: 800; color: var(--verde); }
 .author-destination { font-size: 15px; color: var(--suave); }
+/* largo: foto grande de um lado, texto do outro (a versao inversa troca os lados) */
+.tc-larga { grid-column: span 3; flex-direction: row; align-items: center; gap: 28px; }
+.tc-larga .testimonial-author { flex: 0 0 116px; flex-direction: column; text-align: center; gap: 10px; }
+.tc-larga:not(.tc-inversa) .testimonial-author { order: -1; }
+.tc-larga .author-img { width: 84px; height: 84px; }
+.tc-larga .author-info { align-items: center; }
+/* estreito com o autor no topo */
+.tc-autor-topo { justify-content: flex-start; }
+.tc-autor-topo .testimonial-author { order: -1; }
+/* fotos dos clientes: uma fileira de retratos 4:5, maiores que o avatar e bem menores que um destaque */
+.mural-viajantes { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 16px; list-style: none; margin: 44px 0 0; padding: 0; }
+.mural-viajantes li { flex: 0 0 calc((100% - 6 * 16px) / 7); }
+.mural-viajantes li:nth-child(even) { margin-top: 20px; }
+.mural-viajantes figure { margin: 0; }
+.mural-viajantes img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 22px; box-shadow: 0 6px 18px rgba(23, 38, 30, .13); }
+.mural-viajantes figcaption { margin-top: 10px; text-align: center; line-height: 1.25; }
+.mural-viajantes strong { display: block; font-size: 14px; font-weight: 800; color: var(--verde); }
+.mural-viajantes span { font-size: 13px; color: var(--suave); }
+@media (max-width: 960px) { .mural-viajantes li { flex-basis: calc((100% - 3 * 16px) / 4); } }
+@media (max-width: 560px) {
+  /* celular: fileira que rola para o lado, com retratos de 138px */
+  .mural-viajantes { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: 24px; scrollbar-width: none; margin: 36px -24px 0; padding: 0 24px 8px; }
+  .mural-viajantes::-webkit-scrollbar { display: none; }
+  .mural-viajantes li { flex: 0 0 138px; scroll-snap-align: start; }
+}
 .comunidade-cta { margin-top: 36px; }
 
 /* ---------- sobre ---------- */
@@ -129,11 +151,14 @@
 @media (max-width: 760px) {
   .prova-grid, .processo-lista, .oferta-grade, .diario-lista, .contato-wrapper, .faq-grid { grid-template-columns: 1fr; }
   .testimonials-grid { grid-template-columns: 1fr; }
-  .testimonial-card, .testimonial-card:nth-child(n+4) { grid-column: auto; }
+  .testimonial-card, .tc-larga { grid-column: auto; padding: 24px 22px; }
+  .tc-larga { flex-direction: column; align-items: stretch; gap: 22px; }
+  .tc-larga .testimonial-author, .tc-larga:not(.tc-inversa) .testimonial-author, .tc-autor-topo .testimonial-author { order: 0; flex: none; flex-direction: row; text-align: left; gap: 14px; }
+  .tc-larga .author-img { width: 52px; height: 52px; }
+  .tc-larga .author-info { align-items: flex-start; }
+  .tc-autor-topo { justify-content: space-between; }
   .oferta-item, .oferta-item + .oferta-item { padding: 22px 0 6px; border-left: 0; }
   .oferta-item + .oferta-item { border-top: 1px solid var(--dourado); }
-  .depo-destaque { grid-template-columns: 1fr; gap: 24px; padding: 18px 18px 28px; }
-  .depo-destaque-foto img { aspect-ratio: 4 / 4; }
   .sobre-grid { grid-template-columns: 1fr; gap: 36px; }
   .sobre-foto { max-width: 360px; }
   .destinos, .processo, .testimonials, .sobre, .briefing, .faq-section, .contato { padding-top: 64px; padding-bottom: 64px; }
@@ -159,9 +184,13 @@
   .processo-passo h3 { font-size: 21px; }
   .oferta-item { padding-right: 18px; }
   .oferta-item + .oferta-item { padding-left: 18px; }
-  .depo-destaque { grid-template-columns: 250px 1fr; gap: 28px; padding: 22px; }
   .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
-  .testimonial-card, .testimonial-card:nth-child(n+4) { grid-column: auto; }
+  .testimonial-card, .tc-larga { grid-column: auto; }
+  .tc-larga:not(:last-child) { flex-direction: column; align-items: stretch; gap: 22px; }
+  .tc-larga:not(:last-child) .testimonial-author { order: 0; flex: none; flex-direction: row; text-align: left; gap: 14px; }
+  .tc-larga:not(:last-child) .author-img { width: 52px; height: 52px; }
+  .tc-larga:not(:last-child) .author-info { align-items: flex-start; }
+  .tc-larga:last-child { grid-column: 1 / -1; }
   .sobre-grid { grid-template-columns: .75fr 1.25fr; gap: 36px; }
   .diario-lista { grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .contato-wrapper { grid-template-columns: 1fr; gap: 36px; }
